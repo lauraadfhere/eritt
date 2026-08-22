@@ -31,12 +31,13 @@ import {
 import { uploadImage } from '@/lib/blog/upload';
 import { Link } from '@/i18n/routing';
 import { DynamicLogo } from '@/components/ui/DynamicLogo';
+import AdminProjectsPage from '@/app/[locale]/admin/projects/page';
 
 const SAMPLE = `Regular physical activity supports both cardiovascular health and mood
 regulation. Studies consistently show that even short, frequent walks can lower resting
 heart rate over time — and the effect compounds when paired with consistent sleep.`;
 
-type Tab = 'content' | 'seo' | 'logo' | 'home';
+type Tab = 'content' | 'seo' | 'logo' | 'home' | 'projects';
 
 export default function AdminSettingsPage() {
   const { user } = useAuth();
@@ -132,7 +133,7 @@ export default function AdminSettingsPage() {
         </p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-black">Settings</h1>
         <p className="mt-1 text-sm text-gray-600">
-          Homepage layout, SEO metadata, favicon, and social share image.
+          Homepage layout, SEO metadata, favicon, projects, and social share image.
         </p>
       </div>
 
@@ -143,6 +144,7 @@ export default function AdminSettingsPage() {
             { id: 'logo', label: 'Header Logo' },
             { id: 'seo', label: 'SEO & brand' },
             { id: 'content', label: 'Content typography' },
+            { id: 'projects', label: 'Projects' },
           ] as const
         ).map((item) => (
           <button
@@ -777,7 +779,7 @@ export default function AdminSettingsPage() {
             </div>
           </section>
         </div>
-      ) : (
+      ) : tab === 'content' ? (
         <div className="mt-8 space-y-6">
           <section className="admin-panel p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-black">
@@ -866,7 +868,11 @@ export default function AdminSettingsPage() {
             </div>
           </section>
         </div>
-      )}
+      ) : tab === 'projects' ? (
+        <div className="mt-6 [&_.admin-main]:p-0 [&_.admin-main]:max-w-none [&_.admin-main>div:first-child]:hidden">
+          <AdminProjectsPage />
+        </div>
+      ) : null}
 
       {error && (
         <p className="mt-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -874,6 +880,7 @@ export default function AdminSettingsPage() {
         </p>
       )}
 
+      {tab !== 'projects' && (
       <div className="mt-8 flex items-center justify-end gap-3">
         <button type="button" onClick={handleReset} className="admin-btn admin-btn-ghost">
           Reset to default
@@ -897,6 +904,7 @@ export default function AdminSettingsPage() {
                   : 'Save SEO settings'}
         </button>
       </div>
+      )}
     </main>
   );
 }

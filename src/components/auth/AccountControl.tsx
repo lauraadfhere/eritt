@@ -30,11 +30,18 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={openSignIn}
-        className={`inline-flex items-center border-0 bg-transparent p-0 font-bold text-white no-underline shadow-none outline-none transition-colors hover:bg-transparent hover:text-gray-300 focus:outline-none focus-visible:outline-none ${
-          compact ? 'text-[13px]' : 'text-sm'
+        className={`inline-flex items-center justify-center overflow-hidden rounded-full border-0 bg-transparent p-0 text-white no-underline shadow-none outline-none transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-none ${
+          compact ? 'h-8 w-8' : 'h-9 w-9'
         }`}
+        aria-label="Sign in"
+        title="Sign in"
       >
-        Sign in
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/login.png"
+          alt=""
+          className={`rounded-full object-cover ${compact ? 'h-5 w-5' : 'h-6 w-6'}`}
+        />
       </button>
     );
   }

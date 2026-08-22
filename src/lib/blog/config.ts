@@ -35,6 +35,8 @@ export const PARSE_JAVASCRIPT_KEY =
 /** Post records were written under both class names over time. */
 export const POST_CLASSES = ['Article', 'BlogPost'] as const;
 export const COMMENT_CLASSES = ['Comment', 'BlogComment'] as const;
+/** Parse class for editorial / product projects shown on Project list. */
+export const PROJECT_CLASS = 'Project';
 
 export function parseHeaders(sessionToken?: string): Record<string, string> {
   const headers: Record<string, string> = {

@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { Link } from '@/i18n/routing';
 
 export type MenuPanelItem = {
@@ -28,6 +29,7 @@ export function CleanMenuPanel({
   items,
   sections,
   footer,
+  actions,
   onNavigate,
   className = '',
 }: {
@@ -38,6 +40,7 @@ export function CleanMenuPanel({
   /** Optional grouped sections (used by the More menu). */
   sections?: MenuPanelSection[];
   footer?: { name: string; href?: string; external?: boolean; onClick?: () => void };
+  actions?: ReactNode;
   onNavigate?: () => void;
   className?: string;
 }) {
@@ -172,6 +175,8 @@ export function CleanMenuPanel({
           )}
         </div>
       )}
+
+      {actions}
     </div>
   );
 }

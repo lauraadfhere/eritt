@@ -32,7 +32,7 @@ const siteName = "Libertta";
 		</button>
 
 		<div class="login-modal__brand" aria-hidden="true">
-			<span>L</span>
+			<img src="/favicon.svg" alt="" width="40" height="40" />
 		</div>
 
 		<h2 id="login-modal-title" class="login-modal__title">
@@ -163,6 +163,14 @@ const siteName = "Libertta";
 		font-family: "Atkinson", system-ui, sans-serif;
 		font-size: 1.75rem;
 		font-weight: 700;
+		overflow: hidden;
+	}
+
+	.login-modal__brand img {
+		width: 2.5rem;
+		height: 2.5rem;
+		object-fit: contain;
+		filter: invert(1);
 	}
 
 	.login-modal__title {

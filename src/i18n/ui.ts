@@ -6,6 +6,9 @@ type UiKey =
 	| "nav.blog"
 	| "nav.about"
 	| "nav.platform"
+	| "nav.projects"
+	| "nav.companies"
+	| "nav.connect"
 	| "nav.contact"
 	| "nav.policies"
 	| "nav.categories"
@@ -36,6 +39,7 @@ type UiKey =
 	| "admin.title"
 	| "admin.subtitle"
 	| "admin.nav.posts"
+	| "admin.nav.projects"
 	| "admin.nav.comments"
 	| "admin.nav.subscribers"
 	| "admin.nav.analytics"
@@ -60,6 +64,12 @@ type UiKey =
 	| "home.empty"
 	| "blog.empty"
 	| "about.body"
+	| "projects.title"
+	| "projects.subtitle"
+	| "projects.empty"
+	| "companies.title"
+	| "companies.subtitle"
+	| "companies.empty"
 	| "categories.title"
 	| "categories.subtitle"
 	| "categories.articleOne"
@@ -160,6 +170,9 @@ const en: Record<UiKey, string> = {
 	"nav.blog": "Blog",
 	"nav.about": "About",
 	"nav.platform": "Liberta Platform",
+	"nav.projects": "Project list",
+	"nav.companies": "Companies",
+	"nav.connect": "Connect",
 	"nav.contact": "Contact",
 	"nav.policies": "Policies",
 	"nav.categories": "Categories",
@@ -190,6 +203,7 @@ const en: Record<UiKey, string> = {
 	"admin.title": "Content",
 	"admin.subtitle": "Create, edit and review blog posts.",
 	"admin.nav.posts": "Posts",
+	"admin.nav.projects": "Projects",
 	"admin.nav.comments": "Comments",
 	"admin.nav.subscribers": "Subscribers",
 	"admin.nav.analytics": "Analytics",
@@ -215,6 +229,12 @@ const en: Record<UiKey, string> = {
 	"blog.empty": "No posts yet. Check back soon.",
 	"about.body":
 		"Libertta publishes stories, ideas, and research-minded writing. This site shares posts from our editorial backend and is available in multiple languages for navigation and interface copy.",
+	"projects.title": "Project list",
+	"projects.subtitle": "Products and work in progress from Libertta and partner companies.",
+	"projects.empty": "No projects published yet.",
+	"companies.title": "Companies",
+	"companies.subtitle": "Organizations behind the projects on Libertta.",
+	"companies.empty": "No companies listed yet.",
 	"categories.title": "Categories",
 	"categories.subtitle": "Explore articles by topic",
 	"categories.articleOne": "article",
@@ -320,6 +340,9 @@ const fr: Record<UiKey, string> = {
 	"nav.blog": "Blog",
 	"nav.about": "À propos",
 	"nav.platform": "Liberta Platform",
+	"nav.projects": "Liste des projets",
+	"nav.companies": "Entreprises",
+	"nav.connect": "Réseaux",
 	"nav.contact": "Contact",
 	"nav.policies": "Politiques",
 	"nav.categories": "Catégories",
@@ -434,6 +457,9 @@ const ar: Record<UiKey, string> = {
 	"nav.categories": "الفئات",
 	"nav.menu": "القائمة",
 	"nav.platform": "منصة ليبرتا",
+	"nav.projects": "قائمة المشاريع",
+	"nav.companies": "الشركات",
+	"nav.connect": "تواصل",
 	"site.description": "أفكار وقصص ورؤى من ليبرتّا.",
 	"home.heading": "منصة ليبرتا",
 	"home.tagline": "تعلّم شيئًا جديدًا. جرّب بنفسك. ابنِ شيئًا أفضل.",
@@ -543,6 +569,9 @@ const es: Record<UiKey, string> = {
 	"nav.categories": "Categorías",
 	"nav.menu": "Menú",
 	"nav.platform": "Liberta Platform",
+	"nav.projects": "Lista de proyectos",
+	"nav.companies": "Empresas",
+	"nav.connect": "Conectar",
 	"site.description": "Pensamientos, historias e ideas de Libertta.",
 	"home.heading": "Liberta Platform",
 	"home.tagline": "Aprende algo nuevo. Pruébalo tú mismo. Construye algo mejor.",
@@ -761,6 +790,9 @@ const pt: Record<UiKey, string> = {
 	"nav.categories": "Categorias",
 	"nav.menu": "Menu",
 	"nav.platform": "Liberta Platform",
+	"nav.projects": "Lista de projetos",
+	"nav.companies": "Empresas",
+	"nav.connect": "Conectar",
 	"site.description": "Pensamentos, histórias e ideias da Libertta.",
 	"home.heading": "Liberta Platform",
 	"home.tagline": "Aprenda algo novo. Experimente você mesmo. Construa algo melhor.",
@@ -878,6 +910,9 @@ const dictionaries: Record<Locale, Record<UiKey, string>> = {
 		"nav.categories": "Категории",
 		"nav.menu": "Меню",
 		"nav.platform": "Liberta Platform",
+		"nav.projects": "Список проектов",
+		"nav.companies": "Компании",
+		"nav.connect": "Связаться",
 		"site.description": "Мысли, истории и идеи от Libertta.",
 		"lang.switch": "Сменить язык",
 		"toc.label": "Содержание",

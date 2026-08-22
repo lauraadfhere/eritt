@@ -260,7 +260,7 @@ export function DashboardLayout({ children, role }: DashboardLayoutProps) {
               <button
                 type="button"
                 onClick={() => setProfileDropdownOpen((v) => !v)}
-                className="block p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc]/40 rounded-full"
+                className="block p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc]/40 rounded-full relative"
                 aria-label="Account menu"
                 aria-expanded={profileDropdownOpen}
               >
@@ -270,6 +270,13 @@ export function DashboardLayout({ children, role }: DashboardLayoutProps) {
                   size={34}
                   className="ring-0 shadow-none"
                 />
+                <div className="absolute -bottom-0.5 -right-0.5 h-4 w-4 bg-gradient-to-br from-teal-500 to-teal-600 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+                  <img
+                    src="/login.png"
+                    alt="Login"
+                    className="h-2.5 w-2.5 opacity-90 invert"
+                  />
+                </div>
               </button>
 
               {profileDropdownOpen && (

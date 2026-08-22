@@ -9,6 +9,7 @@ import { userDisplayName } from '@/lib/blog/auth';
 
 const NAV = [
   { href: '/admin', label: 'Posts' },
+  { href: '/admin/projects', label: 'Projects' },
   { href: '/admin/comments', label: 'Comments' },
   { href: '/admin/subscribers', label: 'Subscribers' },
   { href: '/admin/notifications', label: 'Notifications' },

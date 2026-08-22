@@ -3,6 +3,7 @@ import AdminCommentsPage from "@/app/[locale]/admin/comments/page";
 import AdminSubscribersPage from "@/app/[locale]/admin/subscribers/page";
 import AdminAnalyticsPage from "@/app/[locale]/admin/analytics/page";
 import AdminSettingsPage from "@/app/[locale]/admin/settings/page";
+import AdminProjectsPage from "@/app/[locale]/admin/projects/page";
 import AdminNotificationsPage from "@/app/[locale]/admin/notifications/page";
 import AdminProfilePage from "@/app/[locale]/admin/profile/page";
 import NewPostPage from "@/app/[locale]/admin/posts/new/page";
@@ -37,6 +38,14 @@ export function AdminAnalytics() {
 	return (
 		<AdminApp>
 			<AdminAnalyticsPage />
+		</AdminApp>
+	);
+}
+
+export function AdminProjects() {
+	return (
+		<AdminApp>
+			<AdminProjectsPage />
 		</AdminApp>
 	);
 }

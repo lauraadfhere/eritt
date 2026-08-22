@@ -31,6 +31,7 @@ const adminHref = localizedPath(locale, "/admin/");
 				</a>
 				<nav class="admin-nav">
 					<a href={adminHref} data-admin-nav="posts">{t(locale, "admin.nav.posts")}</a>
+					<a href={localizedPath(locale, "/admin/projects/")} data-admin-nav="projects">{t(locale, "admin.nav.projects")}</a>
 					<a href={localizedPath(locale, "/admin/comments/")} data-admin-nav="comments">{t(locale, "admin.nav.comments")}</a>
 					<a href={localizedPath(locale, "/admin/subscribers/")} data-admin-nav="subscribers">{t(locale, "admin.nav.subscribers")}</a>
 					<a href={localizedPath(locale, "/admin/analytics/")} data-admin-nav="analytics">{t(locale, "admin.nav.analytics")}</a>

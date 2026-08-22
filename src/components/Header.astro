@@ -15,7 +15,8 @@ const locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const homeHref = localizedPath(locale, "/");
 const blogHref = localizedPath(locale, "/blog/");
 const aboutHref = localizedPath(locale, "/about/");
-const platformHref = localizedPath(locale, "/about/");
+const projectsHref = localizedPath(locale, "/projects/");
+const companiesHref = localizedPath(locale, "/companies/");
 const categoriesHref = localizedPath(locale, "/categories/");
 const contactHref = localizedPath(locale, "/contact/");
 const policiesHref = localizedPath(locale, "/policies/");
@@ -33,10 +34,10 @@ const spaceHref = localizedPath(locale, "/space/");
 			<HeaderLink href={homeHref}>{t(locale, "nav.home")}</HeaderLink>
 			<HeaderLink href={blogHref}>{t(locale, "nav.blog")}</HeaderLink>
 			<HeaderLink href={aboutHref}>{t(locale, "nav.about")}</HeaderLink>
-			<HeaderLink href={platformHref}>{t(locale, "nav.platform")}</HeaderLink>
+			<HeaderLink href={projectsHref}>{t(locale, "nav.projects")}</HeaderLink>
 			<HeaderLink href={categoriesHref}>{t(locale, "nav.categories")}</HeaderLink>
 			<HeaderLink href={contactHref}>{t(locale, "nav.contact")}</HeaderLink>
-			<HeaderLink href={policiesHref}>{t(locale, "nav.policies")}</HeaderLink>
+			<HeaderLink href={companiesHref}>{t(locale, "nav.companies")}</HeaderLink>
 		</div>
 		<div class="header-actions">
 			<button
@@ -54,10 +55,7 @@ const spaceHref = localizedPath(locale, "/space/");
 				aria-label={t(locale, "nav.signIn")}
 				title={t(locale, "nav.signIn")}
 			>
-				<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-					<path d="M20 21a8 8 0 0 0-16 0"></path>
-					<circle cx="12" cy="8" r="4"></circle>
-				</svg>
+				<img src="/login.png" alt="" class="header-login-icon" width="22" height="22" />
 			</button>
 			<HeaderSearch locale={locale} />
 			<LanguageSwitcher locale={locale} />
@@ -103,13 +101,45 @@ const spaceHref = localizedPath(locale, "/space/");
 			<a href={homeHref} class="mobile-menu-link">{t(locale, "nav.home")}</a>
 			<a href={blogHref} class="mobile-menu-link">{t(locale, "nav.blog")}</a>
 			<a href={aboutHref} class="mobile-menu-link">{t(locale, "nav.about")}</a>
-			<a href={platformHref} class="mobile-menu-link">{t(locale, "nav.platform")}</a>
+			<a href={projectsHref} class="mobile-menu-link">{t(locale, "nav.projects")}</a>
 			<a href={categoriesHref} class="mobile-menu-link">{t(locale, "nav.categories")}</a>
 			<a href={contactHref} class="mobile-menu-link">{t(locale, "nav.contact")}</a>
-			<a href={policiesHref} class="mobile-menu-link">{t(locale, "nav.policies")}</a>
-			<button type="button" class="mobile-menu-link mobile-menu-subscribe" data-subscribe-open>
-				{t(locale, "nav.subscribe")}
-			</button>
+			<a href={companiesHref} class="mobile-menu-link">{t(locale, "nav.companies")}</a>
+			<div class="mobile-menu-actions">
+				<p class="mobile-menu-connect">{t(locale, "nav.connect")}</p>
+				<div class="social-links mobile-menu-social">
+					<a href="https://m.webtoo.ls/@astro" target="_blank" rel="noopener noreferrer">
+						<span class="sr-only">Follow Astro on Mastodon</span>
+						<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28"
+							><path
+								fill="currentColor"
+								d="M11.19 12.195c2.016-.24 3.77-1.475 3.99-2.603.348-1.778.32-4.339.32-4.339 0-3.47-2.286-4.488-2.286-4.488C12.062.238 10.083.017 8.027 0h-.05C5.92.017 3.942.238 2.79.765c0 0-2.285 1.017-2.285 4.488l-.002.662c-.004.64-.007 1.35.011 2.091.083 3.394.626 6.74 3.78 7.57 1.454.383 2.703.463 3.709.408 1.823-.1 2.847-.647 2.847-.647l-.06-1.317s-1.303.41-2.767.36c-1.45-.05-2.98-.156-3.215-1.928a3.614 3.614 0 0 1-.033-.496s1.424.346 3.228.428c1.103.05 2.137-.064 3.188-.189zm1.613-2.47H11.13v-4.08c0-.859-.364-1.295-1.091-1.295-.804 0-1.207.517-1.207 1.541v2.233H7.168V5.89c0-1.024-.403-1.541-1.207-1.541-.727 0-1.091.436-1.091 1.296v4.079H3.197V5.522c0-.859.22-1.541.66-2.046.456-.505 1.052-.764 1.793-.764.856 0 1.504.328 1.933.983L8 4.39l.417-.695c.429-.655 1.077-.983 1.934-.983.74 0 1.336.259 1.791.764.442.505.661 1.187.661 2.046v4.203z"
+							></path></svg
+						>
+					</a>
+					<a href="https://x.com/liberttin" target="_blank" rel="noopener noreferrer">
+						<span class="sr-only">Follow Libertta on X</span>
+						<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28"
+							><path
+								fill="currentColor"
+								d="M12.163 1.5h2.205l-4.818 5.507L15.5 14.5h-4.938l-3.868-5.054L2.3 14.5H.094l5.152-5.891L.5 1.5h5.063l3.495 4.633L12.163 1.5zm-.774 11.668h1.222L4.764 2.76H3.452l7.937 10.408z"
+							></path></svg
+						>
+					</a>
+					<a href="https://github.com/withastro/astro" target="_blank" rel="noopener noreferrer">
+						<span class="sr-only">Go to Astro's GitHub repo</span>
+						<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28"
+							><path
+								fill="currentColor"
+								d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+							></path></svg
+						>
+					</a>
+				</div>
+				<button type="button" class="header-subscribe mobile-menu-subscribe" data-subscribe-open>
+					{t(locale, "nav.subscribe")}
+				</button>
+			</div>
 			<button type="button" class="mobile-menu-link" data-login-open data-mobile-user>
 				{t(locale, "nav.signIn")}
 			</button>
@@ -194,7 +224,7 @@ const spaceHref = localizedPath(locale, "/space/");
 </div>
 <LoginModal locale={locale} />
 <script>
-	import { isAdminUser, loginUser } from "../lib/blog/auth";
+	import { isAdminUser, loginUser, fetchCurrentUser, profilePictureUrl, userDisplayName } from "../lib/blog/auth";
 	import { readStoredUser, storeUser } from "../lib/auth-session";
 	import { addNewsletterSubscription } from "../lib/blog/newsletter";
 	import { recordVisit } from "../lib/blog/visit-history";
@@ -231,13 +261,72 @@ const spaceHref = localizedPath(locale, "/space/");
 		});
 	}
 
-	const user = readStoredUser();
-	const isAdmin = isAdminUser(user);
 	const userBtn = document.querySelector<HTMLElement>("[data-header-user]");
 	const mobileUser = document.querySelector<HTMLElement>("[data-mobile-user]");
 	const headerEl = document.querySelector<HTMLElement>("header");
 	const adminPath = headerEl?.dataset.adminHref;
 	const spacePath = headerEl?.dataset.spaceHref || "/en/space/";
+
+	const paintHeaderUser = (current: ReturnType<typeof readStoredUser>) => {
+		if (!userBtn) return;
+
+		userBtn.replaceChildren();
+
+		if (!current) {
+			const img = document.createElement("img");
+			img.src = "/login.png";
+			img.alt = "";
+			img.className = "header-login-icon";
+			img.width = 22;
+			img.height = 22;
+			userBtn.append(img);
+			userBtn.setAttribute("aria-label", "Sign in");
+			userBtn.setAttribute("title", "Sign in");
+			if (mobileUser) mobileUser.textContent = "Sign in";
+			return;
+		}
+
+		const name = userDisplayName(current);
+		const avatar = profilePictureUrl(current);
+		if (avatar) {
+			const img = document.createElement("img");
+			img.src = avatar;
+			img.alt = "";
+			img.className = "header-login-icon header-user-avatar";
+			img.width = 22;
+			img.height = 22;
+			userBtn.append(img);
+		} else {
+			const initial = document.createElement("span");
+			initial.className = "header-user-initial";
+			initial.textContent = (name.charAt(0) || "U").toUpperCase();
+			userBtn.append(initial);
+		}
+
+		userBtn.setAttribute("aria-label", name);
+		userBtn.setAttribute("title", name);
+		if (mobileUser) mobileUser.textContent = name;
+	};
+
+	let user = readStoredUser();
+	paintHeaderUser(user);
+
+	if (user?.sessionToken) {
+		fetchCurrentUser(user.sessionToken).then((fresh) => {
+			if (!fresh) return;
+			user = { ...fresh, sessionToken: user!.sessionToken };
+			storeUser(user);
+			paintHeaderUser(user);
+		});
+	}
+
+	window.addEventListener("storage", (event) => {
+		if (event.key !== "billiant.user") return;
+		user = readStoredUser();
+		paintHeaderUser(user);
+	});
+
+	const isAdmin = () => isAdminUser(readStoredUser());
 
 	recordVisit(window.location.pathname, document.title);
 
@@ -281,11 +370,12 @@ const spaceHref = localizedPath(locale, "/space/");
 
 	const goAdminOrOpenLogin = (event: Event) => {
 		event.preventDefault();
-		if (isAdmin && adminPath) {
+		const current = readStoredUser();
+		if (isAdminUser(current) && adminPath) {
 			window.location.href = adminPath;
 			return;
 		}
-		if (user && spacePath) {
+		if (current && spacePath) {
 			window.location.href = spacePath;
 			return;
 		}
@@ -351,6 +441,7 @@ const spaceHref = localizedPath(locale, "/space/");
 		try {
 			const nextUser = await loginUser(email, password);
 			storeUser(nextUser);
+			paintHeaderUser(nextUser);
 			window.location.href = isAdminUser(nextUser) ? loginAdminHref : loginSpaceHref;
 		} catch (err) {
 			showLoginError(err instanceof Error ? err.message : "Sign in failed.");
@@ -365,7 +456,7 @@ const spaceHref = localizedPath(locale, "/space/");
 	// Deep-link: /login or ?signin=1 opens the popup on the current page.
 	const params = new URLSearchParams(window.location.search);
 	if (params.get("signin") === "1" || /\/login\/?$/.test(window.location.pathname)) {
-		if (!isAdmin) openLogin();
+		if (!isAdmin()) openLogin();
 	}
 
 	const subscribeModal = document.querySelector<HTMLElement>("[data-subscribe-modal]");
@@ -559,6 +650,33 @@ const spaceHref = localizedPath(locale, "/space/");
 		transition: color 0.15s ease, opacity 0.15s ease;
 	}
 
+	.header-login-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.header-user-avatar {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+
+	.header-user-initial {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 999px;
+		background: #0d9488;
+		color: #fff;
+		font-size: 0.7rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+
 	.header-user:hover,
 	.header-user:focus,
 	.header-user:focus-visible {
@@ -636,7 +754,34 @@ const spaceHref = localizedPath(locale, "/space/");
 	}
 
 	.mobile-menu.open {
-		max-height: 520px;
+		max-height: 90vh;
+		overflow-y: auto;
+	}
+
+	.mobile-menu-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.75rem 1.25rem 1rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.mobile-menu-subscribe {
+		width: auto;
+	}
+
+	.mobile-menu-connect {
+		margin: 0;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.5);
+	}
+
+	.mobile-menu-social {
+		display: flex;
 	}
 
 	.subscribe-modal[hidden] {
@@ -1026,7 +1171,7 @@ const spaceHref = localizedPath(locale, "/space/");
 			display: block;
 		}
 
-		.social-links {
+		.header-actions > .social-links {
 			display: none;
 		}
 
@@ -1034,8 +1179,8 @@ const spaceHref = localizedPath(locale, "/space/");
 			gap: 0.35rem;
 		}
 
-		.header-subscribe,
-		.header-user {
+		.header-actions > .header-subscribe,
+		.header-actions > .header-user {
 			display: none;
 		}
 	}

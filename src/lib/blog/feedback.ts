@@ -161,6 +161,7 @@ export async function getAllFeedbackStats(): Promise<{
   overall: FeedbackTotals;
   byPost: PostFeedbackStat[];
   recent: ArticleFeedback[];
+  votes: ArticleFeedback[];
 }> {
   const url = new URL(`${PARSE_SERVER_URL}/classes/${FEEDBACK_CLASS}`);
   url.searchParams.set('order', '-createdAt');
@@ -170,6 +171,7 @@ export async function getAllFeedbackStats(): Promise<{
     overall: { yes: 0, no: 0, total: 0 },
     byPost: [] as PostFeedbackStat[],
     recent: [] as ArticleFeedback[],
+    votes: [] as ArticleFeedback[],
   };
 
   try {
@@ -214,6 +216,7 @@ export async function getAllFeedbackStats(): Promise<{
       overall: { yes, no, total: yes + no },
       byPost: Array.from(byPostMap.values()).sort((a, b) => b.total - a.total),
       recent: records.slice(0, 40),
+      votes: records,
     };
   } catch {
     return empty;

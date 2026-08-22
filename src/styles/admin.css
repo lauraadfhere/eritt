@@ -77,6 +77,130 @@
 	background: rgba(255, 255, 255, 0.08) !important;
 }
 
+/* Home2 — same header chrome, white public nav links */
+.admin-react-root .home2-shell header a.home2-nav-link,
+.home2-shell header a.home2-nav-link {
+	color: #ffffff !important;
+	text-decoration: none !important;
+	background: transparent !important;
+	border-radius: 0;
+	padding: 0.25rem 0.5rem;
+	white-space: nowrap;
+}
+
+.admin-react-root .home2-shell header a.home2-nav-link:hover,
+.home2-shell header a.home2-nav-link:hover {
+	color: #ffffff !important;
+	opacity: 0.8;
+	background: transparent !important;
+	text-decoration: underline !important;
+	text-decoration-color: #ffffff !important;
+	text-underline-offset: 3px;
+}
+
+.home2-shell header .home2-subscribe {
+	color: #ffffff !important;
+	background: transparent !important;
+	text-decoration: none !important;
+}
+
+.home2-shell header .home2-subscribe:hover {
+	color: #000000 !important;
+	background: #ffffff !important;
+}
+
+.home2-shell .header-search {
+	display: flex;
+	align-items: center;
+}
+
+.home2-shell .search-toggle,
+.home2-shell .search-close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.35rem;
+	border: none;
+	background: transparent;
+	color: #fff;
+	cursor: pointer;
+	transition: color 0.15s ease;
+}
+
+.home2-shell .search-toggle:hover,
+.home2-shell .search-close:hover {
+	color: #d1d5db;
+}
+
+.home2-shell .search-form {
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+
+.home2-shell .search-form-inline .search-input {
+	width: 14rem;
+}
+
+.home2-shell .search-input {
+	padding: 0.5rem 2rem 0.5rem 0.75rem;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 0;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font-size: 0.875rem;
+	outline: none;
+	transition: all 0.2s ease;
+}
+
+.home2-shell .search-input::placeholder {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.home2-shell .search-input:focus {
+	border-color: rgba(255, 255, 255, 0.6);
+	background: rgba(255, 255, 255, 0.15);
+}
+
+.home2-shell .search-close {
+	position: absolute;
+	right: 0.25rem;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+.home2-shell .search-mobile-panel {
+	background: #111;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 0.75rem 1.25rem;
+}
+
+.home2-shell .search-form-mobile {
+	width: 100%;
+	position: relative;
+}
+
+.home2-shell .search-form-mobile .search-input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.home2-footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2.5rem 1.25rem;
+	background: #e5e7eb;
+	border-top: 1px solid #d1d5db;
+}
+
+.home2-footer .brand-logo__text {
+	color: #111827 !important;
+}
+
+.home2-footer .brand-logo__icon {
+	filter: brightness(0) !important;
+}
+
 /* Wider main admin content — fills below the header */
 .admin-main-wrap {
 	flex: 1 1 auto;

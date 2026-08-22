@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { X, Loader2 } from 'lucide-react';
 import { Link, useRouter } from '@/i18n/routing';
 import { useAuth } from './AuthProvider';
@@ -133,14 +132,9 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
         </button>
 
         <div className="flex flex-1 flex-col items-center px-8 pb-10 pt-16 text-center sm:px-10">
-          <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-black">
-            <Image
-              src="/BRAND.png"
-              alt={SITE_NAME}
-              width={96}
-              height={32}
-              className="h-5 w-auto brightness-0 invert"
-            />
+          <div className="flex h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-full bg-black">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/favicon.svg" alt={SITE_NAME} className="h-10 w-10 object-contain brightness-0 invert" />
           </div>
 
           <h2 className="mt-6 text-[1.65rem] font-bold leading-tight tracking-tight text-gray-900 sm:text-[1.85rem]">

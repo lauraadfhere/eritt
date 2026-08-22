@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Link, useRouter } from '@/i18n/routing';
-import { Menu, X, Search, ChevronDown } from 'lucide-react';
+import { Menu, X, Search, ChevronDown, Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SubscribeModal } from '@/components/modals/SubscribeModal';
@@ -16,6 +16,14 @@ import { AccountControl } from '@/components/auth/AccountControl';
 import { categoryPath } from '@/lib/blog/config';
 
 const FOUND_URL = 'https://found.billiant.blog';
+
+const SOCIAL_LINKS = [
+  { icon: Twitter, href: 'https://twitter.com/billiant', label: 'Twitter' },
+  { icon: Facebook, href: 'https://facebook.com/billiant', label: 'Facebook' },
+  { icon: Instagram, href: 'https://instagram.com/billiant', label: 'Instagram' },
+  { icon: Youtube, href: 'https://youtube.com/@billiant', label: 'YouTube' },
+  { icon: Linkedin, href: 'https://linkedin.com/company/billiant', label: 'LinkedIn' },
+] as const;
 
 /** Canonical category labels shown in the Categories dropdown. */
 export const HEADER_CATEGORIES = [
@@ -58,6 +66,9 @@ function DropdownPanel({
   items,
   sections,
   footer,
+  subscribeLabel,
+  connectLabel,
+  onSubscribe,
   onNavigate,
 }: {
   title: string;
@@ -66,6 +77,9 @@ function DropdownPanel({
   items?: MenuPanelItem[];
   sections?: MenuPanelSection[];
   footer?: { name: string; href?: string; external?: boolean; onClick?: () => void };
+  subscribeLabel: string;
+  connectLabel: string;
+  onSubscribe: () => void;
   onNavigate?: () => void;
 }) {
   return (
@@ -78,6 +92,39 @@ function DropdownPanel({
       sections={sections}
       footer={footer}
       onNavigate={onNavigate}
+      actions={
+        <div className="mt-4 border-t border-gray-300 pt-4 space-y-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500 mb-2">
+              {connectLabel}
+            </p>
+            <div className="flex items-center gap-2">
+              {SOCIAL_LINKS.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full border border-gray-300 text-gray-900 hover:bg-gray-900 hover:text-white transition-colors"
+                    aria-label={social.label}
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onSubscribe}
+            className="w-full px-4 py-1.5 text-sm font-medium tracking-wide rounded-full border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white transition-colors"
+          >
+            {subscribeLabel}
+          </button>
+        </div>
+      }
     />
   );
 }
@@ -140,6 +187,12 @@ export function Header(_props?: { categories?: string[]; tags?: string[] }) {
           titleHref="/"
           items={categoryItems}
           footer={{ name: t('menus.andMore'), href: '/' }}
+          subscribeLabel={t('subscribe')}
+          connectLabel={t('connect')}
+          onSubscribe={() => {
+            onNavigate?.();
+            setSubscribeModalOpen(true);
+          }}
           onNavigate={onNavigate}
         />
       );
@@ -151,6 +204,12 @@ export function Header(_props?: { categories?: string[]; tags?: string[] }) {
         titleHref="/resources"
         sections={moreSections}
         footer={{ name: 'found.billiant.blog', href: FOUND_URL, external: true }}
+        subscribeLabel={t('subscribe')}
+        connectLabel={t('connect')}
+        onSubscribe={() => {
+          onNavigate?.();
+          setSubscribeModalOpen(true);
+        }}
         onNavigate={onNavigate}
       />
     );
@@ -371,8 +430,42 @@ export function Header(_props?: { categories?: string[]; tags?: string[] }) {
                 );
               })}
 
-              <div className="pt-3 border-t border-white/10">
+              <div className="pt-3 border-t border-white/10 space-y-4">
                 <LanguageSwitcher />
+
+                <div>
+                  <p className="text-xs uppercase tracking-wide text-white/50 mb-2">
+                    {t('connect')}
+                  </p>
+                  <div className="flex items-center gap-3">
+                    {SOCIAL_LINKS.map((social) => {
+                      const Icon = social.icon;
+                      return (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-2 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-colors"
+                          aria-label={social.label}
+                        >
+                          <Icon className="h-4 w-4" strokeWidth={1.75} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setSubscribeModalOpen(true);
+                  }}
+                  className="w-full px-4 py-2.5 text-sm font-medium tracking-wide rounded-full border border-white text-white hover:bg-white hover:text-black transition-colors"
+                >
+                  {t('subscribe')}
+                </button>
               </div>
             </div>
           </div>

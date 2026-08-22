@@ -12,6 +12,7 @@ export const PARSE_JAVASCRIPT_KEY =
 	"5828916ef66b1aba0ab4efdb2724c00f27a6560ba126509ca1bbccff3a13e56c";
 
 export const POST_CLASSES = ["Article", "BlogPost"] as const;
+export const PROJECT_CLASS = "Project";
 
 // Comment threads are stored under these class names (legacy + current).
 export const COMMENT_CLASSES = ["Comment", "BlogComment"] as const;

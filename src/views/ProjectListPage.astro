@@ -1,0 +1,141 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CookieBanner from "../components/CookieBanner.astro";
+import { getDir, localizedPath, type Locale } from "../i18n/locales";
+import { t } from "../i18n/ui";
+import { pageTitle } from "../i18n/title";
+import type { Project } from "../lib/blog/projects";
+
+interface Props {
+	locale: Locale;
+	projects: Project[];
+}
+
+const { locale, projects } = Astro.props;
+const dir = getDir(locale);
+const published = projects.filter((p) => p.status !== "draft");
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+	<head>
+		<BaseHead
+			title={pageTitle(locale, "projects.title")}
+			description={t(locale, "projects.subtitle")}
+			locale={locale}
+		/>
+	</head>
+	<body>
+		<Header locale={locale} />
+		<main>
+			<section class="page-header">
+				<p class="kicker">{published.length} {t(locale, "nav.projects")}</p>
+				<h1>{t(locale, "projects.title")}</h1>
+				<p>{t(locale, "projects.subtitle")}</p>
+			</section>
+
+			{
+				published.length === 0 ? (
+					<p class="empty">{t(locale, "projects.empty")}</p>
+				) : (
+					<ul class="project-list">
+						{published.map((project) => (
+							<li>
+								<article>
+									<h2>{project.title}</h2>
+									<p class="company">
+										<a href={localizedPath(locale, "/companies/")}>{project.company}</a>
+									</p>
+									{project.description ? (
+										<div class="desc" set:html={project.description} />
+									) : null}
+									{project.website ? (
+										<p>
+											<a href={project.website} target="_blank" rel="noopener noreferrer">
+												{project.website.replace(/^https?:\/\//, "")}
+											</a>
+										</p>
+									) : null}
+								</article>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</main>
+		<Footer locale={locale} />
+		<CookieBanner locale={locale} />
+	</body>
+</html>
+
+<style>
+	main {
+		width: min(720px, calc(100% - 2rem));
+		margin: 0 auto;
+		padding: 2.5rem 0 4rem;
+	}
+	.page-header {
+		margin-bottom: 2rem;
+	}
+	.kicker {
+		margin: 0 0 0.35rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #6b7280;
+	}
+	h1 {
+		margin: 0 0 0.5rem;
+		font-size: 2rem;
+	}
+	.page-header p:last-child {
+		margin: 0;
+		color: #4b5563;
+	}
+	.empty {
+		color: #6b7280;
+	}
+	.project-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+	article {
+		padding: 1.25rem 0;
+		border-top: 1px solid #e5e7eb;
+	}
+	h2 {
+		margin: 0 0 0.35rem;
+		font-size: 1.25rem;
+	}
+	.company {
+		margin: 0 0 0.5rem;
+		font-size: 0.9rem;
+		color: #6b7280;
+	}
+	.company a {
+		color: inherit;
+	}
+	.desc {
+		margin: 0;
+		color: #374151;
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+	.desc :global(p) {
+		margin: 0 0 0.65rem;
+	}
+	.desc :global(p:last-child) {
+		margin-bottom: 0;
+	}
+	.desc :global(a) {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+</style>
