@@ -1,11 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Loader2, Upload } from 'lucide-react';
+import { Loader2, Upload, Edit2, Trash2 } from 'lucide-react';
 import { AdminPanelHeader } from '@/components/admin/AdminRefreshButton';
 import { RichEditor } from '@/components/admin/RichEditor';
 import { useAuth } from '@/components/auth/AuthProvider';
-import { createProject, getProjects, type Project } from '@/lib/blog/projects';
+import { createProject, getProjects, updateProject, deleteProject, type Project } from '@/lib/blog/projects';
 import { uploadImage } from '@/lib/blog/upload';
 import { Link } from '@/i18n/routing';
 
@@ -16,6 +16,7 @@ export default function AdminProjectsPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [company, setCompany] = useState('');
   const [description, setDescription] = useState('');
@@ -46,26 +47,61 @@ export default function AdminProjectsPage() {
     }
   };
 
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setCompany('');
+    setDescription('');
+    setWebsite('');
+    setImageUrl('');
+    setStatus('published');
+    setError('');
+  };
+
+  const onEdit = (project: Project) => {
+    setEditingId(project.id);
+    setTitle(project.title);
+    setCompany(project.company);
+    setDescription(project.description);
+    setWebsite(project.website);
+    setImageUrl(project.imageUrl);
+    setStatus(project.status);
+  };
+
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
     setSaving(true);
     try {
-      await createProject(
-        { title, company, description, website, imageUrl, status },
-        user?.sessionToken
-      );
-      setTitle('');
-      setCompany('');
-      setDescription('');
-      setWebsite('');
-      setImageUrl('');
-      setStatus('published');
+      if (editingId) {
+        await updateProject(
+          editingId,
+          { title, company, description, website, imageUrl, status },
+          user?.sessionToken
+        );
+      } else {
+        await createProject(
+          { title, company, description, website, imageUrl, status },
+          user?.sessionToken
+        );
+      }
+      resetForm();
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create the project.');
+      setError(err instanceof Error ? err.message : 'Could not save the project.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const onDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this project?')) return;
+    setError('');
+    try {
+      await deleteProject(id, user?.sessionToken);
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not delete the project.');
     }
   };
 
@@ -90,6 +126,21 @@ export default function AdminProjectsPage() {
       </div>
 
       <form onSubmit={onSubmit} className="admin-panel mt-6 space-y-4 p-5">
+        {editingId && (
+          <div className="flex items-center justify-between rounded-md border border-blue-200 bg-blue-50 p-3">
+            <span className="text-sm font-medium text-blue-900">
+              Editing: <strong>{title || 'Untitled'}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={resetForm}
+              className="text-sm text-blue-700 hover:text-blue-900 underline"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+        
         <div className="grid gap-3 md:grid-cols-2">
           <label className="block text-sm">
             <span className="mb-1 block font-medium">Title</span>
@@ -175,9 +226,20 @@ export default function AdminProjectsPage() {
         </div>
 
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        <button type="submit" disabled={saving || uploading} className="admin-btn">
-          {saving ? 'Saving…' : 'Create project'}
-        </button>
+        <div className="flex gap-2">
+          <button type="submit" disabled={saving || uploading} className="admin-btn">
+            {saving ? 'Saving…' : editingId ? 'Update project' : 'Create project'}
+          </button>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="admin-btn admin-btn-ghost"
+            >
+              Cancel
+            </button>
+          )}
+        </div>
       </form>
 
       <div className="admin-panel mt-6 overflow-hidden">
@@ -194,38 +256,58 @@ export default function AdminProjectsPage() {
         ) : (
           <ul className="divide-y divide-gray-200">
             {projects.map((project) => (
-              <li key={project.id} className="flex gap-4 px-5 py-3.5 text-sm">
-                {project.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={project.imageUrl}
-                    alt=""
-                    className="h-14 w-20 shrink-0 rounded object-cover border border-gray-200"
-                  />
-                ) : (
-                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded border border-dashed border-gray-300 bg-gray-50 text-[10px] uppercase tracking-wide text-gray-400">
-                    No image
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium text-black">{project.title}</p>
-                  <p className="text-xs text-gray-500">
-                    {project.company}
-                    {project.status ? ` · ${project.status}` : ''}
-                    {project.createdAt
-                      ? ` · ${new Date(project.createdAt).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                        })}`
-                      : ''}
-                  </p>
-                  {project.description ? (
-                    <div
-                      className="mt-1 line-clamp-2 text-xs text-gray-600 [&_*]:inline [&_*]:m-0"
-                      dangerouslySetInnerHTML={{ __html: project.description }}
+              <li key={project.id} className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm hover:bg-gray-50">
+                <div className="flex gap-4 min-w-0 flex-1">
+                  {project.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={project.imageUrl}
+                      alt=""
+                      className="h-14 w-20 shrink-0 rounded object-cover border border-gray-200"
                     />
-                  ) : null}
+                  ) : (
+                    <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded border border-dashed border-gray-300 bg-gray-50 text-[10px] uppercase tracking-wide text-gray-400">
+                      No image
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-black">{project.title}</p>
+                    <p className="text-xs text-gray-500">
+                      {project.company}
+                      {project.status ? ` · ${project.status}` : ''}
+                      {project.createdAt
+                        ? ` · ${new Date(project.createdAt).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                          })}`
+                        : ''}
+                    </p>
+                    {project.description ? (
+                      <div
+                        className="mt-1 line-clamp-2 text-xs text-gray-600 [&_*]:inline [&_*]:m-0"
+                        dangerouslySetInnerHTML={{ __html: project.description }}
+                      />
+                    ) : null}
+                  </div>
+                </div>
+                <div className="flex gap-2 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onEdit(project)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                  >
+                    <Edit2 className="h-3 w-3" />
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDelete(project.id)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                    Delete
+                  </button>
                 </div>
               </li>
             ))}

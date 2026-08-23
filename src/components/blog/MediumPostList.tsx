@@ -5,6 +5,7 @@ import { MessageSquare } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { categoryPath } from '@/lib/blog/config';
 import { formatPostDate, type BlogPost } from '@/lib/blog/parse';
+import { readCachedSeoSettings } from '@/lib/blog/seo-settings';
 
 /**
  * Medium-inspired feed: plain white rows, black titles, hairline rules.
@@ -12,6 +13,8 @@ import { formatPostDate, type BlogPost } from '@/lib/blog/parse';
  */
 export function MediumPostCard({ post, locale }: { post: BlogPost; locale: string }) {
   const t = useTranslations('Blog');
+  const seoSettings = readCachedSeoSettings();
+  const imageUrl = post.imageUrl || seoSettings.defaultPostCoverUrl;
 
   return (
     <article className="border-b border-gray-200 py-8 first:pt-2 last:border-b-0">
@@ -55,14 +58,14 @@ export function MediumPostCard({ post, locale }: { post: BlogPost; locale: strin
           </p>
         </div>
 
-        {post.imageUrl && (
+        {imageUrl && (
           <Link
             href={`/blog/${post.slug}`}
             className="relative hidden h-[72px] w-[100px] flex-shrink-0 overflow-hidden bg-gray-100 sm:block md:h-[100px] md:w-[140px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={post.imageUrl}
+              src={imageUrl}
               alt=""
               loading="lazy"
               decoding="async"

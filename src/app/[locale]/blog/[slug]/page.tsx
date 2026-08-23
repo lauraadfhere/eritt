@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const description = post.excerpt || stripHtml(post.content).slice(0, 160);
   const url = `${SITE_URL}/${locale}/blog/${post.slug}`;
-  const shareImage = post.imageUrl || absoluteAssetUrl(seo.ogImageUrl);
+  const postImageUrl = post.imageUrl || seo.defaultPostCoverUrl;
+  const shareImage = postImageUrl || absoluteAssetUrl(seo.ogImageUrl);
 
   return {
     title: post.title,
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           description,
           slug: post.slug,
           locale,
-          image: post.imageUrl,
+          image: postImageUrl,
           author: post.author,
           publishedAt: post.publishedAt,
           updatedAt: post.updatedAt,
@@ -166,12 +167,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Cover image */}
-          {post.imageUrl && (
+          {postImageUrl && (
             <figure className="mb-10 -mx-6 md:-mx-12">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={post.imageUrl}
+                  src={postImageUrl}
                   alt={post.imageCaption || post.title}
                   loading="eager"
                   decoding="async"

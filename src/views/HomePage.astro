@@ -10,11 +10,13 @@ import { DEFAULT_LOCALE, getDir, localizedPath, type Locale } from "../i18n/loca
 import { t } from "../i18n/ui";
 import { pageTitle } from "../i18n/title";
 import { localizeCategory } from "../i18n/category";
+import { fetchSeoSettings } from "../lib/blog/seo-settings";
 
 type Props = { locale?: Locale };
 const locale = Astro.props.locale ?? DEFAULT_LOCALE;
 const { items: posts } = await getBlogPosts(1, 6);
 const dir = getDir(locale);
+const seoSettings = await fetchSeoSettings();
 ---
 
 <!doctype html>
@@ -25,36 +27,15 @@ const dir = getDir(locale);
 			.hero { margin-bottom: 2rem; }
 			.hero h1 {
 				margin-bottom: 0.5rem;
-				display: inline-flex;
-				align-items: center;
-				gap: 0.4rem;
+				font-size: 2.5rem;
+				font-weight: 800;
+				letter-spacing: -0.02em;
 			}
-			.hero-wave {
-				display: inline-block;
-				font-size: 0.85em;
-				line-height: 1;
-				color: #000;
-				filter: grayscale(1) brightness(0);
-				transform-origin: 70% 70%;
-				animation: hero-wave 1.8s ease-in-out infinite;
-			}
-			@keyframes hero-wave {
-				0%,
-				100% {
-					transform: rotate(0deg);
-				}
-				15% {
-					transform: rotate(16deg);
-				}
-				30% {
-					transform: rotate(-8deg);
-				}
-				45% {
-					transform: rotate(14deg);
-				}
-				60% {
-					transform: rotate(0deg);
-				}
+			.hero p {
+				margin-top: 0.75rem;
+				font-size: 1.1rem;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
 			}
 			.latest-header {
 				display: flex;
@@ -78,13 +59,10 @@ const dir = getDir(locale);
 		</style>
 	</head>
 	<body>
-		<Header locale={locale} />
+		<Header locale={locale} headerStyle={seoSettings.headerStyle} />
 		<main>
 			<section class="hero">
-				<h1>
-					{t(locale, "home.heading")}
-					<span class="hero-wave" aria-hidden="true">👋</span>
-				</h1>
+				<h1>{t(locale, "home.heading")}</h1>
 				<p>{t(locale, "home.tagline")}</p>
 			</section>
 			<section>

@@ -1,0 +1,207 @@
+---
+interface Props {
+  phrases: string[];
+  locale?: string;
+}
+
+const { phrases = [], locale = "en" } = Astro.props;
+
+// Default phrases if none provided
+const defaultPhrases = [
+  "Learn something new.",
+  "Try it yourself.",
+  "Build something better."
+];
+
+const displayPhrases = phrases.length > 0 ? phrases : defaultPhrases;
+---
+
+<div class="dynamic-heading-transition">
+  <div class="phrase-container">
+    {displayPhrases.map((phrase, index) => (
+      <p class="phrase" data-index={index} key={index}>
+        {phrase}
+      </p>
+    ))}
+  </div>
+</div>
+
+<style define:vars={{ phraseCount: displayPhrases.length }}>
+  .dynamic-heading-transition {
+    width: 100%;
+    overflow: hidden;
+    perspective: 1000px;
+  }
+
+  .phrase-container {
+    position: relative;
+    height: 2em;
+    display: flex;
+    align-items: center;
+  }
+
+  .phrase {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #4b5563;
+    font-weight: 400;
+    animation: phraseTransition calc(var(--total-duration, 12s)) steps(var(--phrase-count, 3), end) infinite;
+    
+    /* Base styling */
+    letter-spacing: 0.3px;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Individual timing for each phrase */
+  .phrase[data-index="0"] {
+    animation-delay: 0s;
+    animation-name: phraseFadeInOut0;
+  }
+
+  .phrase[data-index="1"] {
+    animation-delay: calc(-1 * (var(--total-duration, 12s) / var(--phrase-count, 3)));
+    animation-name: phraseFadeInOut1;
+  }
+
+  .phrase[data-index="2"] {
+    animation-delay: calc(-2 * (var(--total-duration, 12s) / var(--phrase-count, 3)));
+    animation-name: phraseFadeInOut2;
+  }
+
+  /* Animations with different text styling */
+  @keyframes phraseFadeInOut0 {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) rotateX(45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: italic;
+      font-weight: 400;
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: italic;
+      font-weight: 400;
+    }
+    40% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+  }
+
+  @keyframes phraseFadeInOut1 {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) rotateX(45deg);
+      font-style: normal;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: normal;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: normal;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+    40% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+      text-decoration: none;
+    }
+  }
+
+  @keyframes phraseFadeInOut2 {
+    0% {
+      opacity: 0;
+      transform: translateY(20px) rotateX(45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: italic;
+      font-weight: 700;
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+      font-style: italic;
+      font-weight: 700;
+    }
+    40% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-20px) rotateX(-45deg);
+      font-style: normal;
+      font-weight: 400;
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .phrase {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .phrase {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Prefers reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .phrase {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+  }
+</style>

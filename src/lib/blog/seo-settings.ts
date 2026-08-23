@@ -20,6 +20,8 @@ export const SEO_SETTINGS_EVENT = 'seoSettingsUpdated';
 
 export type HomeLayoutId = 'classic' | 'medium';
 
+export type HeaderStyleId = 'classic' | 'home2';
+
 export type LogoType = 'image' | 'text';
 
 export type LogoFontFamily = 
@@ -95,8 +97,12 @@ export type SeoSettings = {
   themeColor: string;
   /** Which homepage list style powers `/`. */
   homeLayout: HomeLayoutId;
+  /** Which header style to use globally */
+  headerStyle: HeaderStyleId;
   /** Logo configuration */
   logo: LogoSettings;
+  /** Default blog post cover image when post has no imageUrl */
+  defaultPostCoverUrl: string;
 };
 
 export const HOME_LAYOUT_OPTIONS: {
@@ -116,6 +122,23 @@ export const HOME_LAYOUT_OPTIONS: {
     label: 'Medium feed',
     description: 'Simple title / meta / excerpt rows with hairline dividers.',
     previewPath: '/home2',
+  },
+];
+
+export const HEADER_STYLE_OPTIONS: {
+  id: HeaderStyleId;
+  label: string;
+  description: string;
+}[] = [
+  {
+    id: 'classic',
+    label: 'Classic Header',
+    description: 'Original sticky white header with grey background dropdown panels.',
+  },
+  {
+    id: 'home2',
+    label: 'Home2 Header',
+    description: 'Black header bar with white links (admin-style, used on /home2).',
   },
 ];
 
@@ -201,7 +224,9 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
   twitterHandle: '@billiant',
   themeColor: '#0D9488',
   homeLayout: 'classic',
+  headerStyle: 'classic',
   logo: DEFAULT_LOGO_SETTINGS,
+  defaultPostCoverUrl: '/blog-placeholder-1.jpg',
 };
 
 function cleanString(value: unknown, fallback: string): string {
@@ -235,6 +260,11 @@ function normalize(raw: Partial<SeoSettings> | null | undefined): SeoSettings {
       ? merged.homeLayout
       : DEFAULT_SEO_SETTINGS.homeLayout;
 
+  const headerStyle: HeaderStyleId =
+    merged.headerStyle === 'home2' || merged.headerStyle === 'classic'
+      ? merged.headerStyle
+      : DEFAULT_SEO_SETTINGS.headerStyle;
+
   return {
     siteName: cleanString(merged.siteName, DEFAULT_SEO_SETTINGS.siteName),
     siteTitle: cleanString(merged.siteTitle, DEFAULT_SEO_SETTINGS.siteTitle),
@@ -250,7 +280,9 @@ function normalize(raw: Partial<SeoSettings> | null | undefined): SeoSettings {
     twitterHandle: cleanString(merged.twitterHandle, DEFAULT_SEO_SETTINGS.twitterHandle),
     themeColor: cleanString(merged.themeColor, DEFAULT_SEO_SETTINGS.themeColor),
     homeLayout,
+    headerStyle,
     logo: normalizeLogo(merged.logo),
+    defaultPostCoverUrl: cleanString(merged.defaultPostCoverUrl, DEFAULT_SEO_SETTINGS.defaultPostCoverUrl),
   };
 }
 

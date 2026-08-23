@@ -18,11 +18,13 @@ import {
 import {
   DEFAULT_SEO_SETTINGS,
   HOME_LAYOUT_OPTIONS,
+  HEADER_STYLE_OPTIONS,
   LOGO_FONT_OPTIONS,
   absoluteAssetUrl,
   fetchSeoSettings,
   saveSeoSettings,
   type HomeLayoutId,
+  type HeaderStyleId,
   type LogoFontFamily,
   type LogoSettings,
   type LogoType,
@@ -49,7 +51,7 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
-  const [uploading, setUploading] = useState<'favicon' | 'apple' | 'og' | 'logo' | null>(null);
+  const [uploading, setUploading] = useState<'favicon' | 'apple' | 'og' | 'logo' | 'defaultCover' | null>(null);
 
   useEffect(() => {
     Promise.all([fetchContentSettings(), fetchSeoSettings()]).then(([content, seoSettings]) => {
@@ -69,7 +71,7 @@ export default function AdminSettingsPage() {
     setSaved(false);
   };
 
-  const handleUpload = async (kind: 'favicon' | 'apple' | 'og' | 'logo', file: File | null) => {
+  const handleUpload = async (kind: 'favicon' | 'apple' | 'og' | 'logo' | 'defaultCover', file: File | null) => {
     if (!file) return;
     setUploading(kind);
     setError('');
@@ -80,6 +82,7 @@ export default function AdminSettingsPage() {
       if (kind === 'apple') updateSeo({ appleTouchIconUrl: url });
       if (kind === 'og') updateSeo({ ogImageUrl: url });
       if (kind === 'logo') updateSeo({ logo: { ...seo.logo, imageUrl: url } });
+      if (kind === 'defaultCover') updateSeo({ defaultPostCoverUrl: url });
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : 'Upload failed.');
     } finally {
@@ -223,19 +226,53 @@ export default function AdminSettingsPage() {
 
           <section className="admin-panel p-6">
             <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-black">
+              Global header style
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              Choose which header style to use across all pages (home, blog, about, etc.).
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {HEADER_STYLE_OPTIONS.map((option) => {
+                const selected = seo.headerStyle === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => updateSeo({ headerStyle: option.id as HeaderStyleId })}
+                    className={`border p-4 text-left transition-colors ${
+                      selected
+                        ? 'border-black bg-black text-white'
+                        : 'border-gray-300 bg-white hover:bg-gray-50'
+                    }`}
+                  >
+                    <span className="block text-[15px] font-semibold">{option.label}</span>
+                    <span
+                      className={`mt-1 block text-sm leading-snug ${
+                        selected ? 'text-gray-300' : 'text-gray-600'
+                      }`}
+                    >
+                      {option.description}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="admin-panel p-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-black">
               How it works
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
               <li>
-                <strong>Classic cards</strong> — original grey cards with blue titles.
+                <strong>Classic Header</strong> — white sticky header with dropdown panels for navigation.
               </li>
               <li>
-                <strong>Medium feed</strong> — simple rows with title, author, excerpt, and
-                thumbnail.
+                <strong>Home2 Header</strong> — black header bar with white text, cleaner admin-style design.
               </li>
               <li>
-                <code>/home2</code> always shows the Medium feed for comparison, regardless of
-                the active setting.
+                Changing the header style affects all pages: home, blog posts, about, projects, etc.
               </li>
             </ul>
           </section>
@@ -775,6 +812,49 @@ export default function AdminSettingsPage() {
               </label>
               <p className="text-xs text-gray-500">
                 Absolute preview URL: {absoluteAssetUrl(seo.ogImageUrl)}
+              </p>
+            </div>
+          </section>
+
+          <section className="admin-panel p-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-black">
+              Default Blog Post Cover
+            </h2>
+            <p className="mt-1 text-sm text-gray-600">
+              Default cover image for blog posts when no cover is specified (recommended 1200×630).
+            </p>
+
+            <div className="mt-5 space-y-4">
+              <div className="relative aspect-[16/9] w-full max-w-xl overflow-hidden border border-gray-200 bg-gray-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={seo.defaultPostCoverUrl}
+                  alt="Default post cover preview"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+              <input
+                className="admin-field max-w-xl"
+                value={seo.defaultPostCoverUrl}
+                onChange={(event) => updateSeo({ defaultPostCoverUrl: event.target.value })}
+                placeholder="/blog-placeholder-1.jpg or https://…"
+              />
+              <label className="admin-btn admin-btn-outline cursor-pointer">
+                {uploading === 'defaultCover' ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Upload className="h-4 w-4" />
+                )}
+                Upload default cover
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(event) => handleUpload('defaultCover' as any, event.target.files?.[0] ?? null)}
+                />
+              </label>
+              <p className="text-xs text-gray-500">
+                This image will be used for blog posts that don't have a cover image set.
               </p>
             </div>
           </section>

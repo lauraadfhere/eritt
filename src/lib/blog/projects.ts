@@ -108,3 +108,51 @@ export async function createProject(
 
 	return (await response.json()).objectId as string;
 }
+
+export async function updateProject(
+	id: string,
+	data: ProjectInput,
+	sessionToken?: string
+): Promise<void> {
+	const title = data.title.trim();
+	const company = data.company.trim();
+	if (!title) throw new Error("Title is required.");
+	if (!company) throw new Error("Company is required.");
+
+	const payload = {
+		title,
+		slug: slugify(title),
+		company,
+		companySlug: slugify(company),
+		description: data.description?.trim() ?? "",
+		website: data.website?.trim() ?? "",
+		imageUrl: data.imageUrl?.trim() ?? "",
+		status: data.status ?? "published",
+	};
+
+	const response = await fetch(`${PARSE_SERVER_URL}/classes/${PROJECT_CLASS}/${id}`, {
+		method: "PUT",
+		headers: parseHeaders(sessionToken),
+		body: JSON.stringify(payload),
+	});
+
+	if (!response.ok) {
+		const err = await response.json().catch(() => null);
+		throw new Error(err?.error || "Could not update the project.");
+	}
+}
+
+export async function deleteProject(
+	id: string,
+	sessionToken?: string
+): Promise<void> {
+	const response = await fetch(`${PARSE_SERVER_URL}/classes/${PROJECT_CLASS}/${id}`, {
+		method: "DELETE",
+		headers: parseHeaders(sessionToken),
+	});
+
+	if (!response.ok) {
+		const err = await response.json().catch(() => null);
+		throw new Error(err?.error || "Could not delete the project.");
+	}
+}

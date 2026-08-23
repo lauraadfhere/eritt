@@ -5,6 +5,7 @@ import { MessageSquare } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { categoryPath } from '@/lib/blog/config';
 import { formatPostDate, type BlogPost } from '@/lib/blog/parse';
+import { readCachedSeoSettings } from '@/lib/blog/seo-settings';
 
 /**
  * Post list styled after the header dropdown panels: light grey card, brand-blue
@@ -12,6 +13,8 @@ import { formatPostDate, type BlogPost } from '@/lib/blog/parse';
  */
 export function PostCard({ post, locale }: { post: BlogPost; locale: string }) {
   const t = useTranslations('Blog');
+  const seoSettings = readCachedSeoSettings();
+  const imageUrl = post.imageUrl || seoSettings.defaultPostCoverUrl;
 
   return (
     <article className="bg-[#f2f2f2] text-black p-5 md:p-6">
@@ -55,14 +58,14 @@ export function PostCard({ post, locale }: { post: BlogPost; locale: string }) {
           </div>
         </div>
 
-        {post.imageUrl && (
+        {imageUrl && (
           <Link
             href={`/blog/${post.slug}`}
             className="relative hidden h-24 w-32 flex-shrink-0 overflow-hidden bg-gray-200 sm:block md:h-28 md:w-44"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={post.imageUrl}
+              src={imageUrl}
               alt=""
               loading="lazy"
               decoding="async"
