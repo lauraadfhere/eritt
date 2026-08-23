@@ -22,7 +22,7 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
   }, [menuOpen]);
 
   if (isLoading) {
-    return <div className="h-8 w-20 animate-pulse rounded-full bg-white/10" />;
+    return <div className={`${compact ? 'h-8 w-8' : 'h-8 w-20'} animate-pulse rounded-full bg-white/10`} />;
   }
 
   if (!user) {
@@ -30,7 +30,7 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={openSignIn}
-        className={`inline-flex items-center justify-center overflow-hidden rounded-full border-0 bg-transparent p-0 text-white no-underline shadow-none outline-none transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-none ${
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-0 bg-transparent p-0 text-white no-underline shadow-none outline-none transition-opacity hover:opacity-80 focus:outline-none focus-visible:outline-none ${
           compact ? 'h-8 w-8' : 'h-9 w-9'
         }`}
         aria-label="Sign in"
@@ -40,7 +40,7 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
         <img
           src="/login.png"
           alt=""
-          className={`rounded-full object-cover ${compact ? 'h-5 w-5' : 'h-6 w-6'}`}
+          className={`object-contain ${compact ? 'h-5 w-5' : 'h-6 w-6'}`}
         />
       </button>
     );
@@ -54,18 +54,33 @@ export function AccountControl({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={() => setMenuOpen((open) => !open)}
-        className="inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
+        className={
+          compact
+            ? 'home2-profile inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/25 p-0 text-white transition-opacity hover:opacity-80'
+            : 'inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 text-sm font-medium text-white transition-colors hover:bg-white/10'
+        }
+        aria-label={compact ? name : undefined}
       >
         {avatar ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={avatar} alt="" className="h-7 w-7 rounded-full object-cover" />
+          <img
+            src={avatar}
+            alt=""
+            className={`rounded-full object-cover ${compact ? 'h-full w-full' : 'h-7 w-7'}`}
+          />
         ) : (
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold uppercase">
+          <span
+            className={`flex items-center justify-center rounded-full bg-teal-600 font-bold uppercase ${
+              compact ? 'h-full w-full text-xs' : 'h-7 w-7 text-xs'
+            }`}
+          >
             {name.charAt(0)}
           </span>
         )}
         {!compact && <span className="max-w-[7rem] truncate">{name}</span>}
-        <ChevronDown className={`h-4 w-4 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
+        {!compact && (
+          <ChevronDown className={`h-4 w-4 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
+        )}
       </button>
 
       {menuOpen && (

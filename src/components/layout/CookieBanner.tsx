@@ -1,72 +1,125 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { t } from '@/i18n/ui';
+import { getLocaleFromPath, localizedPath, type Locale } from '@/i18n/locales';
 
 export function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false);
+  const [locale, setLocale] = useState<Locale>('en');
 
   useEffect(() => {
+    setLocale(getLocaleFromPath(window.location.pathname));
     const consent = localStorage.getItem('cookieConsent');
     if (!consent) {
       setShowBanner(true);
+      document.documentElement.classList.add('cookie-banner-open');
     }
+    return () => {
+      document.documentElement.classList.remove('cookie-banner-open');
+    };
   }, []);
 
-  const acceptAll = () => {
-    localStorage.setItem('cookieConsent', 'all');
+  const hideBanner = () => {
     setShowBanner(false);
+    document.documentElement.classList.remove('cookie-banner-open');
+  };
+
+  const acceptAll = () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    hideBanner();
   };
 
   const acceptEssential = () => {
     localStorage.setItem('cookieConsent', 'essential');
-    setShowBanner(false);
+    hideBanner();
   };
 
-  const customize = () => {
-    // TODO: Open cookie preferences modal
-    alert('Cookie preferences customization coming soon');
+  const openSettings = () => {
+    window.location.href = localizedPath(locale, '/policies/') + '#cookies';
   };
 
   if (!showBanner) return null;
 
+  const policiesBase = localizedPath(locale, '/policies/');
+  const cookiesHref = `${policiesBase}#cookies`;
+  const privacyHref = `${policiesBase}#privacy`;
+  const linkClass = 'text-[#6d7c32] underline underline-offset-2 hover:text-[#556227]';
+
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#1e3a8a] text-white shadow-2xl border-t-4 border-teal-500">
-      <div className="container mx-auto px-4 py-6 max-w-7xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-bold mb-2">Cookie Notice</h3>
-            <p className="text-sm leading-relaxed text-blue-100">
-              We use cookies to enable certain functions and tools on this website, track resources and data used on this website, and promote our products and services. We also share information about your use of our website with our analytics partners. If you select "Reject Cookies," essential cookies will remain active. For more information on our use of cookies, please see our{' '}
-              <a href="/privacy" className="underline hover:text-teal-300 font-semibold">
-                Website Privacy Policy
-              </a>
-              . By accessing or using the Labcorp website or other Labcorp online applications, you acknowledge that you understand and agree to be bound by Labcorp's Online Services User Agreement.
-            </p>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-            <Button
-              onClick={customize}
-              variant="outline"
-              className="bg-transparent border-white text-white hover:bg-white hover:text-[#1e3a8a] transition-colors whitespace-nowrap"
-            >
-              Customize My Experience
-            </Button>
-            <Button
+    <div
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-5"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookie-banner-title"
+    >
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="relative w-full max-w-[760px] bg-white px-[2.15rem] pb-[1.45rem] pt-8 text-[#222] shadow-[0_12px_40px_rgba(0,0,0,0.22)] [font-family:Arial,Helvetica,sans-serif]">
+        <h2 id="cookie-banner-title" className="mb-4 text-[1.2rem] font-bold leading-tight text-[#111]">
+          {t(locale, 'cookie.title')}
+        </h2>
+        <div className="flex flex-col gap-[0.85rem] text-sm leading-[1.55] text-[#2a2a2a]">
+          <p>
+            {t(locale, 'cookie.p1a')}
+            <a href={cookiesHref} className={linkClass}>
+              {t(locale, 'cookie.cookies')}
+            </a>
+            {t(locale, 'cookie.p1b')}
+            <a href={privacyHref} className={linkClass}>
+              {t(locale, 'cookie.privacy')}
+            </a>
+            {t(locale, 'cookie.p1c')}
+          </p>
+          <p>
+            {t(locale, 'cookie.p2a')}
+            <strong>'{t(locale, 'cookie.accept')}'</strong>
+            {t(locale, 'cookie.p2b')}
+          </p>
+          <p>
+            {t(locale, 'cookie.p3a')}
+            <strong>'{t(locale, 'cookie.necessary')}'</strong>
+            {t(locale, 'cookie.p3b')}
+          </p>
+          <p>
+            {t(locale, 'cookie.p4a')}
+            <strong>'{t(locale, 'cookie.settings')}'</strong>
+            {t(locale, 'cookie.p4b')}
+          </p>
+        </div>
+        <div className="mb-[1.35rem] mt-[1.15rem] flex flex-col items-start gap-[0.35rem]">
+          <a href={cookiesHref} className={`${linkClass} text-sm`}>
+            {t(locale, 'cookie.cookies')}
+          </a>
+          <a href={privacyHref} className={`${linkClass} text-sm`}>
+            {t(locale, 'cookie.privacy')}
+          </a>
+          <a href={policiesBase} className={`${linkClass} text-sm`}>
+            {t(locale, 'cookie.legal')}
+          </a>
+        </div>
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="button"
+            onClick={openSettings}
+            className="min-w-[8.4rem] !rounded-none border border-[#d4d4d4] bg-white px-[1.15rem] py-[0.52rem] text-sm text-[#111] hover:bg-[#f7f7f7]"
+          >
+            {t(locale, 'cookie.settings')}
+          </button>
+          <div className="flex flex-col gap-[0.7rem] sm:ml-auto sm:flex-row sm:items-center">
+            <button
+              type="button"
               onClick={acceptEssential}
-              variant="outline"
-              className="bg-transparent border-white text-white hover:bg-white hover:text-[#1e3a8a] transition-colors whitespace-nowrap"
+              className="min-w-[8.4rem] !rounded-none border border-[#d4d4d4] bg-white px-[1.15rem] py-[0.52rem] text-sm text-[#111] hover:bg-[#f7f7f7]"
             >
-              Reject All Non-Essential Cookies
-            </Button>
-            <Button
+              {t(locale, 'cookie.necessary')}
+            </button>
+            <button
+              type="button"
               onClick={acceptAll}
-              className="bg-white text-[#1e3a8a] hover:bg-gray-100 font-semibold whitespace-nowrap"
+              className="min-w-[8.4rem] !rounded-none border border-black bg-black px-[1.15rem] py-[0.52rem] text-sm text-white hover:border-[#222] hover:bg-[#222]"
             >
-              Accept All Cookies
-            </Button>
+              {t(locale, 'cookie.accept')}
+            </button>
           </div>
         </div>
       </div>

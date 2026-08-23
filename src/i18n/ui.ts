@@ -134,11 +134,19 @@ type UiKey =
 	| "content.untitled"
 	| "content.general"
 	| "cookie.title"
-	| "cookie.description"
+	| "cookie.p1a"
+	| "cookie.p1b"
+	| "cookie.p1c"
+	| "cookie.p2a"
+	| "cookie.p2b"
+	| "cookie.p3a"
+	| "cookie.p3b"
+	| "cookie.p4a"
+	| "cookie.p4b"
 	| "cookie.privacy"
 	| "cookie.cookies"
-	| "cookie.terms"
-	| "cookie.decline"
+	| "cookie.legal"
+	| "cookie.necessary"
 	| "cookie.settings"
 	| "cookie.accept"
 	| "cookie.close"
@@ -299,15 +307,25 @@ const en: Record<UiKey, string> = {
 	"translate.error": "Could not translate this content.",
 	"content.untitled": "Untitled article",
 	"content.general": "General",
-	"cookie.title": "We use cookies and other technologies.",
-	"cookie.description":
-		"This website uses cookies, web beacons, JavaScript and similar technologies. We accept that companies and third parties may create user profiles for personalization, market research and advertising. While information may be shared with third parties, it cannot be combined with personal data. You can find detailed information on this subject and how to withdraw your consent in the site's privacy policy.",
+	"cookie.title": "We use cookies",
+	"cookie.p1a":
+		"If you agree, we use cookies and similar technologies to store or access information on your device and to integrate, measure, and display content and services from third parties, including personalized advertising. Data may be shared with third parties (including outside the EU) and individual usage profiles may be created across websites and devices. A detailed description of these technologies is available in our ",
+	"cookie.p1b": ". Your consent is voluntary and can be withdrawn at any time in the ",
+	"cookie.p1c": ".",
+	"cookie.p2a": "If you click ",
+	"cookie.p2b":
+		", you agree to the use of cookies as described, including storing and accessing information on your device and the subsequent processing of personal data.",
+	"cookie.p3a": "If you click ",
+	"cookie.p3b":
+		", only cookies that support basic functions (for example a shopping cart) and that store your consent choice will be used.",
+	"cookie.p4a": "If you click ",
+	"cookie.p4b": ", you can manage your preferences.",
 	"cookie.privacy": "Privacy Policy",
 	"cookie.cookies": "Cookie Policy",
-	"cookie.terms": "Terms & Conditions",
-	"cookie.decline": "DECLINE",
-	"cookie.settings": "SETTINGS",
-	"cookie.accept": "OK",
+	"cookie.legal": "Legal notice",
+	"cookie.necessary": "Necessary only",
+	"cookie.settings": "Settings",
+	"cookie.accept": "Accept",
 	"cookie.close": "Close",
 	"footer.rights": "All rights reserved.",
 	"footer.description": "Sharing insights, stories, and ideas on technology, design, and innovation.",
@@ -417,15 +435,25 @@ const fr: Record<UiKey, string> = {
 	"translate.error": "Impossible de traduire ce contenu.",
 	"content.untitled": "Article sans titre",
 	"content.general": "Général",
-	"cookie.title": "Nous utilisons des cookies et d’autres technologies.",
-	"cookie.description":
-		"Ce site utilise des cookies, balises web, JavaScript et technologies similaires. Nous acceptons que des entreprises et des tiers puissent créer des profils utilisateurs à des fins de personnalisation, d’études de marché et de publicité. Les informations partagées avec des tiers ne peuvent pas être combinées avec des données personnelles. Vous trouverez plus de détails et la façon de retirer votre consentement dans la politique de confidentialité.",
+	"cookie.title": "Nous utilisons des cookies",
+	"cookie.p1a":
+		"Si vous acceptez, nous utilisons des cookies et des technologies similaires pour stocker ou lire des informations sur votre appareil et pour intégrer, mesurer et afficher des contenus et services de tiers, y compris de la publicité personnalisée. Des données peuvent être transmises à des tiers (y compris hors UE) et des profils d’utilisation individuels peuvent être créés d’un site et d’un appareil à l’autre. Une description détaillée de ces technologies figure dans notre ",
+	"cookie.p1b": ". Votre consentement est libre et peut être retiré à tout moment dans la ",
+	"cookie.p1c": ".",
+	"cookie.p2a": "Si vous cliquez sur ",
+	"cookie.p2b":
+		", vous acceptez l’utilisation des cookies telle que décrite, y compris le stockage et la lecture d’informations sur votre appareil ainsi que le traitement ultérieur de données personnelles.",
+	"cookie.p3a": "Si vous cliquez sur ",
+	"cookie.p3b":
+		", seuls les cookies nécessaires aux fonctions de base (par exemple un panier) et ceux qui enregistrent votre choix de consentement seront utilisés.",
+	"cookie.p4a": "Si vous cliquez sur ",
+	"cookie.p4b": ", vous pouvez gérer vos préférences.",
 	"cookie.privacy": "Politique de confidentialité",
 	"cookie.cookies": "Politique relative aux cookies",
-	"cookie.terms": "Conditions générales",
-	"cookie.decline": "REFUSER",
-	"cookie.settings": "PARAMÈTRES",
-	"cookie.accept": "OK",
+	"cookie.legal": "Mentions légales",
+	"cookie.necessary": "Nécessaires uniquement",
+	"cookie.settings": "Paramètres",
+	"cookie.accept": "Accepter",
 	"cookie.close": "Fermer",
 	"footer.rights": "Tous droits réservés.",
 	"footer.description": "Partage d’idées, d’histoires et de réflexions sur la technologie, le design et l’innovation.",
@@ -529,15 +557,25 @@ const ar: Record<UiKey, string> = {
 	"translate.error": "تعذر ترجمة هذا المحتوى.",
 	"content.untitled": "مقال بدون عنوان",
 	"content.general": "عام",
-	"cookie.title": "نستخدم ملفات تعريف الارتباط وتقنيات أخرى.",
-	"cookie.description":
-		"يستخدم هذا الموقع ملفات تعريف الارتباط وإشارات الويب وجافا سكريبت وتقنيات مماثلة. نقبل أن تقوم الشركات والأطراف الثالثة بإنشاء ملفات تعريف للمستخدمين لأغراض التخصيص وأبحاث السوق والإعلان. قد تُشارك المعلومات مع أطراف ثالثة دون دمجها مع بيانات شخصية. يمكنك الاطلاع على التفاصيل وكيفية سحب موافقتك في سياسة الخصوصية.",
+	"cookie.title": "نستخدم ملفات تعريف الارتباط",
+	"cookie.p1a":
+		"إذا وافقت، نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لتخزين المعلومات على جهازك أو قراءتها، ودمج وقياس وعرض محتويات وخدمات من أطراف ثالثة، بما في ذلك الإعلانات المخصصة. قد تُنقل البيانات إلى أطراف ثالثة (بما في ذلك خارج الاتحاد الأوروبي) وقد تُنشأ ملفات تعريف استخدام فردية عبر المواقع والأجهزة. تجد وصفاً مفصلاً لهذه التقنيات في ",
+	"cookie.p1b": ". موافقتك اختيارية ويمكن سحبها في أي وقت من ",
+	"cookie.p1c": ".",
+	"cookie.p2a": "إذا نقرت ",
+	"cookie.p2b":
+		"، فإنك توافق على استخدام ملفات تعريف الارتباط كما هو موضح، بما في ذلك تخزين المعلومات على جهازك وقراءتها والمعالجة اللاحقة للبيانات الشخصية.",
+	"cookie.p3a": "إذا نقرت ",
+	"cookie.p3b":
+		"، تُستخدم فقط ملفات تعريف الارتباط اللازمة للوظائف الأساسية (مثل سلة التسوق) وتلك التي تحفظ قرار موافقتك.",
+	"cookie.p4a": "إذا نقرت ",
+	"cookie.p4b": "، يمكنك إدارة تفضيلاتك.",
 	"cookie.privacy": "سياسة الخصوصية",
 	"cookie.cookies": "سياسة ملفات تعريف الارتباط",
-	"cookie.terms": "الشروط والأحكام",
-	"cookie.decline": "رفض",
+	"cookie.legal": "البيانات القانونية",
+	"cookie.necessary": "الضرورية فقط",
 	"cookie.settings": "الإعدادات",
-	"cookie.accept": "موافق",
+	"cookie.accept": "قبول",
 	"cookie.close": "إغلاق",
 	"footer.rights": "جميع الحقوق محفوظة.",
 	"footer.description": "نشارك رؤى وقصصًا وأفكارًا حول التقنية والتصميم والابتكار.",
@@ -641,15 +679,25 @@ const es: Record<UiKey, string> = {
 	"translate.error": "No se pudo traducir este contenido.",
 	"content.untitled": "Artículo sin título",
 	"content.general": "General",
-	"cookie.title": "Usamos cookies y otras tecnologías.",
-	"cookie.description":
-		"Este sitio utiliza cookies, balizas web, JavaScript y tecnologías similares. Aceptamos que empresas y terceros puedan crear perfiles de usuario para personalización, investigación de mercado y publicidad. La información compartida con terceros no se combina con datos personales. Encontrarás más detalles y cómo retirar tu consentimiento en la política de privacidad.",
+	"cookie.title": "Usamos cookies",
+	"cookie.p1a":
+		"Si aceptas, usamos cookies y tecnologías similares para almacenar o leer información en tu dispositivo e integrar, medir y mostrar contenidos y servicios de terceros, incluida publicidad personalizada. Los datos pueden compartirse con terceros (también fuera de la UE) y pueden crearse perfiles de uso individuales entre sitios y dispositivos. Encontrarás una descripción detallada de estas tecnologías en nuestras ",
+	"cookie.p1b": ". Tu consentimiento es voluntario y puede retirarse en cualquier momento en la ",
+	"cookie.p1c": ".",
+	"cookie.p2a": "Si haces clic en ",
+	"cookie.p2b":
+		", aceptas el uso de cookies descrito, incluido el almacenamiento y la lectura de información en tu dispositivo y el posterior tratamiento de datos personales.",
+	"cookie.p3a": "Si haces clic en ",
+	"cookie.p3b":
+		", solo se usarán las cookies que admiten funciones básicas (por ejemplo, un carrito) y las que guardan tu decisión de consentimiento.",
+	"cookie.p4a": "Si haces clic en ",
+	"cookie.p4b": ", puedes gestionar tus preferencias.",
 	"cookie.privacy": "Política de privacidad",
 	"cookie.cookies": "Política de cookies",
-	"cookie.terms": "Términos y condiciones",
-	"cookie.decline": "RECHAZAR",
-	"cookie.settings": "AJUSTES",
-	"cookie.accept": "OK",
+	"cookie.legal": "Aviso legal",
+	"cookie.necessary": "Solo necesarias",
+	"cookie.settings": "Ajustes",
+	"cookie.accept": "Aceptar",
 	"cookie.close": "Cerrar",
 	"footer.rights": "Todos los derechos reservados.",
 	"footer.description": "Compartimos ideas, historias y reflexiones sobre tecnología, diseño e innovación.",
@@ -750,15 +798,25 @@ const de: Record<UiKey, string> = {
 	"translate.error": "Dieser Inhalt konnte nicht übersetzt werden.",
 	"content.untitled": "Unbenannter Artikel",
 	"content.general": "Allgemein",
-	"cookie.title": "Wir verwenden Cookies und andere Technologien.",
-	"cookie.description":
-		"Diese Website verwendet Cookies, Web-Beacons, JavaScript und ähnliche Technologien. Wir akzeptieren, dass Unternehmen und Dritte Nutzerprofile für Personalisierung, Marktforschung und Werbung erstellen können. Mit Dritten geteilte Informationen werden nicht mit personenbezogenen Daten kombiniert. Details und Widerruf findest du in der Datenschutzrichtlinie.",
-	"cookie.privacy": "Datenschutzrichtlinie",
-	"cookie.cookies": "Cookie-Richtlinie",
-	"cookie.terms": "Nutzungsbedingungen",
-	"cookie.decline": "ABLEHNEN",
-	"cookie.settings": "EINSTELLUNGEN",
-	"cookie.accept": "OK",
+	"cookie.title": "Wir nutzen Cookies",
+	"cookie.p1a":
+		"Wenn Sie zustimmen, verwenden wir Cookies und ähnliche Technologien, um Informationen auf Ihrem Endgerät zu speichern bzw. auszulesen sowie Inhalte und Dienste von Drittanbietern zu integrieren, zu messen sowie personalisierte Werbung zu schalten. Dabei können Daten an Dritte weitergegeben werden (auch außerhalb der EU) und individuelle Nutzungsprofile über Websites und Geräte hinweg erstellt werden. Eine detaillierte Beschreibung dieser Technologien finden Sie in unseren ",
+	"cookie.p1b": ". Ihre Zustimmung ist freiwillig und kann jederzeit in der ",
+	"cookie.p1c": " widerrufen werden.",
+	"cookie.p2a": "Wenn Sie ",
+	"cookie.p2b":
+		" klicken, stimmen Sie der Verwendung von Cookies wie beschrieben zu, einschließlich der Speicherung und des Auslesens von Informationen auf Ihrem Endgerät sowie der anschließenden Verarbeitung personenbezogener Daten.",
+	"cookie.p3a": "Wenn Sie ",
+	"cookie.p3b":
+		" klicken, werden nur die Cookies verwendet, die grundlegende Funktionen unterstützen (z.B. den Warenkorb) und die Ihre Einwilligungsentscheidung speichern.",
+	"cookie.p4a": "Wenn Sie ",
+	"cookie.p4b": " klicken, können Sie Ihre Präferenzen verwalten.",
+	"cookie.privacy": "Datenschutzerklärung",
+	"cookie.cookies": "Cookie Richtlinien",
+	"cookie.legal": "Impressum",
+	"cookie.necessary": "Nur notwendige",
+	"cookie.settings": "Einstellungen",
+	"cookie.accept": "Akzeptieren",
 	"cookie.close": "Schließen",
 	"footer.rights": "Alle Rechte vorbehalten.",
 	"footer.description": "Einblicke, Geschichten und Ideen zu Technologie, Design und Innovation.",
@@ -862,15 +920,25 @@ const pt: Record<UiKey, string> = {
 	"translate.error": "Não foi possível traduzir este conteúdo.",
 	"content.untitled": "Artigo sem título",
 	"content.general": "Geral",
-	"cookie.title": "Usamos cookies e outras tecnologias.",
-	"cookie.description":
-		"Este site usa cookies, web beacons, JavaScript e tecnologias semelhantes. Aceitamos que empresas e terceiros possam criar perfis de usuário para personalização, pesquisa de mercado e publicidade. Informações compartilhadas com terceiros não são combinadas com dados pessoais. Detalhes e como retirar o consentimento estão na política de privacidade.",
+	"cookie.title": "Usamos cookies",
+	"cookie.p1a":
+		"Se você concordar, usamos cookies e tecnologias semelhantes para armazenar ou ler informações no seu dispositivo e para integrar, medir e exibir conteúdos e serviços de terceiros, incluindo publicidade personalizada. Dados podem ser compartilhados com terceiros (também fora da UE) e perfis de uso individuais podem ser criados entre sites e dispositivos. Uma descrição detalhada dessas tecnologias está em nossas ",
+	"cookie.p1b": ". Seu consentimento é voluntário e pode ser retirado a qualquer momento na ",
+	"cookie.p1c": ".",
+	"cookie.p2a": "Se você clicar em ",
+	"cookie.p2b":
+		", concorda com o uso de cookies conforme descrito, incluindo o armazenamento e a leitura de informações no seu dispositivo e o posterior tratamento de dados pessoais.",
+	"cookie.p3a": "Se você clicar em ",
+	"cookie.p3b":
+		", serão usados apenas os cookies que suportam funções básicas (por exemplo, um carrinho) e os que armazenam a sua decisão de consentimento.",
+	"cookie.p4a": "Se você clicar em ",
+	"cookie.p4b": ", você pode gerenciar suas preferências.",
 	"cookie.privacy": "Política de privacidade",
 	"cookie.cookies": "Política de cookies",
-	"cookie.terms": "Termos e condições",
-	"cookie.decline": "RECUSAR",
-	"cookie.settings": "CONFIGURAÇÕES",
-	"cookie.accept": "OK",
+	"cookie.legal": "Aviso legal",
+	"cookie.necessary": "Apenas necessárias",
+	"cookie.settings": "Configurações",
+	"cookie.accept": "Aceitar",
 	"cookie.close": "Fechar",
 	"footer.rights": "Todos os direitos reservados.",
 	"footer.description": "Compartilhamos ideias, histórias e reflexões sobre tecnologia, design e inovação.",
@@ -946,9 +1014,9 @@ const dictionaries: Record<Locale, Record<UiKey, string>> = {
 		"search.title": "Поиск статей",
 		"search.button": "Искать",
 		"search.placeholder": "Поиск статей…",
-		"cookie.decline": "ОТКЛОНИТЬ",
-		"cookie.settings": "НАСТРОЙКИ",
-		"cookie.accept": "OK",
+		"cookie.necessary": "Только необходимые",
+		"cookie.settings": "Настройки",
+		"cookie.accept": "Принять",
 		"cookie.close": "Закрыть",
 		"notFound.title": "Страница не найдена",
 		"notFound.home": "На главную",
@@ -997,9 +1065,9 @@ const dictionaries: Record<Locale, Record<UiKey, string>> = {
 		"search.title": "搜索文章",
 		"search.button": "搜索",
 		"search.placeholder": "搜索文章…",
-		"cookie.decline": "拒绝",
+		"cookie.necessary": "仅必要",
 		"cookie.settings": "设置",
-		"cookie.accept": "确定",
+		"cookie.accept": "接受",
 		"cookie.close": "关闭",
 		"notFound.title": "页面未找到",
 		"notFound.home": "返回首页",
@@ -1048,9 +1116,9 @@ const dictionaries: Record<Locale, Record<UiKey, string>> = {
 		"search.title": "記事を検索",
 		"search.button": "検索",
 		"search.placeholder": "記事を検索…",
-		"cookie.decline": "拒否",
+		"cookie.necessary": "必須のみ",
 		"cookie.settings": "設定",
-		"cookie.accept": "OK",
+		"cookie.accept": "同意する",
 		"cookie.close": "閉じる",
 		"notFound.title": "ページが見つかりません",
 		"notFound.home": "ホームに戻る",
@@ -1099,9 +1167,9 @@ const dictionaries: Record<Locale, Record<UiKey, string>> = {
 		"search.title": "लेख खोजें",
 		"search.button": "खोजें",
 		"search.placeholder": "लेख खोजें…",
-		"cookie.decline": "अस्वीकार",
+		"cookie.necessary": "केवल आवश्यक",
 		"cookie.settings": "सेटिंग्स",
-		"cookie.accept": "ठीक",
+		"cookie.accept": "स्वीकार करें",
 		"cookie.close": "बंद करें",
 		"notFound.title": "पृष्ठ नहीं मिला",
 		"notFound.home": "होम पर वापस",

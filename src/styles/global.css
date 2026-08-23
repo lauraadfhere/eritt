@@ -291,3 +291,7 @@ hr {
 	border-color: #111;
 	background: #f9fafb;
 }
+
+html.cookie-banner-open {
+	overflow: hidden;
+}

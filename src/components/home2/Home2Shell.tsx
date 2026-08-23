@@ -177,6 +177,10 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
 
       <footer className="home2-footer">
         <BrandLogo href="/home2" variant="light" text="Libertta" fontSize={32} fontWeight={700} />
+        <p className="home2-footer__tagline">
+          This blog is built to make learning simple, practical, and useful.
+        </p>
+        <p className="home2-footer__copy">Copyright. All rights reserved 2026</p>
       </footer>
 
       <SubscribeModal isOpen={subscribeOpen} onClose={() => setSubscribeOpen(false)} />

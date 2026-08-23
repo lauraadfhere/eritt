@@ -109,6 +109,23 @@
 	background: #ffffff !important;
 }
 
+.home2-shell header .home2-profile {
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	overflow: hidden;
+	border-radius: 50% !important;
+	aspect-ratio: 1;
+}
+
+.home2-shell header .home2-profile img,
+.home2-shell header .home2-profile span {
+	width: 100%;
+	height: 100%;
+	border-radius: 50% !important;
+	object-fit: cover;
+}
+
 .home2-shell .header-search {
 	display: flex;
 	align-items: center;
@@ -186,11 +203,29 @@
 
 .home2-footer {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	padding: 2.5rem 1.25rem;
+	gap: 0.55rem;
+	padding: 2.5rem 1.25rem 2rem;
 	background: #e5e7eb;
 	border-top: 1px solid #d1d5db;
+	text-align: center;
+}
+
+.home2-footer__tagline {
+	margin: 0.15rem 0 0;
+	max-width: 28rem;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: #4b5563;
+}
+
+.home2-footer__copy {
+	margin: 0;
+	font-size: 0.6875rem;
+	letter-spacing: 0.02em;
+	color: #6b7280;
 }
 
 .home2-footer .brand-logo__text {
