@@ -3,13 +3,16 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieBanner from "../components/CookieBanner.astro";
-import { DEFAULT_LOCALE, getDir, type Locale } from "../i18n/locales";
+import { DEFAULT_LOCALE, getDir, localizedPath, type Locale } from "../i18n/locales";
 import { t } from "../i18n/ui";
 import { pageTitle } from "../i18n/title";
 
 type Props = { locale?: Locale };
 const locale = Astro.props.locale ?? DEFAULT_LOCALE;
 const dir = getDir(locale);
+const homeHref = localizedPath(locale, "/");
+const contactHref = localizedPath(locale, "/contact/");
+const aboutHref = localizedPath(locale, "/about/");
 ---
 
 <!doctype html>
@@ -21,6 +24,96 @@ const dir = getDir(locale);
 			locale={locale}
 		/>
 		<style>
+			@font-face {
+				font-family: 'AlphaLyrae';
+				src: url('/fonts/AlphaLyrae-Medium.ttf') format('truetype');
+				font-weight: 500;
+				font-style: normal;
+			}
+
+			/* Header Styles */
+			.contact-header {
+				position: relative;
+				z-index: 40;
+				width: 100%;
+				background-color: #000000;
+				color: white;
+				font-family: var(--font-walby), system-ui, sans-serif;
+			}
+
+			.contact-header-content {
+				max-width: 1280px;
+				margin: 0 auto;
+				padding: 0 1rem;
+			}
+
+			.contact-nav {
+				display: flex;
+				height: 4rem;
+				align-items: center;
+				gap: 1rem;
+			}
+
+			.contact-nav-links {
+				display: none;
+				flex: 1;
+				align-items: center;
+				gap: 0.5rem;
+				overflow-x: auto;
+			}
+
+			@media (min-width: 768px) {
+				.contact-nav-links {
+					display: flex;
+				}
+			}
+
+			.contact-nav-link {
+				padding: 0.75rem;
+				font-size: 0.875rem;
+				font-weight: 500;
+				color: white;
+				text-decoration: none;
+				transition: color 0.2s;
+				font-family: var(--font-walby), system-ui, sans-serif;
+			}
+
+			.contact-nav-link:hover {
+				color: #d1d5db;
+			}
+
+			.contact-header-actions {
+				margin-left: auto;
+				display: flex;
+				align-items: center;
+				gap: 0.75rem;
+			}
+
+			.contact-join-btn {
+				border-radius: 9999px;
+				border: 1px solid white;
+				padding: 0.25rem 0.75rem;
+				font-size: 0.8125rem;
+				font-weight: 600;
+				color: white;
+				background: transparent;
+				cursor: pointer;
+				transition: all 0.2s;
+			}
+
+			.contact-join-btn:hover {
+				background: white;
+				color: #000;
+			}
+
+			@media (min-width: 640px) {
+				.contact-join-btn {
+					padding: 0.375rem 1rem;
+					font-size: 0.875rem;
+				}
+			}
+
+			/* Original Contact Styles */
 			.contact-container {
 				max-width: 720px;
 				margin: 0 auto;
@@ -311,7 +404,33 @@ const dir = getDir(locale);
 		</style>
 	</head>
 	<body>
-		<Header locale={locale} />
+		<header class="contact-header">
+			<div class="contact-header-content">
+				<nav class="contact-nav">
+					<h2 style="margin: 0; font-size: 1em;">
+						<a href={homeHref} style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; color: white; font-family: 'Libertinage', serif; font-size: 36px; font-weight: 700;">
+							Scriband
+							<img src="/iconlogo.png" alt="" style="width: 28px; height: 28px; filter: brightness(0) invert(1);" />
+						</a>
+					</h2>
+					
+					<div class="contact-nav-links">
+						<a href={homeHref} class="contact-nav-link">Home</a>
+						<a href="/patient/consultation/new" class="contact-nav-link">Request Consultation</a>
+						<a href="/doctors" class="contact-nav-link">Find Doctors</a>
+						<a href="/patient/medical-records" class="contact-nav-link">Medical Records</a>
+						<a href={localizedPath(locale, "/about/")} class="contact-nav-link">About</a>
+						<a href={contactHref} class="contact-nav-link">Contact</a>
+					</div>
+
+					<div class="contact-header-actions">
+						<button type="button" class="contact-join-btn">
+							Join
+						</button>
+					</div>
+				</nav>
+			</div>
+		</header>
 		<main>
 			<div class="contact-container">
 				<article>

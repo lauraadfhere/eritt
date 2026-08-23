@@ -202,7 +202,7 @@ export const LOGO_FONT_OPTIONS: {
 export const DEFAULT_LOGO_SETTINGS: LogoSettings = {
   type: 'text',
   imageUrl: '/BRAND.png',
-  text: 'Libertta',
+  text: 'Scriband',
   fontFamily: 'Libertinage',
   fontSize: 36,
   fontWeight: 700,
@@ -223,7 +223,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
   ogImageUrl: '/og-image.jpg',
   twitterHandle: '@billiant',
   themeColor: '#0D9488',
-  homeLayout: 'classic',
+  homeLayout: 'medium',
   headerStyle: 'classic',
   logo: DEFAULT_LOGO_SETTINGS,
   defaultPostCoverUrl: '/blog-placeholder-1.jpg',

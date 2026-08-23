@@ -13,7 +13,7 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://libertta.blog",
+	site: "https://scriband.health",
 	trailingSlash: "always",
 	integrations: [
 		react(),

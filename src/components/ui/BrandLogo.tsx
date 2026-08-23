@@ -14,18 +14,18 @@ type BrandLogoProps = {
   scale?: number;
   /** Show iconlogo.png to the right of the wordmark (default true). */
   showIcon?: boolean;
-  /** Kept for call-site compatibility; site chrome uses the fixed Libertta wordmark. */
+  /** Kept for call-site compatibility; site chrome uses the fixed Scriband wordmark. */
   logoOverride?: unknown;
 };
 
 /**
- * Site brand mark — Libertta wordmark + iconlogo.png on the right (home & admin).
+ * Site brand mark — Scriband wordmark + iconlogo.png on the right (home & admin).
  */
 export function BrandLogo({
   href = '/',
   variant = 'dark',
   className = '',
-  text = 'Libertta',
+  text = 'Scriband',
   fontSize = 36,
   fontWeight = 700,
   scale = 1,

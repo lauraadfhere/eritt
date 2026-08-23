@@ -1,19 +1,15 @@
 ---
-import HomePage from "../../views/HomePage.astro";
-import Home2PageView from "../../views/Home2PageView.astro";
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { Home2Page } from "../../components/home2/Home2App";
 import { localeStaticPaths, resolveLocaleParam } from "../../i18n/paths";
-import { fetchSeoSettings } from "../../lib/blog/seo-settings";
 
 export function getStaticPaths() {
 	return localeStaticPaths();
 }
 
 const locale = resolveLocaleParam(Astro.params.locale);
-const seoSettings = await fetchSeoSettings();
 ---
 
-{seoSettings.homeLayout === 'medium' ? (
-	<Home2PageView locale={locale} />
-) : (
-	<HomePage locale={locale} />
-)}
+<AdminLayout locale={locale} titleKey="nav.home">
+	<Home2Page client:only="react" />
+</AdminLayout>

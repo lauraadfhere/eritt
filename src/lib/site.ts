@@ -26,19 +26,19 @@ function readEnv(name: string): string | undefined {
 }
 
 export const SITE_URL = (
-  readEnv('SITE_URL') || 'https://libertta.blog'
+  readEnv('SITE_URL') || 'https://scriband.health'
 ).replace(/\/+$/, '');
 
-export const SITE_NAME = 'Libertta';
+export const SITE_NAME = 'Scriband';
 
 export const SITE_DESCRIPTION =
-  'Stories, ideas, and practical writing from Libertta.';
+  'Remote patient diagnosis and healthcare consultation platform.';
 
 /** Default document title used across metadata and Open Graph. */
-export const SITE_TITLE = 'Libertta';
+export const SITE_TITLE = 'Scriband';
 
-/** Title template suffix: `Article | Libertta`. */
-export const SITE_TITLE_TEMPLATE = '%s | Libertta';
+/** Title template suffix: `Article | Scriband`. */
+export const SITE_TITLE_TEMPLATE = '%s | Scriband';
 
 /**
  * Sign-in drawer side. Change to `'left'` or `'right'`, or set

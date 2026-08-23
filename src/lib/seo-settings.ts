@@ -20,7 +20,7 @@ const SEO_SETTINGS_KEY = "site-seo";
 export const DEFAULT_LOGO_SETTINGS: LogoSettings = {
 	type: "text",
 	imageUrl: "/LOGO.png",
-	text: "Libertta",
+	text: "Scriband",
 	fontFamily: "Libertinage",
 	fontSize: 36,
 	fontWeight: 700,

@@ -28,16 +28,15 @@ const spaceHref = localizedPath(locale, "/space/");
 <header data-admin-href={adminHref} data-space-href={spaceHref}>
 	<nav>
 		<h2>
-			<BrandLogo href={homeHref} text="Libertta" variant="dark" fontSize={36} fontWeight={700} />
+			<BrandLogo href={homeHref} text="Scriband" variant="dark" fontSize={36} fontWeight={700} />
 		</h2>
 		<div class="internal-links">
 			<HeaderLink href={homeHref}>{t(locale, "nav.home")}</HeaderLink>
-			<HeaderLink href={blogHref}>{t(locale, "nav.blog")}</HeaderLink>
+			<HeaderLink href="/patient/consultation/new">Request Consultation</HeaderLink>
+			<HeaderLink href="/doctors">Find Doctors</HeaderLink>
+			<HeaderLink href="/patient/medical-records">Medical Records</HeaderLink>
 			<HeaderLink href={aboutHref}>{t(locale, "nav.about")}</HeaderLink>
-			<HeaderLink href={projectsHref}>{t(locale, "nav.projects")}</HeaderLink>
-			<HeaderLink href={categoriesHref}>{t(locale, "nav.categories")}</HeaderLink>
 			<HeaderLink href={contactHref}>{t(locale, "nav.contact")}</HeaderLink>
-			<HeaderLink href={companiesHref}>{t(locale, "nav.companies")}</HeaderLink>
 		</div>
 		<div class="header-actions">
 			<button
@@ -45,7 +44,7 @@ const spaceHref = localizedPath(locale, "/space/");
 				class="header-subscribe"
 				data-subscribe-open
 			>
-				{t(locale, "nav.subscribe")}
+				Join
 			</button>
 			<button
 				type="button"
