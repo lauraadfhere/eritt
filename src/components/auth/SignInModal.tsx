@@ -49,6 +49,7 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState<'patient' | 'doctor' | ''>('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -75,6 +76,7 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
       setPassword('');
       setSubmitting(false);
       setStep('providers');
+      setRole('');
     }
   }, [signInModalOpen]);
 
@@ -86,10 +88,17 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
     setSubmitting(true);
 
     try {
+      // Validate role selection for signup
+      if (mode === 'signup' && !role) {
+        setError('Please select whether you are a Patient or Doctor');
+        setSubmitting(false);
+        return;
+      }
+
       const user =
         mode === 'signin'
           ? await loginUser(email.trim(), password)
-          : await signupUser(username.trim(), password, email.trim());
+          : await signupUser(username.trim(), password, email.trim(), role);
       login(user);
       if (isAdminUser(user)) {
         router.push('/admin');
@@ -225,6 +234,36 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
                 className="w-full rounded-full border border-gray-300 bg-white px-5 py-3.5 text-sm text-gray-900 placeholder-gray-400 outline-none transition-colors focus:border-[#2a8a8e]"
               />
 
+              {mode === 'signup' && (
+                <div className="pt-2">
+                  <p className="mb-3 text-sm font-medium text-gray-700">I am a:</p>
+                  <div className="flex gap-3">
+                    <label className="flex flex-1 items-center gap-3 rounded-lg border-2 border-gray-300 px-4 py-3 cursor-pointer transition-all hover:border-[#2a8a8e]" style={{ borderColor: role === 'patient' ? '#2a8a8e' : 'rgb(209, 213, 219)' }}>
+                      <input
+                        type="radio"
+                        name="role"
+                        value="patient"
+                        checked={role === 'patient'}
+                        onChange={(event) => setRole(event.target.value as 'patient')}
+                        className="h-4 w-4 cursor-pointer"
+                      />
+                      <span className="text-sm font-medium text-gray-700">Patient</span>
+                    </label>
+                    <label className="flex flex-1 items-center gap-3 rounded-lg border-2 border-gray-300 px-4 py-3 cursor-pointer transition-all hover:border-[#2a8a8e]" style={{ borderColor: role === 'doctor' ? '#2a8a8e' : 'rgb(209, 213, 219)' }}>
+                      <input
+                        type="radio"
+                        name="role"
+                        value="doctor"
+                        checked={role === 'doctor'}
+                        onChange={(event) => setRole(event.target.value as 'doctor')}
+                        className="h-4 w-4 cursor-pointer"
+                      />
+                      <span className="text-sm font-medium text-gray-700">Doctor</span>
+                    </label>
+                  </div>
+                </div>
+              )}
+
               <input
                 type="password"
                 value={password}
@@ -264,6 +303,7 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
                 setMode(mode === 'signin' ? 'signup' : 'signin');
                 setError('');
                 setStep(mode === 'signin' ? 'email' : 'providers');
+                setRole('');
               }}
               className="font-semibold text-[#2a8a8e] hover:underline"
             >

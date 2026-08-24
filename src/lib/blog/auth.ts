@@ -68,12 +68,18 @@ export async function loginUser(emailOrUsername: string, password: string): Prom
 export async function signupUser(
   username: string,
   password: string,
-  email: string
+  email: string,
+  role?: 'patient' | 'doctor'
 ): Promise<ParseUser> {
+  const body: Record<string, unknown> = { username, password, email };
+  if (role) {
+    body.role = role;
+  }
+
   const response = await fetch(`${PARSE_SERVER_URL}/users`, {
     method: 'POST',
     headers: parseHeaders(),
-    body: JSON.stringify({ username, password, email }),
+    body: JSON.stringify(body),
   });
 
   if (!response.ok) {
