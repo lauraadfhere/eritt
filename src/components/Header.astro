@@ -28,13 +28,13 @@ const spaceHref = localizedPath(locale, "/space/");
 <header data-admin-href={adminHref} data-space-href={spaceHref}>
 	<nav>
 		<h2>
-			<BrandLogo href={homeHref} text="Scriband" variant="dark" fontSize={36} fontWeight={700} />
+			<BrandLogo href={homeHref} text="Scriband" variant="dark" fontSize={36} fontWeight={700} showIcon={false} />
 		</h2>
 		<div class="internal-links">
 			<HeaderLink href={homeHref}>{t(locale, "nav.home")}</HeaderLink>
-			<HeaderLink href="/patient/consultation/new">Request Consultation</HeaderLink>
+			<HeaderLink href="/patient/consultation/new">Request Diagnosis</HeaderLink>
 			<HeaderLink href="/doctors">Find Doctors</HeaderLink>
-			<HeaderLink href="/patient/medical-records">Medical Records</HeaderLink>
+			<HeaderLink href="/patient/consultations">My Consultations</HeaderLink>
 			<HeaderLink href={aboutHref}>{t(locale, "nav.about")}</HeaderLink>
 			<HeaderLink href={contactHref}>{t(locale, "nav.contact")}</HeaderLink>
 		</div>
@@ -98,12 +98,11 @@ const spaceHref = localizedPath(locale, "/space/");
 	<div class="mobile-menu" data-mobile-menu>
 		<div class="mobile-menu-links">
 			<a href={homeHref} class="mobile-menu-link">{t(locale, "nav.home")}</a>
-			<a href={blogHref} class="mobile-menu-link">{t(locale, "nav.blog")}</a>
+			<a href="/patient/consultation/new" class="mobile-menu-link">Request Diagnosis</a>
+			<a href="/doctors" class="mobile-menu-link">Find Doctors</a>
+			<a href="/patient/consultations" class="mobile-menu-link">My Consultations</a>
 			<a href={aboutHref} class="mobile-menu-link">{t(locale, "nav.about")}</a>
-			<a href={projectsHref} class="mobile-menu-link">{t(locale, "nav.projects")}</a>
-			<a href={categoriesHref} class="mobile-menu-link">{t(locale, "nav.categories")}</a>
 			<a href={contactHref} class="mobile-menu-link">{t(locale, "nav.contact")}</a>
-			<a href={companiesHref} class="mobile-menu-link">{t(locale, "nav.companies")}</a>
 			<div class="mobile-menu-actions">
 				<p class="mobile-menu-connect">{t(locale, "nav.connect")}</p>
 				<div class="social-links mobile-menu-social">

@@ -765,5 +765,30 @@
     "tagCount": "{count} {count, plural, one {article} other {articles}} tagged {tag}",
     "emptyCategory": "No articles in this category yet.",
     "emptyTag": "No articles with this tag yet."
+  },
+  "Home2Shell": {
+    "nav": {
+      "home": "Home",
+      "requestConsultation": "Request Consultation",
+      "findDoctors": "Find Doctors",
+      "medicalRecords": "Medical Records",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "hero": {
+      "title": "Healthcare Expertise, Anywhere. Anytime.",
+      "subtitle": "Submit your medical documents, connect with verified doctors, and receive professional medical guidance remotely without the need for physical visits."
+    },
+    "cta": {
+      "submitCase": "Submit Case",
+      "requestConsultation": "Request Consultation"
+    },
+    "header": {
+      "join": "Join"
+    },
+    "footer": {
+      "tagline": "Remote patient diagnosis and healthcare at your fingertips.",
+      "copyright": "Copyright. All rights reserved 2026"
+    }
   }
 }

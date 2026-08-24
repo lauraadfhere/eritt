@@ -5,14 +5,51 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Link, useRouter } from '@/i18n/routing';
 import { AccountControl } from '@/components/auth/AccountControl';
 import { useAuth } from '@/components/auth/AuthProvider';
+import { Home2LanguageSwitcher } from '@/components/layout/Home2LanguageSwitcher';
+
+const TRANSLATIONS = {
+  en: {
+    nav: { home: 'Home', requestConsultation: 'Request Consultation', findDoctors: 'Find Doctors', medicalRecords: 'Medical Records', about: 'About', contact: 'Contact' },
+    hero: { 
+      titlePrefix: 'Healthcare Expertise, ',
+      titleHighlight: 'Anywhere. Anytime.',
+      subtitle: 'Submit your medical documents, connect with verified doctors, and receive professional medical guidance remotely without the need for physical visits.' 
+    },
+    cta: { submitCase: 'Submit Case', requestConsultation: 'Request Consultation' },
+    header: { join: 'Join' },
+    footer: { tagline: 'Remote patient diagnosis and healthcare at your fingertips.', copyright: 'Copyright. All rights reserved 2026' }
+  },
+  ar: {
+    nav: { home: 'الرئيسية', requestConsultation: 'طلب استشارة', findDoctors: 'البحث عن أطباء', medicalRecords: 'السجلات الطبية', about: 'حول', contact: 'اتصل بنا' },
+    hero: { 
+      titlePrefix: 'خبرة طبية، ',
+      titleHighlight: 'في أي مكان. في أي وقت.',
+      subtitle: 'قم بتحميل مستنداتك الطبية، واتصل بأطباء محققين، واحصل على إرشادات طبية احترافية عن بعد بدون الحاجة للزيارات الشخصية.' 
+    },
+    cta: { submitCase: 'تقديم الحالة', requestConsultation: 'طلب استشارة' },
+    header: { join: 'انضم' },
+    footer: { tagline: 'التشخيص الطبي عن بعد والرعاية الصحية في متناول يديك.', copyright: 'حقوق النشر. جميع الحقوق محفوظة 2026' }
+  },
+  fr: {
+    nav: { home: 'Accueil', requestConsultation: 'Demander une Consultation', findDoctors: 'Trouver des Médecins', medicalRecords: 'Dossiers Médicaux', about: 'À Propos', contact: 'Contact' },
+    hero: { 
+      titlePrefix: 'Expertise Médicale, ',
+      titleHighlight: 'N\'importe Où. N\'importe Quand.',
+      subtitle: 'Soumettez vos documents médicaux, connectez-vous avec des médecins vérifiés et recevez des conseils médicaux professionnels à distance sans besoin de visites en personne.' 
+    },
+    cta: { submitCase: 'Soumettre un Cas', requestConsultation: 'Demander une Consultation' },
+    header: { join: 'Rejoindre' },
+    footer: { tagline: 'Diagnostic de patients à distance et soins de santé à votre portée.', copyright: 'Droits d\'auteur. Tous droits réservés 2026' }
+  }
+};
 
 const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/patient/consultation/new', label: 'Request Consultation' },
-  { href: '/doctors', label: 'Find Doctors' },
-  { href: '/patient/medical-records', label: 'Medical Records' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', label: 'nav.home' },
+  { href: '/patient/consultation/new', label: 'nav.requestConsultation' },
+  { href: '/doctors', label: 'nav.findDoctors' },
+  { href: '/patient/medical-records', label: 'nav.medicalRecords' },
+  { href: '/about', label: 'nav.about' },
+  { href: '/contact', label: 'nav.contact' },
 ] as const;
 
 /** Healthcare hero header with healthcare branding */
@@ -23,6 +60,12 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dotsMenuOpen, setDotsMenuOpen] = useState(false);
+
+  // Detect current locale from pathname
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/en/';
+  const localeMatch = pathname.match(/^\/(en|ar|fr)(\/|$)/);
+  const locale = (localeMatch ? localeMatch[1] : 'en') as 'en' | 'ar' | 'fr';
+  const t = TRANSLATIONS[locale];
 
   const handleSearch = (event: React.FormEvent) => {
     event.preventDefault();
@@ -305,15 +348,18 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
               className="admin-header-nav hidden min-w-0 flex-1 items-center gap-2 overflow-x-auto md:flex"
               aria-label="Main"
             >
-              {NAV.map((item) => (
-                <Link 
-                  key={item.href} 
-                  href={item.href} 
-                  className="home2-nav-link text-sm font-medium text-white hover:text-gray-200 transition-colors px-3 py-2"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV.map((item) => {
+                const key = item.label.split('.')[1] as keyof typeof t.nav;
+                return (
+                  <Link 
+                    key={item.href} 
+                    href={item.href} 
+                    className="home2-nav-link text-sm font-medium text-white hover:text-gray-200 transition-colors px-3 py-2"
+                  >
+                    {t.nav[key]}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -350,7 +396,7 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                 href="https://x.com/scriband"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-white transition-opacity hover:opacity-80"
+                className="hidden sm:flex p-2 text-white transition-opacity hover:opacity-80"
                 aria-label="Follow Scriband on X"
                 title="X"
               >
@@ -359,7 +405,7 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                 </svg>
               </a>
 
-              <div className="header-search home2-header-search">
+              <div className="header-search home2-header-search hidden sm:block">
                 {searchOpen ? (
                   <>
                     <form onSubmit={handleSearch} className="search-form search-form-inline hidden sm:flex">
@@ -419,12 +465,18 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => openSignIn()}
-                className="home2-subscribe rounded-full border border-white px-3 py-1 text-[13px] font-medium tracking-wide text-white transition-colors hover:bg-white hover:text-gray-900 sm:px-4 sm:py-1.5 sm:text-sm"
+                className="hidden sm:inline-block home2-subscribe rounded-full border border-white px-3 py-1 text-[13px] font-medium tracking-wide text-white transition-colors hover:bg-white hover:text-gray-900 sm:px-4 sm:py-1.5 sm:text-sm"
               >
-                Join
+                {t.header.join}
               </button>
 
-              <AccountControl compact />
+              <div className="hidden sm:block">
+                <Home2LanguageSwitcher />
+              </div>
+
+              <div className="hidden sm:block">
+                <AccountControl compact />
+              </div>
 
               {/* Mobile Menu Button */}
               <button
@@ -451,16 +503,19 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
         {mobileMenuOpen && (
           <div className="md:hidden bg-black border-t border-gray-800">
             <nav className="px-4 py-4 space-y-2">
-              {NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="block px-4 py-3 text-white hover:bg-gray-900 rounded-lg transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV.map((item) => {
+                const key = item.label.split('.')[1] as keyof typeof t.nav;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block px-4 py-3 text-white hover:bg-gray-900 rounded-lg transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {t.nav[key]}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
         )}
@@ -476,25 +531,13 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                 fontWeight: 500,
               }}
             >
-              Healthcare Expertise, <span className="hero-highlight" style={{ color: '#066d8a' }}>
-                <span className="letter">A</span>
-                <span className="letter">n</span>
-                <span className="letter">y</span>
-                <span className="letter">w</span>
-                <span className="letter">h</span>
-                <span className="letter">e</span>
-                <span className="letter">r</span>
-                <span className="letter">e</span>
-                <span className="letter">.</span>
-                <span className="letter">&nbsp;</span>
-                <span className="letter">A</span>
-                <span className="letter">n</span>
-                <span className="letter">y</span>
-                <span className="letter">t</span>
-                <span className="letter">i</span>
-                <span className="letter">m</span>
-                <span className="letter">e</span>
-                <span className="letter">.</span>
+              {t.hero.titlePrefix}
+              <span className="hero-highlight" style={{ color: '#066d8a' }}>
+                {t.hero.titleHighlight.split('').map((char, i) => (
+                  <span key={i} className="letter" style={{ display: 'inline-block' }}>
+                    {char}
+                  </span>
+                ))}
               </span>
             </h1>
             <p 
@@ -505,8 +548,7 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                 fontWeight: 500,
               }}
             >
-              Submit your medical documents, connect with verified doctors, and receive 
-              professional medical guidance remotely without the need for physical visits.
+              {t.hero.subtitle}
             </p>
 
             {/* CTA Links */}
@@ -519,7 +561,7 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                     textDecoration: 'underline',
                   }}
                 >
-                  Submit Case
+                  {t.cta.submitCase}
                   <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
                     style={{ color: '#066d8a', transform: 'rotate(-45deg)' }}
                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -536,7 +578,7 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
                     textDecoration: 'underline',
                   }}
                 >
-                  Request Consultation
+                  {t.cta.requestConsultation}
                   <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
                     style={{ color: '#066d8a', transform: 'rotate(-45deg)' }}
                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -586,10 +628,10 @@ export function Home2Shell({ children }: { children: React.ReactNode }) {
           <BrandLogo href="/" variant="dark" text="Scriband" fontSize={32} fontWeight={700} />
         </div>
         <p className="home2-footer__tagline" style={{ color: '#ffffff' }}>
-          Remote patient diagnosis and healthcare at your fingertips.
+          {t.footer.tagline}
         </p>
         <p className="home2-footer__copy" style={{ color: '#ffffff' }}>
-          Copyright. All rights reserved 2026
+          {t.footer.copyright}
         </p>
       </footer>
     </div>

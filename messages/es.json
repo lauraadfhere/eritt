@@ -643,5 +643,60 @@
     "tagCount": "{count} {count, plural, one {artículo} other {artículos}} con la etiqueta {tag}",
     "emptyCategory": "Aún no hay artículos en esta categoría.",
     "emptyTag": "Aún no hay artículos con esta etiqueta."
+  },
+  "Home2Shell": {
+    "nav": {
+      "home": "Inicio",
+      "requestConsultation": "Solicitar Consulta",
+      "findDoctors": "Encontrar Médicos",
+      "medicalRecords": "Registros Médicos",
+      "about": "Acerca de",
+      "contact": "Contacto"
+    },
+    "menuItems": {
+      "findDoctor": {
+        "title": "Encontrar un Médico",
+        "description": "Busca médicos por especialidad, idioma y país"
+      },
+      "submitCase": {
+        "title": "Enviar Caso Médico",
+        "description": "Carga documentos y describe el problema médico"
+      },
+      "requestConsultation": {
+        "title": "Solicitar Consulta",
+        "description": "Inicia una solicitud de consulta remota"
+      },
+      "medicalRecords": {
+        "title": "Registros Médicos",
+        "description": "Accede a reportes, recetas e historial de casos"
+      },
+      "appointments": {
+        "title": "Citas",
+        "description": "Ver consultas y visitas próximas y anteriores"
+      },
+      "healthAssistant": {
+        "title": "Asistente de Salud IA",
+        "description": "Orientación inicial y ayuda para navegar la plataforma"
+      },
+      "privacy": {
+        "title": "Privacidad y Seguridad",
+        "description": "Explica la protección de documentos y privacidad"
+      },
+      "globalCare": {
+        "title": "Atención Global",
+        "description": "Accede a profesionales de la salud internacionalmente"
+      }
+    },
+    "header": {
+      "join": "Unirse",
+      "search": "Buscar"
+    },
+    "hero": {
+      "requestConsultation": "Solicitar Consulta"
+    },
+    "footer": {
+      "tagline": "Diagnóstico remoto de pacientes y atención médica al alcance de tu mano.",
+      "copyright": "Derechos de autor. Todos los derechos reservados 2026"
+    }
   }
 }

@@ -698,5 +698,30 @@
     "tagCount": "{count} {count, plural, one {article} other {articles}} étiquetés {tag}",
     "emptyCategory": "Aucun article dans cette catégorie pour le moment.",
     "emptyTag": "Aucun article avec cette étiquette pour le moment."
+  },
+  "Home2Shell": {
+    "nav": {
+      "home": "Accueil",
+      "requestConsultation": "Demander une Consultation",
+      "findDoctors": "Trouver des Médecins",
+      "medicalRecords": "Dossiers Médicaux",
+      "about": "À Propos",
+      "contact": "Contact"
+    },
+    "hero": {
+      "title": "Expertise Médicale, N'importe Où. N'importe Quand.",
+      "subtitle": "Soumettez vos documents médicaux, connectez-vous avec des médecins vérifiés et recevez des conseils médicaux professionnels à distance sans besoin de visites en personne."
+    },
+    "cta": {
+      "submitCase": "Soumettre un Cas",
+      "requestConsultation": "Demander une Consultation"
+    },
+    "header": {
+      "join": "Rejoindre"
+    },
+    "footer": {
+      "tagline": "Diagnostic de patients à distance et soins de santé à votre portée.",
+      "copyright": "Droits d'auteur. Tous droits réservés 2026"
+    }
   }
 }
