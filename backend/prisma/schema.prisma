@@ -1,0 +1,423 @@
+// This is your Prisma schema file for BILLIANT Healthcare Platform
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  PATIENT
+  DOCTOR
+  NURSE
+  ADMIN
+  HOSPITAL_ADMIN
+  LAB_TECHNICIAN
+  PHARMACIST
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum ConsultationType {
+  VIDEO
+  VOICE
+  CHAT
+  IN_PERSON
+}
+
+enum PrescriptionStatus {
+  PENDING
+  FILLED
+  CANCELLED
+}
+
+enum ConsultationRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  AWAITING_PAYMENT
+  PAID
+  IN_REVIEW
+  REPORT_READY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum RequestType {
+  DOCTOR_SELECT
+  MANUAL_REVIEW
+}
+
+// User Management
+model User {
+  id                String         @id @default(uuid())
+  email             String         @unique
+  passwordHash      String
+  role              UserRole
+  isVerified        Boolean        @default(false)
+  isActive          Boolean        @default(true)
+  verificationToken String?
+  resetPasswordToken String?
+  resetPasswordExpires DateTime?
+  lastLoginAt       DateTime?
+  platformPoliciesAcceptedAt DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  
+  // Relations
+  patient       Patient?
+  doctor        Doctor?
+  profile       UserProfile?
+  notifications Notification[]
+  uploadedConsultationFiles ConsultationFile[]
+  consentLogs   ConsentLog[]
+  auditLogs     AuditLog[]
+
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+model UserProfile {
+  id            String    @id @default(uuid())
+  userId        String    @unique
+  firstName     String
+  lastName      String
+  dateOfBirth   DateTime?
+  gender        Gender?
+  phoneNumber   String?
+  address       String?
+  city          String?
+  country       String?
+  postalCode    String?
+  avatarUrl     String?
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("user_profiles")
+}
+
+// Patient Management
+model Patient {
+  id                String              @id @default(uuid())
+  userId            String              @unique
+  bloodType         String?
+  allergies         String[]
+  emergencyContact  String?
+  insuranceInfo     Json?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appointments      Appointment[]
+  medicalRecords    MedicalRecord[]
+  prescriptions     Prescription[]
+  labResults        LabResult[]
+  consultationRequests ConsultationRequest[]
+  consultationReviews ConsultationReview[]
+  
+  @@map("patients")
+}
+
+// Doctor Management
+model Doctor {
+  id                  String              @id @default(uuid())
+  userId              String              @unique
+  licenseNumber       String              @unique
+  specialization      String[]
+  qualifications      String[]
+  experienceYears     Int
+  consultationFee     Float
+  bio                 String?
+  languages           String[]
+  availableForOnline  Boolean             @default(true)
+  isPublic            Boolean             @default(true)
+  rating              Float               @default(0)
+  totalReviews        Int                 @default(0)
+  isVerified          Boolean             @default(false)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appointments        Appointment[]
+  schedules           DoctorSchedule[]
+  prescriptions       Prescription[]
+  consultationRequests ConsultationRequest[]
+  reviews             ConsultationReview[]
+
+  @@index([isVerified])
+  @@index([isPublic])
+  @@map("doctors")
+}
+
+model DoctorSchedule {
+  id            String    @id @default(uuid())
+  doctorId      String
+  dayOfWeek     Int       // 0 = Sunday, 6 = Saturday
+  startTime     String    // HH:MM format
+  endTime       String    // HH:MM format
+  isAvailable   Boolean   @default(true)
+  
+  doctor        Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  
+  @@map("doctor_schedules")
+}
+
+// Appointment Management
+model Appointment {
+  id                String              @id @default(uuid())
+  patientId         String
+  doctorId          String
+  scheduledAt       DateTime
+  duration          Int                 // Duration in minutes
+  consultationType  ConsultationType
+  status            AppointmentStatus   @default(SCHEDULED)
+  notes             String?
+  meetingLink       String?
+  cancellationReason String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  
+  patient           Patient             @relation(fields: [patientId], references: [id])
+  doctor            Doctor              @relation(fields: [doctorId], references: [id])
+
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([scheduledAt])
+  @@index([status])
+  @@map("appointments")
+}
+
+// Remote Consultation Requests
+model ConsultationRequest {
+  id                    String                    @id @default(uuid())
+  patientId             String
+  doctorId              String?
+  requestType           RequestType               @default(DOCTOR_SELECT)
+  specialization        String
+  consultationType      ConsultationType
+  preferredDate         DateTime?
+  reason                String
+  descriptionHtml       String?
+  // AI intake pre-screen output stored as JSON
+  aiPreScreen           Json?
+  status                ConsultationRequestStatus   @default(PENDING)
+  consentAccepted       Boolean                   @default(false)
+  consentAcceptedAt     DateTime?
+  privacyPolicyAccepted Boolean                   @default(false)
+  fileSharingConsent    Boolean                   @default(false)
+  doctorResponse        String?
+  doctorRespondedAt     DateTime?
+  meetingUrl            String?
+  quotedPrice           Float?
+  priceQuotedAt         DateTime?
+  paymentStatus         PaymentStatus             @default(PENDING)
+  paidAt                DateTime?
+  // Structured clinical report fields (replace single HTML blob)
+  diagnosisReport       String?
+  reportFindings        String?
+  reportRecommendations String?
+  reportPrescriptions   Json?   // Array of { medication, dose, duration, instructions }
+  reportFollowUp        String?
+  reportIssuedAt        DateTime?
+  reportPdfUrl          String?
+  secureAccessToken     String?                   @unique
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+
+  patient               Patient                   @relation(fields: [patientId], references: [id])
+  doctor                Doctor?                   @relation(fields: [doctorId], references: [id])
+  files                 ConsultationFile[]
+  consentLogs           ConsentLog[]
+  auditLogs             AuditLog[]
+  review                ConsultationReview?
+
+  @@index([patientId])
+  @@index([doctorId])
+  @@index([status])
+  @@index([secureAccessToken])
+  @@map("consultation_requests")
+}
+
+// Audit trail for key clinical and administrative events
+model AuditLog {
+  id                    String   @id @default(uuid())
+  actorId               String
+  actorRole             String
+  action                String   // e.g. CASE_CREATED, DOCUMENT_UPLOADED, REPORT_SUBMITTED
+  resourceType          String   // consultation_request | user | file
+  resourceId            String
+  consultationRequestId String?
+  metadata              Json?
+  ipAddress             String?
+  createdAt             DateTime @default(now())
+
+  actor                 User                  @relation(fields: [actorId], references: [id])
+  consultationRequest   ConsultationRequest?  @relation(fields: [consultationRequestId], references: [id])
+
+  @@index([actorId])
+  @@index([resourceType, resourceId])
+  @@index([consultationRequestId])
+  @@map("audit_logs")
+}
+
+model ConsultationFile {
+  id                    String              @id @default(uuid())
+  consultationRequestId String
+  fileName              String
+  fileType              String
+  fileSize              Int
+  encryptedUrl          String
+  encryptionKeyHash     String
+  encryptionIv          String?
+  uploadedBy            String
+  isMedicalRecord       Boolean             @default(false)
+  createdAt             DateTime            @default(now())
+
+  consultationRequest   ConsultationRequest @relation(fields: [consultationRequestId], references: [id], onDelete: Cascade)
+  uploader              User                @relation(fields: [uploadedBy], references: [id])
+
+  @@index([consultationRequestId])
+  @@map("consultation_files")
+}
+
+model ConsentLog {
+  id                    String              @id @default(uuid())
+  userId                String
+  consultationRequestId String
+  consentType           String
+  consentText           String
+  ipAddress             String?
+  userAgent             String?
+  acceptedAt            DateTime            @default(now())
+
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consultationRequest   ConsultationRequest @relation(fields: [consultationRequestId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([consultationRequestId])
+  @@map("consent_logs")
+}
+
+// Medical Records
+model MedicalRecord {
+  id            String    @id @default(uuid())
+  patientId     String
+  diagnosis     String
+  symptoms      String[]
+  treatment     String
+  notes         String?
+  attachments   String[]  // URLs to medical documents
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  patient       Patient   @relation(fields: [patientId], references: [id])
+  
+  @@map("medical_records")
+}
+
+// Prescriptions
+model Prescription {
+  id            String              @id @default(uuid())
+  patientId     String
+  doctorId      String
+  medications   Json                // Array of medication objects
+  instructions  String
+  validUntil    DateTime
+  status        PrescriptionStatus  @default(PENDING)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  
+  patient       Patient             @relation(fields: [patientId], references: [id])
+  doctor        Doctor              @relation(fields: [doctorId], references: [id])
+  
+  @@map("prescriptions")
+}
+
+// Laboratory
+model LabResult {
+  id            String    @id @default(uuid())
+  patientId     String
+  testName      String
+  testType      String
+  results       Json
+  attachments   String[]  // URLs to lab documents
+  labName       String
+  performedAt   DateTime
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  patient       Patient   @relation(fields: [patientId], references: [id])
+  
+  @@map("lab_results")
+}
+
+// Notification System
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  type      String
+  title     String
+  message   String
+  metadata  Json?
+  isRead    Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// Consultation Reviews & Ratings
+model ConsultationReview {
+  id                    String              @id @default(uuid())
+  consultationRequestId String              @unique
+  patientId             String
+  doctorId              String
+  rating                Int                 // 1-5 stars
+  comment               String?
+  isAnonymous           Boolean             @default(false)
+  // Doctor reply to review
+  doctorReply           String?
+  doctorRepliedAt       DateTime?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  consultationRequest   ConsultationRequest @relation(fields: [consultationRequestId], references: [id], onDelete: Cascade)
+  patient               Patient             @relation(fields: [patientId], references: [id])
+  doctor                Doctor              @relation(fields: [doctorId], references: [id])
+
+  @@index([doctorId])
+  @@index([patientId])
+  @@index([rating])
+  @@index([createdAt])
+  @@map("consultation_reviews")
+}

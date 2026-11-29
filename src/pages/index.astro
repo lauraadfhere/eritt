@@ -1,0 +1,9 @@
+---
+/**
+ * Legacy unprefixed home → English locale home.
+ * Canonical English home is /en/home2/
+ */
+import { DEFAULT_LOCALE, localizedPath } from "../i18n/locales";
+
+return Astro.redirect(localizedPath(DEFAULT_LOCALE, "/home2/"), 301);
+---

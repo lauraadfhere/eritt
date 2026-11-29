@@ -1,0 +1,15 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+import { Home2Page } from "../../components/home2/Home2App";
+import { localeStaticPaths, resolveLocaleParam } from "../../i18n/paths";
+
+export function getStaticPaths() {
+	return localeStaticPaths();
+}
+
+const locale = resolveLocaleParam(Astro.params.locale);
+---
+
+<AdminLayout locale={locale} titleKey="nav.home">
+	<Home2Page client:only="react" />
+</AdminLayout>
