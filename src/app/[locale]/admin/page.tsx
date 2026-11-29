@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, Loader2, MessageSquare, Plus, Pencil, Trash2, ExternalLink } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { AdminPanelHeader } from '@/components/admin/AdminRefreshButton';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { deleteBlogPost, getAllAdminPosts, type AdminPost } from '@/lib/blog/admin';

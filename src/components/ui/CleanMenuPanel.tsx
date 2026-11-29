@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 export type MenuPanelItem = {
   name: string;

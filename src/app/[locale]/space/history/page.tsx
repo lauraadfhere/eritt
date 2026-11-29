@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { clearVisitHistory, readVisitHistory, type VisitRecord } from '@/lib/blog/visit-history';
 
 export default function SpaceHistoryPage() {

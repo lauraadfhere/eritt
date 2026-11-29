@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { AdminPanelHeader } from '@/components/admin/AdminRefreshButton';
 import { getAllComments, type ModerationComment } from '@/lib/blog/comments';
 import {

@@ -1,6 +1,6 @@
 'use client';
 
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { Home, Users, Heart, Phone, LogIn, Activity, TestTube } from 'lucide-react';
 import { HUBS } from '@/lib/content-pages';

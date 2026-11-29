@@ -130,33 +130,6 @@ html:lang(ar) .home-eyebrow {
   transform-origin: start center;
 }
 
-/* Slow alphabet ribbon behind the hero copy. */
-@keyframes hero-alphabet-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.hero-alphabet {
-  animation: hero-alphabet-scroll 52s linear infinite;
-  will-change: transform;
-}
-
-.hero-alphabet-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(195 240 207 / 0.16);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-alphabet {
-    animation: none;
-  }
-}
-
 /* Hand-drawn dot grid with a soft paper tint: the platform's signature texture. */
 .art-dots {
   background-color: var(--primary);

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { userDisplayName } from '@/lib/blog/auth';
 import { deleteComment, getAllComments, type ModerationComment } from '@/lib/blog/comments';

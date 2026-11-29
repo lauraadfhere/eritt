@@ -10,7 +10,7 @@ import {
   Users,
   FolderOpen,
 } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { AdminRefreshButton } from '@/components/admin/AdminRefreshButton';
 import {
   getAnalyticsSnapshot,

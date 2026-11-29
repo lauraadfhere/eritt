@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
-import { Link, useRouter } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/navigation';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { userDisplayName } from '@/lib/blog/auth';

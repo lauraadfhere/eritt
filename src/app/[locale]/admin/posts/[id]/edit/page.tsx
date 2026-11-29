@@ -2,7 +2,7 @@
 
 import { use, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { PostForm } from '@/components/admin/PostForm';
 import { getAdminPostById, type AdminPost } from '@/lib/blog/admin';
 

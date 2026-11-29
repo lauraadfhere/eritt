@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import { Link, useRouter } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/navigation';
 import { AccountControl } from '@/components/auth/AccountControl';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { Home2LanguageSwitcher } from '@/components/layout/Home2LanguageSwitcher';

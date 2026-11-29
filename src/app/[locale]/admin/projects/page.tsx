@@ -7,7 +7,7 @@ import { RichEditor } from '@/components/admin/RichEditor';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { createProject, getProjects, updateProject, deleteProject, type Project } from '@/lib/blog/projects';
 import { uploadImage } from '@/lib/blog/upload';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 export default function AdminProjectsPage() {
   const { user } = useAuth();

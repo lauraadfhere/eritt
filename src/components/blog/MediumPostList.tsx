@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { MessageSquare } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { categoryPath } from '@/lib/blog/config';
 import { formatPostDate, type BlogPost } from '@/lib/blog/parse';
 import { readCachedSeoSettings } from '@/lib/blog/seo-settings';

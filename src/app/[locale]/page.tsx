@@ -46,8 +46,6 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
   );
 }
 
-const alphabetLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
 const programmeChips = [
   "lessons",
   "grammar",
@@ -190,39 +188,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="home-page">
         <section className="w-full sm:px-6 lg:px-8">
           <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden bg-header text-white sm:shadow-[0_22px_45px_-30px_rgba(0,0,0,0.55)]">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 start-0 -z-10 flex w-full items-center lg:w-1/2"
-          >
-            <div className="hero-alphabet flex w-max">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex items-center gap-5 pe-5 sm:gap-7 sm:pe-7">
-                  {alphabetLetters.map((letter, index) =>
-                    index % 9 === 4 ? (
-                      <span
-                        key={`${copy}-${letter}`}
-                        className="font-display text-[2.1rem] leading-none text-accent/15 sm:text-[2.7rem]"
-                      >
-                        ✳
-                      </span>
-                    ) : (
-                      <span
-                        key={`${copy}-${letter}`}
-                        className={`font-display text-[3.4rem] leading-none sm:text-[4.6rem] ${
-                          index % 5 === 0
-                            ? "hero-alphabet-outline"
-                            : index % 3 === 0
-                              ? "italic text-white/[0.04]": "text-white/[0.035]"
-                        }`}
-                      >
-                        {letter}
-                      </span>
-                    ),
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
           <div className="grid w-full items-stretch lg:grid-cols-2">
             <div className="relative flex items-center px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
               <div className="w-full max-w-[32rem]">
@@ -270,7 +235,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   </svg>
                 </Link>
                 <Link
-                  href="/about"
+                  href="#platform"
                   className="inline-flex items-center gap-2 border-b-2 border-white/25 pb-1 font-links text-sm font-medium text-white/70 transition-colors hover:border-white/60 hover:text-white"
                 >
                   {t("secondaryCta")}
@@ -347,22 +312,26 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <section className="mt-10 grid gap-6 rounded-3xl bg-[#4A3427] px-6 py-10 shadow-[0_24px_50px_-34px_rgba(74,52,39,0.75)] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <h2 className="max-w-xl text-balance font-display text-3xl font-bold leading-tight tracking-tight text-[#FBF3E7] sm:text-4xl">
-              {t("trustTitle")}
-            </h2>
-            <span className="mt-5 inline-flex rounded-full bg-[#F7EADB] px-3.5 py-1.5 text-sm font-semibold text-[#5A3B27]">
-              {t("trustBadge")}
-            </span>
-          </div>
-          <div className="space-y-3 text-base leading-7 text-[#F3E7DA] sm:text-lg sm:leading-8">
-            <p>{t("trustIntro")}</p>
-            <p className="text-[#DCC6B2]">{t("trustBody")}</p>
-          </div>
-        </section>
+      <section className="w-full sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl">
+          <section id="platform" className="scroll-mt-24 grid gap-6 rounded-b-3xl bg-[#4A3427] px-6 py-10 shadow-[0_24px_50px_-34px_rgba(74,52,39,0.75)] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <h2 className="max-w-xl text-balance font-display text-3xl font-bold leading-tight tracking-tight text-[#FBF3E7] sm:text-4xl">
+                {t("trustTitle")}
+              </h2>
+              <span className="mt-5 inline-flex rounded-full bg-[#F7EADB] px-3.5 py-1.5 text-sm font-semibold text-[#5A3B27]">
+                {t("trustBadge")}
+              </span>
+            </div>
+            <div className="space-y-3 text-base leading-7 text-[#F3E7DA] sm:text-lg sm:leading-8">
+              <p>{t("trustIntro")}</p>
+              <p className="text-[#DCC6B2]">{t("trustBody")}</p>
+            </div>
+          </section>
+        </div>
+      </section>
 
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <section className="grid gap-4 py-12 sm:grid-cols-3">
           {(
             [

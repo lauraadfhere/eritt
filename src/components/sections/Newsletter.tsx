@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { MessageCircle, Share2, Camera, PlayCircle, Briefcase, Mail } from 'lucide-react';
 

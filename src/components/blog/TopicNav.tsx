@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { ChevronRight } from 'lucide-react';
 import { categoryPath } from '@/lib/blog/config';
 import type { BlogPost } from '@/lib/blog/parse';

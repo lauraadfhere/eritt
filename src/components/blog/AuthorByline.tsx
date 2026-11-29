@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { AuthorAvatarHoverCard } from '@/components/blog/AuthorAvatarHoverCard';
 
 type AuthorBylineProps = {

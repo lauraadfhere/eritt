@@ -31,7 +31,7 @@ import {
   type SeoSettings,
 } from '@/lib/blog/seo-settings';
 import { uploadImage } from '@/lib/blog/upload';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { DynamicLogo } from '@/components/ui/DynamicLogo';
 import AdminProjectsPage from '@/app/[locale]/admin/projects/page';
 

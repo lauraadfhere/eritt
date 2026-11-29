@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
-import { Link, useRouter } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from './AuthProvider';
 import { isAdminUser, loginUser, signupUser } from '@/lib/blog/auth';
 import { SITE_NAME, SIGN_IN_PANEL_SIDE, type SignInPanelSide } from '@/lib/site';

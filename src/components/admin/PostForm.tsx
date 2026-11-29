@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Loader2, Upload } from 'lucide-react';
-import { Link, useRouter } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/navigation';
 import { RichEditor } from './RichEditor';
 import { AdSlot } from '@/components/blog/AdSlot';
 import { useAuth } from '@/components/auth/AuthProvider';

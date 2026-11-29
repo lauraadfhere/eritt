@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Newsletter } from '@/components/sections/Newsletter';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { CoverageCtaSection } from '@/components/sections/CoverageCtaSection';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 

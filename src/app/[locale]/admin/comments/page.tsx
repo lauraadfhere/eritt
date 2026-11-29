@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { CornerDownRight, Eye, EyeOff, Loader2, Trash2 } from 'lucide-react';
 import { AdminPanelHeader } from '@/components/admin/AdminRefreshButton';
 import { useAuth } from '@/components/auth/AuthProvider';

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, LayoutDashboard, LogOut } from 'lucide-react';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { useAuth } from './AuthProvider';
 import { profilePictureUrl, userDisplayName } from '@/lib/blog/auth';
 
