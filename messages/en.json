@@ -1,0 +1,343 @@
+{
+  "Metadata": {
+    "title": "I love English — Learn English, step by step",
+    "description": "An Algerian platform for learning English, starting in Arabic, with short lessons that match your level and clear progress tracking."
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "login": "Sign in",
+    "search": "Search",
+    "register": "Create account",
+    "learn": {
+      "title": "How you learn",
+      "online": "Online",
+      "full": "Full access",
+      "private": "Private",
+      "teachers": "English teachers",
+      "global": "Global classroom"
+    },
+    "adults": "Adults",
+    "teens": "Teens",
+    "corporate": "Corporate",
+    "certifications": "Certifications",
+    "careers": "Careers",
+    "locations": "Our Locations",
+    "franchising": "Franchising",
+    "resources": "Resources",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Mobile menu",
+    "searchLabel": "Search the platform",
+    "searchPlaceholder": "Search lessons, levels, topics…",
+    "closeSearch": "Close search"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "search": "Search languages",
+    "noResults": "No languages found"
+  },
+  "Home": {
+    "eyebrow": "ENGLISH THAT FITS YOUR LIFE",
+    "title": "Learn English, step by step",
+    "heroImageAlt": "A teacher presenting to adult learners in a bright classroom",
+    "subtitle": "I love English starts with an Arabic-first interface, finds your level with a short check, then guides you through short lessons with clear progress tracking.",
+    "hero1": "A proven method with real results",
+    "hero2": "Full flexibility, online or at our centre",
+    "hero3": "Personalised follow-up",
+    "primaryCta": "Start free",
+    "secondaryCta": "About the platform",
+    "statusTitle": "Platform status",
+    "statusBody": "Phase 1: technical foundation, sign-in, roles, and Arabic and English interfaces. Lessons and tests come in the next phases.",
+    "trustTitle": "A platform built around your progress",
+    "trustBadge": "Learners are building skills every week",
+    "media": {
+      "globeAlt": "Words about learning English arranged around a globe held in a hand",
+      "globeCaption": "Learn English with words from every area of life",
+      "signAlt": "A sign that reads LEARN ENGLISH with words around it",
+      "signCaption": "Short lessons you can start today"
+    },
+    "trustIntro": "I love English is an Algerian platform for learning English. It combines short lessons, instant exercises, and clear progress tracking, with the interface starting in Arabic.",
+    "trustBody": "Learners can practise grammar, vocabulary, listening, and reading at their own pace. Teachers and reviewers check the content before it reaches students, so every lesson is reliable.",
+    "trustCards": {
+      "teachers": {
+        "title": "Reviewed content",
+        "body": "Every lesson and exercise is checked by a reviewer before publishing.",
+        "link": "How content is reviewed"
+      },
+      "practice": {
+        "title": "Practice that adapts",
+        "body": "Short lessons and smart review bring back the words and rules that need more work.",
+        "link": "See the method"
+      },
+      "family": {
+        "title": "Made for families",
+        "body": "Parents can give consent for children, and child accounts never see ads or tracking.",
+        "link": "Read our commitments"
+      }
+    },
+    "showcase": {
+      "motivate": {
+        "title": "Stay motivated",
+        "body": "Earn points and badges as you learn, follow your progress and keep your streak going."
+      },
+      "programmes": {
+        "title": "Structured programmes, step by step",
+        "body": "Every programme follows a clear path, with everything you need to practise in each lesson. Start at your level and move up one step at a time."
+      },
+      "chips": {
+        "lessons": "Short lessons",
+        "grammar": "Grammar",
+        "listening": "Listening",
+        "writing": "Writing practice",
+        "story": "Reading stories",
+        "vocabulary": "Vocabulary",
+        "pronunciation": "Pronunciation",
+        "interactive": "Interactive exercises"
+      },
+      "levels": {
+        "beginner": "Beginner",
+        "elementary": "Elementary",
+        "intermediate": "Intermediate",
+        "upperIntermediate": "Upper-intermediate",
+        "advanced": "Advanced"
+      },
+      "levelsNote": "Levels are released in phases, starting with A1 and A2."
+    },
+    "featuresTitle": "What the platform offers",
+    "features": {
+      "arabic": {
+        "title": "Arabic first",
+        "body": "The platform opens in Arabic, right to left, and English is one tap away."
+      },
+      "levels": {
+        "title": "A path for your level",
+        "body": "A short level check points you to the right lessons, from beginner to advanced."
+      },
+      "safe": {
+        "title": "Safe for children and families",
+        "body": "Data protection, parental consent, and no ads or tracking for child accounts."
+      },
+      "verified": {
+        "title": "Verifiable certificates",
+        "body": "Certificates are issued by the server only and can be checked with a unique code."
+      }
+    },
+    "ctaTitle": "Ready to start?",
+    "ctaBody": "Create your account and begin learning English.",
+    "ctaButton": "Create account",
+    "plans": {
+      "title": "Start with Easy English — upgrade anytime.",
+      "from": "from",
+      "perMonth": "/month",
+      "easy": {
+        "kicker": "Self-paced learning",
+        "name": "Easy English",
+        "body": "Learn English at your own pace, with 24/7 access to video lessons, interactive practice and writing tasks.",
+        "f1": "Start anytime and learn on your schedule",
+        "f2": "Structured courses at all levels",
+        "f3": "Monthly task with teacher feedback",
+        "cta": "Explore programme"
+      },
+      "fast": {
+        "kicker": "Teacher-led learning",
+        "name": "English Fast-track",
+        "body": "Intensive courses with a clear goal, a small group and weekly speaking classes.",
+        "f1": "Live lessons with teachers twice a week",
+        "f2": "Study with the same small group every week",
+        "f3": "Follow clear goals and track your progress",
+        "cta": "Explore programme"
+      },
+      "team": {
+        "kicker": "Tailored English",
+        "name": "English training for your team",
+        "body": "Build the English skills your team needs with industry-specific lessons and flexible group training.",
+        "f1": "Flexible schedules and personalised goals",
+        "f2": "Professional and industry-specific English",
+        "f3": "Exam preparation and intensive programmes",
+        "cta": "Request tailored training"
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "cta": "Back home"
+  },
+  "About": {
+    "title": "About us",
+    "subtitle": "An Algerian platform that teaches English with an Arabic-first approach, original content, and guidance from people and technology.",
+    "steps": {
+      "mission": {
+        "title": "Our mission",
+        "body": "Every learner in Algeria should learn English clearly, starting in Arabic, at a pace that suits their age and goal."
+      },
+      "method": {
+        "title": "Our method",
+        "body": "Short lessons, instant exercises, and smart review of the words and rules that need practice."
+      },
+      "trust": {
+        "title": "Your trust first",
+        "body": "We protect your data, ask parents for consent for children, and publish no content without review."
+      }
+    },
+    "note": "Note: official accreditation and recognition of certificates are still in progress. Current certificates are not an official proof of level.",
+    "back": "Back home"
+  },
+  "KeyIdeas": {
+    "title": "Key Ideas of the Platform",
+    "subtitle": "A digital English-learning platform that adapts lessons to each person: their age, preferred way of learning and profession, with examples from Algerian life and support from artificial intelligence.",
+    "back": "Back to home",
+    "backToIdeas": "All ideas",
+    "ideaLabel": "Key idea",
+    "journey": {
+      "title": "Suggested learner journey",
+      "steps": [
+        "Create an account.",
+        "Enter age, goal and profession (if any).",
+        "Take the placement test.",
+        "Choose a learning mode.",
+        "Follow step-by-step lessons with Algerian examples.",
+        "Practice with AI assistance.",
+        "Track progress and move to the next level."
+      ]
+    },
+    "conclusion": {
+      "title": "Conclusion",
+      "body": "The strength of the idea lies in personalization (age, level and profession) and its connection to Algerian life. To begin, a limited first version is suggested (one age group and one or two professional tracks), tested with real users, then expanded gradually."
+    },
+    "ideas": {
+      "fast-accurate-effective": {
+        "title": "A Fast, Accurate and Effective Platform",
+        "summary": "Learners easily reach what they need, receive correct content and see real progress.",
+        "sections": [
+          { "heading": "Speed", "items": ["Light pages that work well on phones and weak internet connections"] },
+          { "heading": "Accuracy", "items": ["Content reviewed by language specialists"] },
+          { "heading": "Effectiveness", "items": ["Short tests and continuous progress tracking"] }
+        ],
+        "note": "These ideas are suggestions for discussion, not final decisions."
+      },
+      "learning-modes": {
+        "title": "For All Groups, with a Choice of Learning Mode",
+        "summary": "People do not all learn the same way, so each person chooses what suits their goal and available time.",
+        "sections": [
+          { "heading": "Quick mode", "items": ["Short lessons for people with limited time"] },
+          { "heading": "Regular mode", "items": ["A step-by-step program from one level to the next"] },
+          { "heading": "Conversation mode", "items": ["A focus on pronunciation and speaking"] },
+          { "heading": "Professional mode", "items": ["Language related to the learner's field of work"] }
+        ],
+        "note": "These ideas are suggestions for discussion, not final decisions."
+      },
+      "age-stages": {
+        "title": "Adapted to Age Stages",
+        "summary": "What suits a child may not suit a student or an adult, so lessons are planned for each stage.",
+        "sections": [
+          { "heading": "Children", "items": ["Pictures, games, educational songs and simple sentences"] },
+          { "heading": "Teenagers", "items": ["Study and daily-life situations, with interactive challenges"] },
+          { "heading": "Adults", "items": ["Practical conversations about work and travel"] },
+          { "heading": "Older adults", "items": ["A relaxed pace, clear text and plenty of repetition"] }
+        ],
+        "note": "Age alone is not enough, since an adult may be a complete beginner. A placement test at the start is recommended."
+      },
+      "algerian-examples": {
+        "title": "Examples from Algerian Life",
+        "summary": "People learn from situations they know and live, which makes English easier to understand, remember and use.",
+        "sections": [
+          { "heading": "Visiting the Casbah", "items": ["We are visiting the Casbah of Algiers."] },
+          { "heading": "Food", "items": ["My mother makes delicious couscous."] },
+          { "heading": "Travelling within the country", "items": ["I am taking the train from Algiers to Oran."] }
+        ],
+        "note": "These examples are suggestions for discussion, not final decisions."
+      },
+      "professional-tracks": {
+        "title": "A Track for Professionals and Craftspeople",
+        "summary": "Learners first study the English they need in their work.",
+        "sections": [
+          { "heading": "Shopkeeper", "items": ["How many pieces do you need?"] },
+          { "heading": "Taxi driver", "items": ["Where would you like to go?"] },
+          { "heading": "Carpenter", "items": ["What size do you want the table?"] },
+          { "heading": "Cook", "items": ["This dish is ready to serve."] },
+          { "heading": "Nurse", "items": ["Where do you feel pain?"] },
+          { "heading": "Structure of each track", "items": ["Key terms, then common sentences, then a simulated conversation with a customer or colleague"] }
+        ],
+        "note": "These examples are suggestions for discussion, not final decisions."
+      },
+      "ai-and-references": {
+        "title": "AI Combined with Other References",
+        "summary": "AI helps personalize learning, but it is not the only source.",
+        "sections": [
+          { "heading": "Role of AI", "items": ["Conversation practice", "Correcting and explaining mistakes", "Recommending lessons and reviews based on the learner's level"] },
+          { "heading": "Role of other references", "items": ["Trusted dictionaries, reliable curricula and textbooks (respecting their usage rights), and the Common European Framework of Reference for Languages (CEFR), with levels from A1 to C2"] }
+        ],
+        "note": "AI can make mistakes, so content should be reviewed and learners should be able to report errors."
+      },
+      "gradual-access-pricing": {
+        "title": "A Gradual Approach with Customers and a Suitable Price",
+        "summary": "Users move step by step from trying the platform to subscribing, at a price they can afford.",
+        "sections": [
+          { "heading": "Free trial", "items": ["A placement test and a few lessons"] },
+          { "heading": "Basic subscription", "items": ["Lessons and exercises"] },
+          { "heading": "Advanced subscription", "items": ["Extra features, such as more conversation practice"] }
+        ],
+        "note": "Prices should be set after studying what the target groups can afford and calculating costs, especially the cost of using AI."
+      }
+    }
+  },
+  "Common": {
+    "loading": "Loading…",
+    "toTop": "Back to top",
+    "scrollDown": "Scroll down"
+  },
+  "Footer": {
+    "navLabel": "Footer navigation",
+    "blurb": "An Algerian platform that teaches English starting from Arabic: a short level check, lessons built on everyday Algerian situations, and progress you can see.",
+    "cta": "Start free",
+    "contactLabel": "Write to us",
+    "columns": {
+      "learn": "Learn",
+      "platform": "The platform",
+      "legal": "Legal"
+    },
+    "links": {
+      "path": "Learning path",
+      "professions": "Professions and crafts",
+      "howItWorks": "How it works",
+      "references": "References",
+      "certificates": "Certificates",
+      "about": "About the platform",
+      "pricing": "Pricing",
+      "partnerships": "Partnerships",
+      "contact": "Contact and FAQ",
+      "terms": "Terms of use",
+      "privacy": "Privacy policy",
+      "verify": "Verify a certificate"
+    },
+    "rights": "All rights reserved",
+    "note": "Made in Algeria · Arabic first, English next"
+  },
+  "Auth": {
+    "loginTitle": "Sign in",
+    "loginBody": "Sign in with your email and password to continue.",
+    "noAccount": "No account yet?",
+    "registerLink": "Create account",
+    "registerTitle": "Create account",
+    "registerBody": "Create a learner account. Staff roles cannot be chosen at sign-up.",
+    "hasAccount": "Already have an account?",
+    "loginLink": "Sign in",
+    "forbiddenTitle": "Access denied",
+    "forbiddenBody": "You do not have permission to view this page.",
+    "backHome": "Back home",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "submitLogin": "Sign in",
+    "submitRegister": "Create account",
+    "submitting": "Please wait…",
+    "errorMissing": "Please fill in every field.",
+    "errorInvalid": "Enter a valid email and a password of at least 8 characters.",
+    "errorCredentials": "The email or password is incorrect.",
+    "errorExists": "An account with this email already exists.",
+    "errorServer": "Something went wrong. Please try again."
+  }
+}
