@@ -84,6 +84,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const contentSettings = await fetchContentSettings();
   const seo = await fetchSeoSettings();
+  const postImageUrl = post.imageUrl || seo.defaultPostCoverUrl;
   const siblingPosts = await getRelatedPosts(post, 6);
   const relatedPosts = siblingPosts.slice(0, 3);
   const publishedLabel = formatPostDate(post.publishedAt, locale);

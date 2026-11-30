@@ -23,7 +23,7 @@ type Filter = 'all' | 'visible' | 'hidden';
 export default function AdminCommentsPage() {
   const { user } = useAuth();
   const searchParams = useSearchParams();
-  const postFilter = searchParams.get('post');
+  const postFilter = searchParams?.get('post') ?? null;
   const [comments, setComments] = useState<ModerationComment[]>([]);
   const [posts, setPosts] = useState<AdminPost[]>([]);
   const [loading, setLoading] = useState(true);

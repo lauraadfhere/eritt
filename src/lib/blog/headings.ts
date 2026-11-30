@@ -4,6 +4,11 @@ export type ArticleHeading = {
 	level: number;
 };
 
+export type ArticleSource = {
+	href: string;
+	label: string;
+};
+
 function slugify(text: string): string {
 	return text
 		.toLowerCase()
@@ -61,5 +66,35 @@ export function processHeadings(html: string): { html: string; headings: Article
 	);
 
 	return { html: output, headings };
+}
+
+export function extractSources(html: string): ArticleSource[] {
+	const heading = /<h[1-4]\b[^>]*>([\s\S]*?)<\/h[1-4]>/gi;
+	let match: RegExpExecArray | null;
+
+	while ((match = heading.exec(html))) {
+		const title = decode(match[1]);
+		if (!/(sources|references|bibliography)/i.test(title)) continue;
+
+		const start = heading.lastIndex;
+		const nextHeading = /<h[1-4]\b/i.exec(html.slice(start));
+		const section = html.slice(start, nextHeading ? start + nextHeading.index : undefined);
+		const links = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+		const sources: ArticleSource[] = [];
+		const seen = new Set<string>();
+		let link: RegExpExecArray | null;
+
+		while ((link = links.exec(section))) {
+			const href = decode(link[1]);
+			const label = decode(link[2]);
+			if (!/^https?:\/\//i.test(href) || !label || seen.has(href)) continue;
+			seen.add(href);
+			sources.push({ href, label });
+		}
+
+		return sources;
+	}
+
+	return [];
 }
 

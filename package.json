@@ -16,13 +16,15 @@
   },
   "dependencies": {
     "appwrite": "^29.5.0",
+    "clsx": "^2.1.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "node-appwrite": "^32.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.19",

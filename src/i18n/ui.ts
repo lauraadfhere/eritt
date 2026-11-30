@@ -961,7 +961,7 @@ const pt: Record<UiKey, string> = {
 };
 
 /** Full dictionaries for all locales (fall back to English for incomplete ones). */
-const dictionaries: Record<Locale, Record<UiKey, string>> = {
+const dictionaries: Record<string, Record<UiKey, string>> = {
 	en,
 	fr,
 	es,

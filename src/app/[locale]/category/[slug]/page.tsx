@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!category) return { title: 'Category not found', robots: { index: false, follow: true } };
 
   const categoryDesc = getCategoryDescription(category);
+  if (!categoryDesc) return { title: 'Category not found', robots: { index: false, follow: true } };
   const path = categoryPath(category);
   
   return {
@@ -61,6 +62,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   if (!category) notFound();
 
   const categoryDesc = getCategoryDescription(category);
+  if (!categoryDesc) notFound();
   const page = Math.max(1, Number(pageParam) || 1);
   const { items, total, totalPages } = await getBlogPostsByCategory(category, page, PER_PAGE);
   const basePath = categoryPath(category);

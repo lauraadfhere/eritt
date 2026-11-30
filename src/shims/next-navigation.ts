@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
-import { usePathname as useAstroPathname, useRouter as useAstroRouter } from "../i18n/routing";
+import { usePathname as useAstroPathname, useRouter as useAstroRouter } from "../i18n/navigation";
 
 function getSearch(): string {
 	return typeof window !== "undefined" ? window.location.search : "";

@@ -2,7 +2,17 @@
 
 import { useState } from 'react';
 import { Link, useRouter } from '@/i18n/navigation';
-import { Menu, X, Search, ChevronDown, Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Search,
+  ChevronDown,
+  AtSign,
+  BriefcaseBusiness,
+  Camera,
+  MessageCircle,
+  Play,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SubscribeModal } from '@/components/modals/SubscribeModal';
@@ -18,11 +28,11 @@ import { categoryPath } from '@/lib/blog/config';
 const FOUND_URL = 'https://found.billiant.blog';
 
 const SOCIAL_LINKS = [
-  { icon: Twitter, href: 'https://twitter.com/billiant', label: 'Twitter' },
-  { icon: Facebook, href: 'https://facebook.com/billiant', label: 'Facebook' },
-  { icon: Instagram, href: 'https://instagram.com/billiant', label: 'Instagram' },
-  { icon: Youtube, href: 'https://youtube.com/@billiant', label: 'YouTube' },
-  { icon: Linkedin, href: 'https://linkedin.com/company/billiant', label: 'LinkedIn' },
+  { icon: AtSign, href: 'https://twitter.com/billiant', label: 'Twitter' },
+  { icon: MessageCircle, href: 'https://facebook.com/billiant', label: 'Facebook' },
+  { icon: Camera, href: 'https://instagram.com/billiant', label: 'Instagram' },
+  { icon: Play, href: 'https://youtube.com/@billiant', label: 'YouTube' },
+  { icon: BriefcaseBusiness, href: 'https://linkedin.com/company/billiant', label: 'LinkedIn' },
 ] as const;
 
 /** Canonical category labels shown in the Categories dropdown. */

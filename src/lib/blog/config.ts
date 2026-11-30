@@ -6,7 +6,7 @@
  */
 function env(name: string): string | undefined {
   try {
-    const meta = import.meta.env as Record<string, string | undefined>;
+    const meta = import.meta.env as unknown as Record<string, string | undefined>;
     if (meta?.[name]) return meta[name];
     if (meta?.[`PUBLIC_${name}`]) return meta[`PUBLIC_${name}`];
   } catch {

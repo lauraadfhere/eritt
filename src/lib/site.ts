@@ -8,7 +8,7 @@
  */
 function readEnv(name: string): string | undefined {
   try {
-    const meta = import.meta.env as Record<string, string | undefined> | undefined;
+    const meta = import.meta.env as unknown as Record<string, string | undefined> | undefined;
     if (meta?.[name]) return meta[name];
     if (meta?.[`PUBLIC_${name}`]) return meta[`PUBLIC_${name}`];
     if (meta?.[`NEXT_PUBLIC_${name}`]) return meta[`NEXT_PUBLIC_${name}`];

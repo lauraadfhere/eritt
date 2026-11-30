@@ -98,7 +98,12 @@ export function SignInModal({ side = SIGN_IN_PANEL_SIDE }: { side?: SignInPanelS
       const user =
         mode === 'signin'
           ? await loginUser(email.trim(), password)
-          : await signupUser(username.trim(), password, email.trim(), role);
+          : await signupUser(
+              username.trim(),
+              password,
+              email.trim(),
+              role === '' ? undefined : role
+            );
       login(user);
       if (isAdminUser(user)) {
         router.push('/admin');

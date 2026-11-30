@@ -574,7 +574,7 @@ const ar: PoliciesContent = {
 	],
 };
 
-const byLocale: Partial<Record<Locale, PoliciesContent>> = { en, fr, ar };
+const byLocale: Partial<Record<Locale, PoliciesContent>> = { en, ar };
 
 export function getPoliciesContent(locale: Locale | string | undefined): PoliciesContent {
 	const code = (locale && byLocale[locale as Locale] ? locale : DEFAULT_LOCALE) as Locale;
