@@ -12,7 +12,13 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "npm run build:cloudflare && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "appwrite:setup": "node scripts/appwrite-setup.mjs",
+    "lessons:build": "node scripts/build-lessons.mjs",
+    "course:build": "node scripts/build-course.mjs",
+    "appwrite:seed-course": "node scripts/appwrite-seed-course.mjs",
+    "appwrite:seed": "node scripts/appwrite-seed.mjs",
+    "appwrite:role": "node scripts/grant-role.mjs"
   },
   "dependencies": {
     "appwrite": "^29.5.0",
@@ -21,6 +27,8 @@
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "node-appwrite": "^32.4.0",
+    "nodemailer": "^6.10.1",
+    "pdf-lib": "^1.17.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
@@ -30,6 +38,7 @@
     "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

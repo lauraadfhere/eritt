@@ -1,141 +1,162 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Bing Boss";
-  src: url("/fonts/bing-boss.otf") format("opentype");
-  font-display: swap;
-}
+/* Visual world: black chrome bar, signature sun-yellow brand surfaces, blue
+   action color, flat gray panels — in the spirit of Postmark's marketing site.
+   Replaces the earlier green/cream identity. */
+@theme {
+  --font-sans: var(--font-latin, "Inter"), var(--font-arabic, "IBM Plex Sans Arabic"), "Helvetica Neue", Arial, sans-serif;
+  /* Display voice: slab serif like the reference; Arabic glyphs fall back to
+     IBM Plex automatically since Zilla Slab carries none. */
+  --font-display: var(--font-slab, "Zilla Slab"), var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), Georgia, serif;
 
-@font-face {
-  font-family: "Super Chips";
-  src: url("/fonts/super-chips.ttf") format("truetype");
-  font-display: swap;
+  --color-chrome: #000000;
+  --color-chrome-line: #2b2b2b;
+  --color-chrome-field: #4a4a4a;
+  --color-chrome-button: #5c5c5c;
+  --color-subnav: #333333;
+  --color-subnav-active: #4f4f4f;
+  --color-hero: #ffdd00;
+
+  --color-sun: #ffdd00;
+  --color-sun-deep: #f2cf00;
+  --color-sun-soft: #fff6bf;
+  --color-ink: #141414;
+
+  --color-panel: #f2f2f2;
+  --color-panel-head: #e8e8e8;
+  --color-rule: #d9d9d9;
+  --color-text: #333333;
+  --color-muted: #616161;
+
+  --color-link: #1a6fb0;
+  --color-link-hover: #0f4f82;
+  --color-brand: #1a6fb0;
+  --color-brand-dark: #0f4f82;
+  --color-brand-soft: #e8f1f9;
+  --color-accent: #ffdd00;
+  --color-warn: #b8650c;
+  --color-warn-soft: #fbf1e4;
+  --color-danger: #b4232f;
+  --color-danger-soft: #fbeaec;
+  --color-info-soft: #e8f1f9;
+  --color-register: #59626b;
+  --color-register-text: #b3d4f5;
+  --color-footer-line: #444444;
+
+  /* Aliases so every page picks up the new world. */
+  --color-background: #ffffff;
+  --color-foreground: #333333;
+  --color-line: #d9d9d9;
+  --color-primary: #1a6fb0;
+  --color-primary-dark: #222222;
+  --color-primary-light: #e8f1f9;
+  --color-green: #1a6fb0;
+  --color-green-light: #e8f1f9;
+  --color-teal: #1a6fb0;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --panel: #f8fafc;
-  --line: #e2e8f0;
-  --muted: #475569;
-  --primary: #1d4ed8;
-  --primary-dark: #1e3a8a;
-  --primary-light: #eff6ff;
-  --header: #122a24;
-  --header-nav: #494949;
-  --green: #15803d;
-  --green-light: #f0fdf4;
-  --accent: #f59e0b;
-  --teal: #006e65;
-  --brand: #238b64;
-  --brand-dark: #1a7350;
-  --danger: #b91c1c;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-panel: var(--panel);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-primary-light: var(--primary-light);
-  --color-header: var(--header);
-  --color-header-nav: var(--header-nav);
-  --color-green: var(--green);
-  --color-green-light: var(--green-light);
-  --color-accent: var(--accent);
-  --color-teal: var(--teal);
-  --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
-  --color-danger: var(--danger);
-  --font-sans: var(--font-zilla), var(--font-cairo), Arial, Helvetica, sans-serif;
-  --font-arabic: var(--font-cairo), "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-hand: var(--font-hand-caveat);
-  --font-display: var(--font-zilla), var(--font-cairo), Arial, sans-serif;
-  --font-nav: var(--font-petrona), var(--font-cairo), Arial, sans-serif;
-  --font-links: var(--font-geist), var(--font-cairo), Arial, sans-serif;
-  --font-brand: "Bing Boss", "Super Chips", var(--font-zilla), sans-serif;
+  --sticky-site-header: 5.75rem;
 }
 
 html {
-  background-color: var(--background);
-  color: var(--foreground);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #9a9a9a #f2f2f2;
+}
+
+/* Global view is ~5% smaller than the default: Tailwind spacing is rem-based,
+   so the root size scales the whole layout, not just the type. */
+html {
+  font-size: 95%;
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 101%;
+  }
 }
 
 body {
-  color: #000000;
+  background: #ffffff;
+  color: var(--color-text);
+  /* Per-var fallbacks: an unset font var can never invalidate the stack. */
+  font-family: var(--font-latin, "Inter"), var(--font-arabic, "IBM Plex Sans Arabic"), "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
-
 
 html:lang(ar) body {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), Tahoma, sans-serif;
 }
 
-html:lang(ar) {
-  --font-display: var(--font-cairo), "Segoe UI", Tahoma, Arial, sans-serif;
+/* Latin content inside Arabic pages (lesson text, vocabulary) keeps Inter. */
+[lang="en"],
+[dir="ltr"].latin {
+  font-family: var(--font-latin, "Inter"), Arial, sans-serif;
 }
 
-html:lang(ar) .home-eyebrow {
-  letter-spacing: 0;
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
-.home-page {
-  --background: #f4f5f6;
-  --foreground: #172a22;
-  --panel: #f0f4ee;
-  --line: #e1e9e1;
-  --muted: #52645a;
-  --primary: #176b50;
-  --primary-dark: #124e3c;
-  --primary-light: #e8f4ec;
-  --green: #237b59;
-  --green-light: #edf6ef;
-  --accent: #f4bd65;
-  --teal: #80ddb2;
-  --brand: #87d9a8;
-  --brand-dark: #176b50;
-  background: var(--background);
-  color: var(--foreground);
+/* Motion helpers for staggered reveals and the rotating hero word. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 82% 20%, rgb(100 178 130 / 0.22), transparent 32%),
-    linear-gradient(128deg, #102720 0%, #173c30 56%, #102a24 100%);
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.home-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.09) 0.7px, transparent 0.7px);
-  background-size: 24px 24px;
-  content: "";
-  mask-image: linear-gradient(90deg, black, transparent 82%);
-  pointer-events: none;
+.rise-in {
+  animation: rise-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.handwritten {
-  font-family: var(--font-hand), "Segoe Script", cursive;
-}
-
-.handwritten-tilt {
+.word-rotator {
   display: inline-block;
-  transform: rotate(-2deg);
-  transform-origin: start center;
+  overflow: hidden;
+  vertical-align: bottom;
 }
 
-/* Hand-drawn dot grid with a soft paper tint: the platform's signature texture. */
-.art-dots {
-  background-color: var(--primary);
-  background-image:
-    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0);
-  background-size: 22px 22px;
+.word-rotator > span {
+  display: inline-block;
+  animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .word-rotator > span {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-brand);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -144,12 +165,113 @@ html:lang(ar) .home-eyebrow {
   }
 }
 
-::selection {
-  background: var(--primary-light);
-  color: var(--primary-dark);
+/* Long-form lesson prose rendered from the library markdown. */
+.prose-lesson p,
+.prose-lesson li {
+  line-height: 1.7;
+}
+.prose-lesson p + p,
+.prose-lesson p + ul,
+.prose-lesson ul + p {
+  margin-top: 0.6rem;
+}
+.prose-lesson ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.prose-lesson ol {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+}
+.prose-lesson blockquote {
+  border-inline-start: 1px solid var(--color-rule);
+  background: var(--color-panel);
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+.prose-lesson strong {
+  font-weight: 600;
+  color: #1f1f1f;
+}
+.prose-lesson .md-h2 {
+  margin-top: 1.4rem;
+  font-family: var(--font-display), var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-lesson .md-h3 {
+  margin-top: 1.2rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.prose-lesson .md-h4 {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.prose-lesson .md-h2 + p,
+.prose-lesson .md-h3 + p,
+.prose-lesson .md-h4 + p {
+  margin-top: 0.4rem;
+}
+.prose-lesson .md-table-wrap {
+  margin-block: 0.85rem;
+  overflow-x: auto;
+}
+.prose-lesson .md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.prose-lesson .md-table th {
+  background: var(--color-ink);
+  color: var(--color-sun);
+  padding: 0.45rem 0.7rem;
+  text-align: start;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.prose-lesson .md-table td {
+  border: 1px solid var(--color-rule);
+  padding: 0.45rem 0.7rem;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.prose-lesson .md-table tr:nth-child(even) td {
+  background: var(--color-panel);
+}
+.prose-lesson .md-checklist {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.prose-lesson .md-checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+.prose-lesson .md-checkbox {
+  flex: none;
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  transform: translateY(0.1rem);
+  border: 2px solid var(--color-ink);
+  border-radius: 3px;
+  background: var(--color-sun);
 }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
+@keyframes reveal-up {
+  from {
+    opacity: 0.001;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-enter {
+    animation: reveal-up 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }

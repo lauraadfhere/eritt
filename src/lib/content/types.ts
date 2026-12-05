@@ -1,17 +1,17 @@
-// Demo content for the platform pages. In production these records come from
-// Appwrite collections (lessons, tracks, plans, users); until then they are
-// seeded here so every page renders without a database.
-export type Localized = { ar: string; en: string };
+// Inline copy for pages: const t = localize(locale); t({ ar, en, fr? }).
+// French falls back to English until a translation is written.
+export type Localized = { ar: string; en: string; fr?: string };
 
 export function pick(locale: string, value: Localized) {
-  return locale === "en" ? value.en : value.ar;
+  if (locale === "ar") return value.ar;
+  if (locale === "fr") return value.fr ?? value.en;
+  return value.en;
 }
 
 export function pickAll(locale: string, values: Localized[]) {
   return values.map((value) => pick(locale, value));
 }
 
-// Shorthand used by pages: const t = localize(locale); t({ ar, en })
 export function localize(locale: string) {
   return (value: Localized) => pick(locale, value);
 }

@@ -30,6 +30,7 @@ export default async function RegisterPage({
       homeTitle={h("title")}
       homeSubtitle={h("subtitle")}
       imageAlt={h("heroImageAlt")}
+      bgImage="/register-hero.png"
     >
       <AuthForm mode="register" />
       <p className="mt-6 text-sm text-muted">

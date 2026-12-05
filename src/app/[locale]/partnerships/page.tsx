@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink, Callout, Card, CardGrid, Page, PageHeader, Section } from "@/components/ui";
-import { ContactForm } from "@/components/forms/ContactForm";
+import { TicketForm } from "@/components/forms/TicketForm";
 import { contact, partnerships } from "@/lib/content/public";
 import { localize, pick } from "@/lib/content/types";
 
@@ -14,8 +14,10 @@ export async function generateMetadata({
 
 export default async function PartnershipsPage({
   params,
+  searchParams,
 }: PageProps<"/[locale]/partnerships">) {
   const { locale } = await params;
+  const { sent } = await searchParams;
   const t = localize(locale);
   const nav = await getTranslations({ locale, namespace: "Nav" });
 
@@ -86,7 +88,12 @@ export default async function PartnershipsPage({
                 <span dir="ltr" className="font-semibold text-foreground">{contact.email}</span>
                 <span>{t(contact.hours)}</span>
               </div>
-              <ContactForm to={contact.email} defaultTopic={locale === "en" ? "Partnership" : "شراكة"} />
+              <TicketForm
+                locale={locale}
+                back="/partnerships"
+                defaultTopic="partnership"
+                sent={sent === "1"}
+              />
             </div>
           </Section>
         </section>

@@ -1,59 +1,101 @@
 import type { ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+
+// UI primitives in the UMPT world: square panels, italic bar titles, gray hero.
 
 export function PageHeader({
   backHref = "/",
   backLabel,
-  eyebrow,
   title,
   subtitle,
   children,
 }: {
   backHref?: string;
   backLabel?: string;
+  /** Deprecated: eyebrows are not rendered. */
   eyebrow?: string;
   title: string;
   subtitle?: string;
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-line bg-panel">
-      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
-        {backLabel && (
-          <Link
-            href={backHref}
-            className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-primary-dark"
-          >
-            <span aria-hidden className="rtl:rotate-180">
-              ←
-            </span>
+    <>
+      <HeroBanner title={title} description={subtitle}>
+        {children}
+      </HeroBanner>
+      {backLabel && (
+        <nav aria-label="Breadcrumb" className="mx-auto max-w-[1200px] px-6 pt-4 text-[13px] italic">
+          <Link href={backHref} className="inline-flex items-center gap-1 text-muted hover:text-link hover:underline">
+            <ChevronLeft className="size-3.5 rtl:hidden" aria-hidden />
+            <ChevronRight className="size-3.5 ltr:hidden" aria-hidden />
             {backLabel}
           </Link>
-        )}
-        {eyebrow && (
-          <p className="mt-6 text-xs font-bold uppercase tracking-widest text-teal">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="mt-3 max-w-3xl text-balance text-3xl font-bold leading-tight text-primary-dark sm:text-5xl">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
-            {subtitle}
-          </p>
-        )}
-        {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
-      </div>
-    </header>
+        </nav>
+      )}
+    </>
   );
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:py-16">
+    <nav aria-label="Breadcrumb" className="mx-auto max-w-[1200px] px-6 pt-4 text-[13px] italic">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {items.map((item, i) => (
+          <li key={`${item.label}-${i}`} className="flex items-center gap-1.5">
+            {i > 0 && (
+              <span className="text-text" aria-hidden>
+                &gt;
+              </span>
+            )}
+            {item.href ? (
+              <Link href={item.href} className="text-muted hover:text-link hover:underline">
+                {item.label}
+              </Link>
+            ) : (
+              <span className="text-text" aria-current="page">
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function Page({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
+  return (
+    <div className={`mx-auto w-full px-6 py-8 sm:py-10 ${narrow ? "max-w-3xl" : "max-w-[1200px]"}`}>
       <div className="space-y-10">{children}</div>
     </div>
+  );
+}
+
+type TitleSize = "lg" | "md" | "sm";
+const titleText: Record<TitleSize, string> = { lg: "text-[21px] font-medium", md: "text-[17px] font-semibold", sm: "text-[15px] font-semibold" };
+const titleBar: Record<TitleSize, string> = { lg: "h-[18px] w-[6px]", md: "h-[16px] w-[5px]", sm: "h-[14px] w-[5px]" };
+
+export function SectionTitle({
+  children,
+  as: Tag = "h2",
+  size = "lg",
+  tone = "default",
+  className = "",
+}: {
+  children: ReactNode;
+  as?: "h1" | "h2" | "h3" | "p";
+  size?: TitleSize;
+  tone?: "default" | "brand" | "accent";
+  className?: string;
+}) {
+  const bar = tone === "brand" ? "bg-brand" : tone === "accent" ? "bg-accent" : "bg-text";
+  return (
+    <Tag className={`flex items-center gap-2 leading-tight text-text italic ${titleText[size]} ${className}`}>
+      <span className={`block shrink-0 ${titleBar[size]} ${bar}`} aria-hidden />
+      {children}
+    </Tag>
   );
 }
 
@@ -70,34 +112,32 @@ export function Section({
 }) {
   return (
     <section>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-3">
         <div>
-          <h2 className="text-xl font-bold text-primary-dark sm:text-2xl">{title}</h2>
-          {description && (
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-              {description}
-            </p>
-          )}
+          <SectionTitle>{title}</SectionTitle>
+          {description && <p className="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-muted">{description}</p>}
         </div>
         {aside}
       </div>
-      {children && <div className="mt-6">{children}</div>}
+      {children && <div className="mt-5">{children}</div>}
     </section>
   );
 }
 
-export function Card({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Panel({ title, children, className = "", aside }: { title: ReactNode; children: ReactNode; className?: string; aside?: ReactNode }) {
   return (
-    <div className={`rounded-2xl border border-line bg-background p-5 sm:p-6 ${className}`}>
-      {children}
-    </div>
+    <section className={`bg-panel ${className}`}>
+      <div className="flex items-center justify-between gap-3 bg-panel-head px-3 py-2.5">
+        <SectionTitle size="md">{title}</SectionTitle>
+        {aside}
+      </div>
+      <div className="px-5 py-5 sm:px-6">{children}</div>
+    </section>
   );
+}
+
+export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`border border-rule bg-white p-5 ${className}`}>{children}</div>;
 }
 
 export function CardGrid({ children, cols = 3 }: { children: ReactNode; cols?: 2 | 3 | 4 }) {
@@ -105,56 +145,46 @@ export function CardGrid({ children, cols = 3 }: { children: ReactNode; cols?: 2
   return <div className={`grid gap-4 ${map[cols]}`}>{children}</div>;
 }
 
-export function Badge({ children, tone = "teal" }: { children: ReactNode; tone?: "teal" | "green" | "accent" | "muted" }) {
-  const tones = {
-    teal: "bg-teal/10 text-teal",
-    green: "bg-green-light text-green",
-    accent: "bg-accent/15 text-[#92400e]",
-    muted: "bg-panel text-muted",
-  } as const;
-  return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${tones[tone]}`}>
-      {children}
-    </span>
-  );
+const badgeTones = {
+  teal: "bg-brand-soft text-brand-dark",
+  green: "bg-brand-soft text-brand-dark",
+  brand: "bg-brand text-white",
+  accent: "bg-[#f1e9f7] text-[#5e3a7b]",
+  warn: "bg-warn-soft text-[#7a4206]",
+  danger: "bg-danger-soft text-danger",
+  info: "bg-info-soft text-link-hover",
+  muted: "bg-panel-head text-[#444]",
+} as const;
+
+export function Badge({ children, tone = "muted" }: { children: ReactNode; tone?: keyof typeof badgeTones }) {
+  return <span className={`inline-flex items-center px-2 py-0.5 text-[12px] font-semibold ${badgeTones[tone]}`}>{children}</span>;
 }
 
 const calloutTones = {
-  note: "border-line bg-panel text-foreground",
-  info: "border-primary/20 bg-primary-light text-foreground",
-  warn: "border-accent/40 bg-accent/10 text-foreground",
-  success: "border-green/30 bg-green-light text-foreground",
+  note: "border-rule bg-panel",
+  info: "border-[#b9d3ea] bg-info-soft",
+  warn: "border-[#efcf9f] bg-warn-soft",
+  success: "border-[#b4d9c3] bg-brand-soft",
+  danger: "border-[#efb9bf] bg-danger-soft",
 } as const;
 
-export function Callout({
-  children,
-  tone = "note",
-  title,
-}: {
-  children: ReactNode;
-  tone?: keyof typeof calloutTones;
-  title?: string;
-}) {
+export function Callout({ children, tone = "note", title }: { children: ReactNode; tone?: keyof typeof calloutTones; title?: string }) {
   return (
-    <div className={`rounded-xl border p-4 text-sm leading-relaxed ${calloutTones[tone]}`}>
-      {title && <p className="mb-1 font-bold">{title}</p>}
+    <div role={tone === "danger" || tone === "warn" ? "alert" : undefined} className={`border px-4 py-3 text-[14px] leading-relaxed text-text ${calloutTones[tone]}`}>
+      {title && <p className="mb-1 font-semibold">{title}</p>}
       {children}
     </div>
   );
 }
 
-export function StatGrid({
-  items,
-}: {
-  items: { label: string; value: string; note?: string }[];
-}) {
+export function StatGrid({ items }: { items: { label: string; value: string; note?: string }[] }) {
   return (
-    <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 border-s border-t border-rule lg:grid-cols-4">
       {items.map((item) => (
-        <div key={item.label} className="rounded-2xl border border-line bg-background p-5">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{item.label}</dt>
-          <dd className="mt-2 text-2xl font-bold text-primary-dark">{item.value}</dd>
-          {item.note && <dd className="mt-1 text-xs text-muted">{item.note}</dd>}
+        <div key={item.label} className="border-e border-b border-rule bg-white px-4 py-4">
+          <dt className="text-[13px] text-muted">{item.label}</dt>
+          <dd className="mt-1 text-[24px] leading-tight font-semibold text-text">{item.value}</dd>
+          {item.note && <dd className="mt-1 text-[12px] text-muted">{item.note}</dd>}
         </div>
       ))}
     </dl>
@@ -162,46 +192,32 @@ export function StatGrid({
 }
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
-  const safe = Math.max(0, Math.min(100, value));
+  const safe = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div>
       {label && (
-        <div className="mb-1.5 flex items-center justify-between text-xs text-muted">
+        <div className="mb-1.5 flex items-center justify-between text-[12px] text-muted">
           <span>{label}</span>
-          <span className="font-semibold text-foreground">{safe}%</span>
+          <span className="font-semibold text-text">{safe}%</span>
         </div>
       )}
-      <div
-        className="h-2 w-full overflow-hidden rounded-full bg-line"
-        role="progressbar"
-        aria-valuenow={safe}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={label}
-      >
-        <div className="h-full rounded-full bg-teal" style={{ width: `${safe}%` }} />
+      <div className="h-2 w-full overflow-hidden bg-rule" role="progressbar" aria-valuenow={safe} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+        <div className="h-full bg-brand transition-[width] duration-500" style={{ width: `${safe}%` }} />
       </div>
     </div>
   );
 }
 
-export function DataTable({
-  columns,
-  rows,
-  caption,
-}: {
-  columns: string[];
-  rows: ReactNode[][];
-  caption?: string;
-}) {
+export function DataTable({ columns, rows, caption, empty }: { columns: string[]; rows: ReactNode[][]; caption?: string; empty?: string }) {
+  if (!rows.length && empty) return <EmptyState>{empty}</EmptyState>;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line">
-      <table className="w-full min-w-[36rem] border-collapse text-sm">
+    <div className="overflow-x-auto border border-rule">
+      <table className="w-full min-w-[36rem] border-collapse text-[14px]">
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-panel text-start">
+        <thead className="bg-panel-head">
           <tr>
             {columns.map((column) => (
-              <th key={column} scope="col" className="px-4 py-3 text-start text-xs font-bold uppercase tracking-wide text-muted">
+              <th key={column} scope="col" className="px-4 py-2.5 text-start text-[13px] font-semibold text-text">
                 {column}
               </th>
             ))}
@@ -209,9 +225,9 @@ export function DataTable({
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-t border-line">
+            <tr key={rowIndex} className="border-t border-rule odd:bg-white even:bg-[#fafafa]">
               {row.map((cell, cellIndex) => (
-                <td key={cellIndex} className="px-4 py-3 align-top text-foreground">
+                <td key={cellIndex} className="px-4 py-3 align-top">
                   {cell}
                 </td>
               ))}
@@ -227,39 +243,101 @@ export function CtaRow({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-center gap-3">{children}</div>;
 }
 
-export function ButtonLink({
-  href,
-  children,
-  variant = "primary",
-}: {
-  href: string;
-  children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
-}) {
-  const styles = {
-    primary: "bg-primary text-white hover:bg-primary-dark",
-    secondary: "border border-primary/30 bg-background text-primary-dark hover:border-primary",
-    ghost: "text-primary-dark underline underline-offset-4 hover:text-primary",
-  } as const;
+const buttonStyles = {
+  primary: "bg-brand text-white hover:bg-brand-dark",
+  secondary: "border border-[#8a8a8a] bg-white text-text hover:border-text",
+  dark: "bg-chrome text-white hover:bg-[#292929]",
+  danger: "bg-danger text-white hover:brightness-110",
+  ghost: "px-0! text-link underline underline-offset-4 hover:text-link-hover",
+} as const;
+export type ButtonVariant = keyof typeof buttonStyles;
+export const buttonClass = (variant: ButtonVariant = "primary", size: "md" | "sm" = "md") =>
+  `inline-flex items-center justify-center gap-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
+    size === "sm" ? "min-h-8 px-3 text-[13px]" : "min-h-10 px-5 text-[14px]"
+  } ${buttonStyles[variant]}`;
+
+export function ButtonLink({ href, children, variant = "primary", size = "md" }: { href: string; children: ReactNode; variant?: ButtonVariant; size?: "md" | "sm" }) {
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold transition ${styles[variant]}`}
-    >
+    <Link href={href} className={buttonClass(variant, size)}>
       {children}
     </Link>
   );
 }
 
-export function KeyValueList({ items }: { items: { label: string; value: string }[] }) {
+export function KeyValueList({ items }: { items: { label: string; value: ReactNode }[] }) {
   return (
-    <dl className="divide-y divide-line rounded-2xl border border-line">
+    <dl className="divide-y divide-rule border border-rule bg-white">
       {items.map((item) => (
-        <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-sm">
+        <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-[14px]">
           <dt className="text-muted">{item.label}</dt>
-          <dd className="font-semibold text-foreground">{item.value}</dd>
+          <dd className="font-semibold text-text">{item.value}</dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+export function EmptyState({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="border border-dashed border-[#bdbdbd] bg-[#fafafa] px-5 py-8 text-center text-[14px] text-muted">
+      <p className="mx-auto max-w-[52ch]">{children}</p>
+      {action && <div className="mt-4 flex justify-center">{action}</div>}
+    </div>
+  );
+}
+
+const fieldClass =
+  "mt-1 block w-full border border-[#b5b5b5] bg-white px-3 py-2 text-[15px] text-text outline-none placeholder:text-[#7a7a7a] focus:border-text";
+
+export function Field({
+  label,
+  name,
+  type = "text",
+  hint,
+  ...rest
+}: { label: string; name: string; type?: string; hint?: string } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name" | "type">) {
+  return (
+    <label className="block text-[14px] font-medium text-text">
+      {label}
+      <input name={name} type={type} className={`${fieldClass} min-h-10`} {...rest} />
+      {hint && <span className="mt-1 block text-[12px] font-normal text-muted">{hint}</span>}
+    </label>
+  );
+}
+
+export function TextArea({ label, name, rows = 4, ...rest }: { label: string; name: string } & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name">) {
+  return (
+    <label className="block text-[14px] font-medium text-text">
+      {label}
+      <textarea name={name} rows={rows} className={fieldClass} {...rest} />
+    </label>
+  );
+}
+
+export function Select({
+  label,
+  name,
+  options,
+  ...rest
+}: { label: string; name: string; options: { value: string; label: string }[] } & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "name">) {
+  return (
+    <label className="block text-[14px] font-medium text-text">
+      {label}
+      <select name={name} className={`${fieldClass} min-h-10`} {...rest}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function Submit({ children, variant = "primary", size = "md", name, value }: { children: ReactNode; variant?: ButtonVariant; size?: "md" | "sm"; name?: string; value?: string }) {
+  return (
+    <button type="submit" name={name} value={value} className={buttonClass(variant, size)}>
+      {children}
+    </button>
   );
 }

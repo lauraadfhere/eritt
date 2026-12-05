@@ -3,43 +3,68 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { RotatingWord } from "@/components/RotatingWord";
+import { formatMoney } from "@/lib/money";
+import { getCurrency } from "@/lib/money-server";
+import { pricing } from "@/lib/content/public";
 
 const features = ["arabic", "levels", "safe", "verified"] as const;
+
+// Small ink illustration drawn in the same spirit as the reference hero:
+// two paper planes leaving a looped trail, for practice that travels.
+function PlaneArt() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 260 110"
+      className="mx-auto h-14 w-auto text-ink sm:h-[4.25rem]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M30 78 C66 92 118 88 148 62" strokeDasharray="1 11" />
+      <path d="M148 62 C160 48 152 34 138 38" strokeDasharray="1 11" />
+      <path d="M120 28 L214 10 L172 58 Z" fill="#ffffff" />
+      <path d="M120 28 L172 58 M214 10 L152 38" />
+      <path d="M152 38 L166 76" />
+      <path d="M52 30 L96 16 L76 46 Z" fill="#ffffff" />
+      <path d="M52 30 L76 46" />
+    </svg>
+  );
+}
 
 // Hand-drawn style art for the trust cards: our own shapes, no stock photos.
 function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 200 150"
-      className="mt-auto h-36 w-full pt-4"
-    >
+    <svg aria-hidden viewBox="0 0 200 150" className="mt-auto h-36 w-full pt-4">
       {kind === "teachers" && (
-        <g strokeLinecap="round" strokeLinejoin="round" stroke="#164B3B" strokeWidth="3" fill="none">
-          <circle cx="70" cy="55" r="22" fill="#FFF8EE" />
-          <path d="M40 140 Q45 88 70 84 Q95 88 100 140" fill="#2B8060" />
-          <circle cx="130" cy="60" r="20" fill="#FFF8EE" />
-          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#84C999" />
-          <path d="M140 124 L176 100" stroke="#F4BD65" strokeWidth="5" />
+        <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
+          <circle cx="70" cy="55" r="22" fill="#FFF6BF" />
+          <path d="M40 140 Q45 88 70 84 Q95 88 100 140" fill="#1A6FB0" />
+          <circle cx="130" cy="60" r="20" fill="#FFF6BF" />
+          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#FFDD00" />
+          <path d="M140 124 L176 100" stroke="#B8650C" strokeWidth="5" />
         </g>
       )}
       {kind === "practice" && (
-        <g strokeLinecap="round" strokeLinejoin="round" stroke="#164B3B" strokeWidth="3" fill="none">
+        <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
           <rect x="30" y="20" width="62" height="112" rx="10" fill="#FFFFFF" />
-          <rect x="100" y="40" width="80" height="64" rx="8" fill="#2B8060" />
-          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#CDEAD2" />
+          <rect x="100" y="40" width="80" height="64" rx="8" fill="#141414" />
+          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#FFDD00" />
           <path d="M44 50 H76 M44 66 H70" />
-          <path d="M150 120 Q170 100 186 120" stroke="#F4BD65" strokeWidth="4" />
+          <path d="M150 120 Q170 100 186 120" stroke="#1A6FB0" strokeWidth="4" />
         </g>
       )}
       {kind === "family" && (
-        <g strokeLinecap="round" strokeLinejoin="round" stroke="#164B3B" strokeWidth="3" fill="none">
-          <circle cx="60" cy="52" r="20" fill="#FFF8EE" />
-          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#84C999" />
-          <circle cx="132" cy="46" r="16" fill="#FFF8EE" />
-          <circle cx="160" cy="62" r="12" fill="#FFF8EE" />
-          <path d="M108 140 Q112 98 132 94 Q154 98 158 140" fill="#F4BD65" />
-          <path d="M70 26 Q80 10 96 22" stroke="#F4BD65" strokeWidth="4" />
+        <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
+          <circle cx="60" cy="52" r="20" fill="#FFF6BF" />
+          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#FFDD00" />
+          <circle cx="132" cy="46" r="16" fill="#FFF6BF" />
+          <circle cx="160" cy="62" r="12" fill="#FFF6BF" />
+          <path d="M108 140 Q112 98 132 94 Q154 98 158 140" fill="#1A6FB0" />
+          <path d="M70 26 Q80 10 96 22" stroke="#B8650C" strokeWidth="4" />
         </g>
       )}
     </svg>
@@ -137,26 +162,26 @@ function ChipIcon({ kind }: { kind: (typeof programmeChips)[number] }) {
 }
 
 // Our own phone-style illustration, drawn in SVG (no stock images).
-function PhoneArt({ tone }: { tone: "dark" | "mint" }) {
-  const screen = tone === "dark" ? "#183B30" : "#2B8060";
-  const accent = tone === "dark" ? "#A6E5B4" : "#F4BD65";
+function PhoneArt({ tone }: { tone: "ink" | "sun" }) {
+  const screen = tone === "ink" ? "#141414" : "#FFDD00";
+  const accent = tone === "ink" ? "#FFDD00" : "#1A6FB0";
   return (
     <svg aria-hidden viewBox="0 0 260 260" className="h-full w-full">
-      <rect x="20" y="30" width="118" height="220" rx="22" fill="#122A24" />
+      <rect x="20" y="30" width="118" height="220" rx="22" fill="#141414" />
       <rect x="27" y="40" width="104" height="200" rx="16" fill={screen} />
-      <circle cx="79" cy="66" r="7" fill="#122A24" opacity="0.5" />
-      <rect x="40" y="88" width="78" height="14" rx="7" fill="#FFFFFF" opacity="0.9" />
-      <rect x="40" y="110" width="60" height="14" rx="7" fill="#FFFFFF" opacity="0.6" />
+      <circle cx="79" cy="66" r="7" fill="#000000" opacity="0.5" />
+      <rect x="40" y="88" width="78" height="14" rx="7" fill={tone === "ink" ? "#FFFFFF" : "#141414"} opacity="0.9" />
+      <rect x="40" y="110" width="60" height="14" rx="7" fill={tone === "ink" ? "#FFFFFF" : "#141414"} opacity="0.55" />
       <circle cx="58" cy="164" r="14" fill={accent} />
-      <rect x="78" y="156" width="46" height="8" rx="4" fill="#FFFFFF" opacity="0.8" />
-      <rect x="78" y="172" width="30" height="8" rx="4" fill="#FFFFFF" opacity="0.5" />
+      <rect x="78" y="156" width="46" height="8" rx="4" fill={tone === "ink" ? "#FFFFFF" : "#141414"} opacity="0.8" />
+      <rect x="78" y="172" width="30" height="8" rx="4" fill={tone === "ink" ? "#FFFFFF" : "#141414"} opacity="0.5" />
       <rect x="40" y="200" width="64" height="14" rx="7" fill={accent} />
       <rect x="150" y="60" width="96" height="180" rx="18" fill="#DDE9E1" />
       <rect x="156" y="70" width="84" height="160" rx="13" fill="#FFFFFF" />
-      <rect x="164" y="86" width="68" height="22" rx="11" fill="#CDEAD2" />
+      <rect x="164" y="86" width="68" height="22" rx="11" fill="#FFF6BF" />
       <rect x="164" y="118" width="50" height="10" rx="5" fill="#CBD5E1" />
       <rect x="164" y="134" width="60" height="10" rx="5" fill="#CBD5E1" />
-      <rect x="164" y="160" width="68" height="28" rx="14" fill="#FFD6CF" />
+      <rect x="164" y="160" width="68" height="28" rx="14" fill="#FFF6BF" />
     </svg>
   );
 }
@@ -179,180 +204,136 @@ export async function generateMetadata({
   };
 }
 
+const heroFacts = [
+  {
+    key: "hero1",
+    href: "/how-it-works",
+    icon: <path d="M4 19h16M7 19v-6M12 19V8M17 19v-9" />,
+  },
+  {
+    key: "hero2",
+    href: "/pricing",
+    icon: (
+      <>
+        <path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        <path d="M2.5 19.5a6 6 0 0 1 12 0" />
+        <path d="M16 5.4a3 3 0 0 1 0 5.2" />
+        <path d="M17.5 19.5a6 6 0 0 0-2.6-4.9" />
+      </>
+    ),
+  },
+  {
+    key: "hero3",
+    href: "/contact",
+    icon: (
+      <>
+        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+  },
+] as const;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
+  const currency = await getCurrency();
+  const priceOf = (slug: string) => {
+    const plan = pricing.plans.find((p) => p.slug === slug);
+    return plan ? formatMoney(plan.priceDzd, currency, locale) : "—";
+  };
 
   return (
     <>
-      <div className="home-page">
-        <section className="w-full sm:px-6 lg:px-8">
-          <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden bg-header text-white sm:shadow-[0_22px_45px_-30px_rgba(0,0,0,0.55)]">
-          <div className="grid w-full items-stretch lg:grid-cols-2">
-            <div className="relative flex items-center px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
-              <div className="w-full max-w-[32rem]">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C3F0CF]">
-                {t("eyebrow")}
-              </p>
-              <h1 className="mt-3 text-balance font-links text-[1.7rem] font-extrabold leading-[1.15] tracking-tight text-brand sm:text-[2.15rem] lg:text-[2.45rem]">
-                {t("title")}
-              </h1>
+      {/* Signature yellow hero — bold ink headline on sun, like the reference */}
+      <section className="bg-sun text-ink">
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-6 pt-5 text-center sm:pt-7">
+          <PlaneArt />
+          <h1 className="mt-4 max-w-3xl font-display text-balance text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.6rem] lg:text-[3rem]">
+            {t("heroLead")}{" "}
+            <RotatingWord words={[1, 2, 3, 4, 5].map((i) => t(`heroWord${i}`))} />
+          </h1>
+          <p className="mt-4 max-w-2xl text-pretty text-[0.95rem] leading-relaxed text-ink/75 sm:text-lg">
+            {t("subtitle")}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <Link
+              href="/setup/profile"
+              className="inline-flex items-center gap-2 rounded-md bg-link px-6 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgba(15,79,130,0.55)] transition hover:bg-link-hover"
+            >
+              {t("primaryCta")}
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="inline-flex items-center gap-2 border-b-2 border-ink/30 pb-1 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              {t("secondaryCta")}
+            </Link>
+          </div>
+        </div>
+      </section>
 
-              <svg
-                aria-hidden
-                viewBox="0 0 200 16"
-                className="mt-1 h-4 w-52 text-accent sm:w-64"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-              >
-                <path d="M3 11c26-8 52-8 78-2s52 6 78-4" />
-                <path d="M28 14c34-3 78-3 112-1" opacity="0.55" />
-              </svg>
-
-              <p className="mt-3 max-w-xl text-pretty font-links text-[0.95rem] leading-relaxed text-white/75 sm:text-base">
-                {t("subtitle")}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        {/* "What is" content block — mirrors the reference's explainer section */}
+        <section className="mx-auto max-w-3xl py-14 sm:py-16">
+          <h2 className="font-display text-balance font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {t("trustTitle")}
+          </h2>
+          <div className="mt-5 space-y-4 text-base leading-8 text-text">
+            <p>{t("trustIntro")}</p>
+            <p className="text-muted">{t("trustBody")}</p>
+          </div>
+          <ul className="mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-3">
+            {heroFacts.map((item) => (
+              <li key={item.key}>
                 <Link
-                  href="/register"
-                  className="group inline-flex items-center gap-2 border-b-2 border-accent/60 pb-1 font-links text-base font-semibold text-white transition-colors hover:border-accent hover:text-accent"
+                  href={item.href}
+                  className="group flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-3.5 text-sm font-semibold text-ink transition hover:border-ink hover:bg-sun-soft"
                 >
-                  {t("primaryCta")}
                   <svg
                     aria-hidden
-                    viewBox="0 0 20 20"
-                    className="h-4 w-4 rtl:-scale-x-100"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 shrink-0 text-link"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <path d="M4 10h12M11 5l5 5-5 5" />
+                    {item.icon}
                   </svg>
+                  <span className="flex-1">{t(item.key)}</span>
+                  <span aria-hidden className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink">→</span>
                 </Link>
-                <Link
-                  href="#platform"
-                  className="inline-flex items-center gap-2 border-b-2 border-white/25 pb-1 font-links text-sm font-medium text-white/70 transition-colors hover:border-white/60 hover:text-white"
-                >
-                  {t("secondaryCta")}
-                </Link>
-              </div>
-              </div>
-            </div>
-
-            <div className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-[320px]">
-              <Image
-                src="/images/hero-classroom.webp"
-                alt={t("heroImageAlt")}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="w-full bg-[#FFE53B]">
-            <ul className="relative grid w-full px-5 py-4 text-black sm:grid-cols-3 sm:px-6">
-              {[
-                {
-                  key: "hero1",
-                  icon: <path d="M4 19h16M7 19v-6M12 19V8M17 19v-9" />,
-                },
-                {
-                  key: "hero2",
-                  icon: (
-                    <>
-                      <path d="M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
-                      <path d="M2.5 19.5a6 6 0 0 1 12 0" />
-                      <path d="M16 5.4a3 3 0 0 1 0 5.2" />
-                      <path d="M17.5 19.5a6 6 0 0 0-2.6-4.9" />
-                    </>
-                  ),
-                },
-                {
-                  key: "hero3",
-                  icon: (
-                    <>
-                      <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
-                      <circle cx="12" cy="10" r="2.5" />
-                    </>
-                  ),
-                },
-              ].map((item, index) => (
-                <li
-                  key={item.key}
-                  className={`group relative isolate flex items-center justify-center gap-3 py-3 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5 hover:before:bg-black/[0.07] motion-reduce:hover:translate-y-0 before:absolute before:inset-y-0 before:-inset-x-2 before:-z-10 before:rounded-xl before:bg-transparent before:transition-colors before:duration-200 sm:justify-start ${
-                    index > 0 ? "sm:ps-6" : ""
-                  }`}
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                    <svg
-                      aria-hidden
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      {item.icon}
-                    </svg>
-                  </span>
-                  {t(item.key)}
-                </li>
-              ))}
-            </ul>
-          </div>
-          </div>
+              </li>
+            ))}
+          </ul>
+          <span className="mt-6 inline-flex rounded-full bg-sun px-4 py-1.5 text-sm font-bold text-ink">
+            {t("trustBadge")}
+          </span>
         </section>
 
-      <section className="w-full sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-7xl">
-          <section id="platform" className="scroll-mt-24 grid gap-6 rounded-b-3xl bg-[#4A3427] px-6 py-10 shadow-[0_24px_50px_-34px_rgba(74,52,39,0.75)] sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <h2 className="max-w-xl text-balance font-display text-3xl font-bold leading-tight tracking-tight text-[#FBF3E7] sm:text-4xl">
-                {t("trustTitle")}
-              </h2>
-              <span className="mt-5 inline-flex rounded-full bg-[#F7EADB] px-3.5 py-1.5 text-sm font-semibold text-[#5A3B27]">
-                {t("trustBadge")}
-              </span>
-            </div>
-            <div className="space-y-3 text-base leading-7 text-[#F3E7DA] sm:text-lg sm:leading-8">
-              <p>{t("trustIntro")}</p>
-              <p className="text-[#DCC6B2]">{t("trustBody")}</p>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <section className="grid gap-4 py-12 sm:grid-cols-3">
+        <section className="grid gap-4 pb-4 sm:grid-cols-3">
           {(
             [
-              { key: "teachers", tone: "bg-[#F0F4EC]" },
-              { key: "practice", tone: "bg-[#EAF3F8]" },
-              { key: "family", tone: "bg-[#FBF0E4]" },
+              { key: "teachers", tone: "bg-sun-soft" },
+              { key: "practice", tone: "bg-info-soft" },
+              { key: "family", tone: "bg-panel" },
             ] as const
           ).map(({ key, tone }) => (
             <article
               key={key}
-              className={`flex flex-col overflow-hidden rounded-3xl border border-white p-6 shadow-[0_8px_30px_rgba(27,54,39,0.04)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(27,54,39,0.09)] sm:p-7 ${tone}`}
+              className={`flex flex-col overflow-hidden rounded-2xl border border-line p-6 transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-16px_rgba(20,20,20,0.25)] sm:p-7 ${tone}`}
             >
-              <h3 className="font-display text-xl font-bold leading-snug text-foreground">
+              <h3 className="text-xl font-bold leading-snug text-ink">
                 {t(`trustCards.${key}.title`)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">
                 {t(`trustCards.${key}.body`)}
               </p>
               <Link
                 href="/about"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline underline-offset-4 hover:no-underline"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-link hover:underline"
               >
                 {t(`trustCards.${key}.link`)} <span aria-hidden>→</span>
               </Link>
@@ -362,7 +343,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
 
         <section className="grid gap-4 py-12 sm:grid-cols-2">
-          <figure className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-white">
             <Image
               src="/images/learn-english-globe.webp"
               alt={t("media.globeAlt")}
@@ -371,11 +352,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               sizes="(min-width: 640px) 50vw, 100vw"
               className="h-64 w-full object-cover"
             />
-            <figcaption className="p-5 text-sm font-semibold text-foreground">
+            <figcaption className="border-t border-line p-5 text-sm font-semibold text-ink">
               {t("media.globeCaption")}
             </figcaption>
           </figure>
-          <figure className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-white">
             <Image
               src="/images/learn-english-sign.webp"
               alt={t("media.signAlt")}
@@ -384,42 +365,42 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               sizes="(min-width: 640px) 50vw, 100vw"
               className="h-64 w-full object-cover"
             />
-            <figcaption className="p-5 text-sm font-semibold text-foreground">
+            <figcaption className="border-t border-line p-5 text-sm font-semibold text-ink">
               {t("media.signCaption")}
             </figcaption>
           </figure>
         </section>
 
-        <section className="grid gap-5 py-14 sm:py-16 lg:grid-cols-[0.9fr_1.6fr]">
-          <article className="relative flex min-h-[360px] flex-col overflow-hidden rounded-3xl border border-[#F0DFC8] bg-[#F8F0E5] p-7 sm:p-8">
-            <h2 className="font-display text-2xl font-bold leading-snug text-foreground sm:text-3xl">
+        <section className="grid gap-5 py-10 sm:py-14 lg:grid-cols-[0.9fr_1.6fr]">
+          <article className="relative flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-line bg-sun-soft p-7 sm:p-8">
+            <h2 className="font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
               {t("showcase.motivate.title")}
             </h2>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/80 sm:text-base">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink/75 sm:text-base">
               {t("showcase.motivate.body")}
             </p>
             <div className="mt-auto flex h-56 items-end justify-center gap-2 pt-6">
               <div className="h-full w-40 -rotate-6 translate-y-6">
-                <PhoneArt tone="dark" />
+                <PhoneArt tone="ink" />
               </div>
               <div className="h-full w-40 rotate-6 translate-y-2">
-                <PhoneArt tone="mint" />
+                <PhoneArt tone="sun" />
               </div>
             </div>
           </article>
 
-          <article className="relative flex flex-col overflow-hidden rounded-3xl border border-[#DDE9E1] bg-[#EDF4EE] p-7 sm:p-8">
+          <article className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-info-soft p-7 sm:p-8">
             <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
               <div>
-                <h2 className="font-display text-2xl font-bold leading-snug text-foreground sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
                   {t("showcase.programmes.title")}
                 </h2>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-foreground/80 sm:text-base">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/75 sm:text-base">
                   {t("showcase.programmes.body")}
                 </p>
               </div>
               <div aria-hidden className="hidden h-44 w-32 md:block">
-                <PhoneArt tone="mint" />
+                <PhoneArt tone="sun" />
               </div>
             </div>
 
@@ -427,7 +408,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {programmeChips.map((chip) => (
                 <li
                   key={chip}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-primary-dark"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink"
                 >
                   <ChipIcon kind={chip} />
                   {t(`showcase.chips.${chip}`)}
@@ -435,10 +416,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
 
-            <ol className="mt-6 grid grid-cols-5 gap-2 rounded-2xl bg-white p-4 text-center">
+            <ol className="mt-6 grid grid-cols-5 gap-2 rounded-xl bg-white p-4 text-center">
               {levels.map((level) => (
                 <li key={level.code}>
-                  <p className="font-display text-xl font-bold text-primary-dark sm:text-2xl">
+                  <p className="text-xl font-extrabold text-ink sm:text-2xl">
                     {level.code}
                   </p>
                   <p className="mt-1 text-[11px] leading-tight text-muted sm:text-xs">
@@ -452,7 +433,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
 
         <section className="border-t border-line py-12 sm:py-14">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-primary-dark sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {t("featuresTitle")}
           </h2>
 
@@ -460,9 +441,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {features.map((feature) => (
               <article
                 key={feature}
-                className="rounded-2xl border border-line bg-white p-6 shadow-[0_4px_18px_rgba(27,54,39,0.035)] transition duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md"
+                className="rounded-xl border border-line bg-white p-6 transition duration-200 hover:-translate-y-0.5 hover:border-link/40 hover:shadow-[0_10px_24px_-14px_rgba(20,20,20,0.25)]"
               >
-                <h3 className="font-display text-base font-bold text-primary-dark">
+                <h3 className="text-base font-bold text-ink">
                   {t(`features.${feature}.title`)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -474,69 +455,68 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
 
         <section className="py-14 sm:py-16">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {t("plans.title")}
           </h2>
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            <article className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-[0_8px_30px_rgba(27,54,39,0.05)] sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary-dark/70">{t("plans.easy.kicker")}</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-foreground">{t("plans.easy.name")}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/80">{t("plans.easy.body")}</p>
-              <ul className="mt-5 space-y-2 text-sm text-foreground">
+            <article className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{t("plans.easy.kicker")}</p>
+              <h3 className="mt-2 text-2xl font-bold text-ink">{t("plans.easy.name")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-text">{t("plans.easy.body")}</p>
+              <ul className="mt-5 space-y-2 text-sm text-text">
                 <li>✓ {t("plans.easy.f1")}</li>
                 <li>✓ {t("plans.easy.f2")}</li>
                 <li>✓ {t("plans.easy.f3")}</li>
               </ul>
-              <p className="mt-auto pt-8 text-sm text-muted">{t("plans.from")} <span className="text-xl font-bold text-foreground">$20</span>{t("plans.perMonth")}</p>
-              <Link href="/register" className="mt-3 rounded-2xl bg-green px-5 py-3 text-center text-sm font-bold text-white transition hover:brightness-110">{t("plans.easy.cta")}</Link>
+              <p className="mt-auto pt-8 text-sm text-muted">{t("plans.from")} <span className="text-xl font-bold text-ink">{priceOf("basic")}</span>{t("plans.perMonth")}</p>
+              <Link href="/subscription" className="mt-3 rounded-md bg-ink px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#2a2a2a]">{t("plans.easy.cta")}</Link>
             </article>
-            <article className="flex flex-col rounded-3xl border border-primary/25 bg-[#F0F5EF] p-6 shadow-[0_8px_30px_rgba(27,54,39,0.07)] sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary-dark/70">{t("plans.fast.kicker")}</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-foreground">{t("plans.fast.name")}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/80">{t("plans.fast.body")}</p>
-              <ul className="mt-5 space-y-2 text-sm text-foreground">
+            <article className="flex flex-col rounded-2xl border border-sun-deep bg-sun p-6 sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-ink/60">{t("plans.fast.kicker")}</p>
+              <h3 className="mt-2 text-2xl font-bold text-ink">{t("plans.fast.name")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/80">{t("plans.fast.body")}</p>
+              <ul className="mt-5 space-y-2 text-sm text-ink">
                 <li>✓ {t("plans.fast.f1")}</li>
                 <li>✓ {t("plans.fast.f2")}</li>
                 <li>✓ {t("plans.fast.f3")}</li>
               </ul>
-              <p className="mt-auto pt-8 text-sm text-muted">{t("plans.from")} <span className="text-xl font-bold text-foreground">$100</span>{t("plans.perMonth")}</p>
-              <Link href="/register" className="mt-3 rounded-2xl bg-primary px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-primary-dark">{t("plans.fast.cta")}</Link>
+              <p className="mt-auto pt-8 text-sm text-ink/70">{t("plans.from")} <span className="text-xl font-bold text-ink">{priceOf("advanced")}</span>{t("plans.perMonth")}</p>
+              <Link href="/subscription" className="mt-3 rounded-md bg-link px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-link-hover">{t("plans.fast.cta")}</Link>
             </article>
-            <article className="flex flex-col rounded-3xl bg-[#183B30] p-6 text-white shadow-[0_14px_38px_rgba(18,42,36,0.18)] sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#A6E5B4]">{t("plans.team.kicker")}</p>
-              <h3 className="mt-2 font-display text-2xl font-bold text-white">{t("plans.team.name")}</h3>
+            <article className="flex flex-col rounded-2xl bg-ink p-6 text-white sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-sun">{t("plans.team.kicker")}</p>
+              <h3 className="mt-2 text-2xl font-bold text-white">{t("plans.team.name")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/85">{t("plans.team.body")}</p>
               <ul className="mt-5 space-y-2 text-sm">
                 <li>✓ {t("plans.team.f1")}</li>
                 <li>✓ {t("plans.team.f2")}</li>
                 <li>✓ {t("plans.team.f3")}</li>
               </ul>
-              <Link href="/contact" className="mt-auto rounded-2xl bg-accent px-5 py-3 text-center text-sm font-bold text-foreground transition hover:brightness-110">{t("plans.team.cta")}</Link>
+              <Link href="/partnerships" className="mt-auto rounded-md bg-sun px-5 py-3 text-center text-sm font-bold text-ink transition hover:bg-sun-deep">{t("plans.team.cta")}</Link>
             </article>
           </div>
         </section>
 
         <section className="pb-16 pt-4 sm:pb-20">
-          <div className="rounded-3xl bg-[#173b30] px-6 py-8 text-white shadow-[0_18px_44px_rgba(18,42,36,0.16)] sm:px-10 sm:py-10">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-2xl bg-ink px-6 py-10 text-white sm:px-10">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   {t("ctaTitle")}
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85">
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
                   {t("ctaBody")}
                 </p>
               </div>
               <Link
                 href="/register"
-                className="shrink-0 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-foreground transition hover:brightness-110"
+                className="shrink-0 rounded-md bg-sun px-7 py-3 text-sm font-bold text-ink transition hover:bg-sun-deep"
               >
                 {t("ctaButton")}
               </Link>
             </div>
           </div>
         </section>
-      </div>
       </div>
     </>
   );

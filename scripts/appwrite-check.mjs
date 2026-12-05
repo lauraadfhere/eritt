@@ -41,7 +41,7 @@ function loadEnv() {
 }
 
 const env = { ...loadEnv(), ...process.env };
-const endpoint = (env.NEXT_PUBLIC_APPWRITE_ENDPOINT || "https://cloud.appwrite.io/v1").replace(/\/$/, "");
+const endpoint = (env.NEXT_PUBLIC_APPWRITE_ENDPOINT || "https://fra.cloud.appwrite.io/v1").replace(/\/$/, "");
 const projectId = env.NEXT_PUBLIC_APPWRITE_PROJECT_ID || "";
 const databaseId = env.APPWRITE_DATABASE_ID || "";
 const apiKey = env.APPWRITE_API_KEY || "";

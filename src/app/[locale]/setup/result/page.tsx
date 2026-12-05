@@ -1,134 +1,78 @@
 import type { Metadata } from "next";
-import { ButtonLink, Callout, Card, Page, PageHeader, ProgressBar } from "@/components/ui";
-import { levels, placement, type Level } from "@/lib/content/learn";
-import { readProfile } from "@/lib/learner/profile";
-import { localize } from "@/lib/content/types";
+import { ButtonLink, KeyValueList, Page, PageHeader, Section } from "@/components/ui";
+import { SetupSteps } from "@/components/learn/SetupSteps";
+import { placementItems } from "@/lib/learn/placement";
+import { lessonById, pathFor, slugForId } from "@/lib/library";
+import { readGuestProfile } from "@/lib/learner/profile";
+import { getSession } from "@/lib/session";
+import { localize, type Localized } from "@/lib/content/types";
+import { Link } from "@/i18n/navigation";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/setup/result">): Promise<Metadata> {
+const levelText: Record<string, Localized> = {
+  A1: { ar: "مبتدئ: تفهم وتستعمل عبارات يومية بسيطة.", en: "Beginner: you understand and use simple everyday phrases.", fr: "Débutant : expressions simples du quotidien." },
+  A2: { ar: "ما قبل المتوسط: تتواصل في مواقف يومية مألوفة.", en: "Elementary: you manage familiar everyday situations.", fr: "Élémentaire : situations familières du quotidien." },
+  B1: { ar: "متوسط: تتعامل مع العمل والدراسة والسفر بثقة.", en: "Intermediate: you handle work, study and travel with confidence.", fr: "Intermédiaire : travail, études et voyages avec aisance." },
+  B2: { ar: "فوق المتوسط: تناقش وتكتب بوضوح في مواضيع متنوعة.", en: "Upper intermediate: you discuss and write clearly on many topics.", fr: "Intermédiaire avancé : vous argumentez clairement." },
+};
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/setup/result">): Promise<Metadata> {
   const { locale } = await params;
-  const t = localize(locale);
-  return { title: `${t(placement.resultTitle)} · I love English` };
+  return { title: localize(locale)({ ar: "نتيجة تحديد المستوى", en: "Placement result", fr: "Résultat du test" }) };
 }
 
-const scoredLevels: Level[] = ["A1", "A2", "B1"];
-
-export default async function PlacementResultPage({
-  params,
-  searchParams,
-}: PageProps<"/[locale]/setup/result">) {
+export default async function ResultPage({ params, searchParams }: PageProps<"/[locale]/setup/result">) {
   const { locale } = await params;
-  const query = await searchParams;
+  const sp = await searchParams;
   const t = localize(locale);
-  const profile = await readProfile();
-
-  const queryLevel = typeof query.level === "string" ? query.level : undefined;
-  const level: Level = scoredLevels.includes(queryLevel as Level)
-    ? (queryLevel as Level)
-    : (profile.level ?? "A1");
-  const score =
-    typeof query.score === "string" && /^[0-6]$/.test(query.score)
-      ? Number(query.score)
-      : (profile.score ?? 0);
-
-  const path = levels.find((entry) => entry.level === level) ?? levels[0];
-  const totalLessons = levels.reduce(
-    (total, entry) => total + entry.units.reduce((sum, unit) => sum + unit.lessons.length, 0),
-    0,
-  );
-  const doneLessons = levels.reduce(
-    (total, entry) =>
-      total +
-      entry.units.reduce((sum, unit) => sum + unit.lessons.filter((lesson) => lesson.done).length, 0),
-    0,
-  );
+  const session = await getSession();
+  const guest = await readGuestProfile();
+  const level = (session?.active.cefrCurrent ?? guest.level ?? String(sp.level ?? "A1")) as string;
+  const score = session?.active.placementScore ?? guest.score ?? Number(sp.score ?? 0);
+  const path = pathFor({ ageStage: session?.active.ageStage ?? guest.age, goal: session?.active.goal ?? guest.goal, cefrCurrent: level });
+  const firstId = path.lessons.find((id) => lessonById(id));
 
   return (
     <>
-      <PageHeader
-        backLabel={t({ ar: "إعادة الاختبار", en: "Retake the test" })}
-        backHref="/setup/placement"
-        eyebrow={t({ ar: "الخطوة ٢ من ٣ — النتيجة", en: "Step 2 of 3 — Result" })}
-        title={t(placement.resultTitle)}
-        subtitle={t({
-          ar: "هذه نقطة بداية مقترحة، لا حكم نهائي. يمكنك البدء من مستوى أدنى أو أعلى إن شعرت أن النتيجة لا تناسبك.",
-          en: "This is a suggested starting point, not a final judgement. You can start a level lower or higher if the result does not fit.",
-        })}
-      >
-        <ButtonLink href="/setup/mode">{t({ ar: "اختر طريقة التعلم", en: "Choose a learning mode" })}</ButtonLink>
-        <ButtonLink href="/path" variant="secondary">
-          {t({ ar: "عرض المسار كاملاً", en: "See the full path" })}
-        </ButtonLink>
-      </PageHeader>
-
-      <Page>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Card className="sm:col-span-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-              {t({ ar: "مستواك المقترح", en: "Suggested level" })}
-            </p>
-            <p className="mt-2 text-4xl font-bold text-primary-dark">{level}</p>
-            <p className="mt-1 text-sm text-muted">{t(placement.levels[level])}</p>
-          </Card>
-          <Card>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-              {t({ ar: "الإجابات الصحيحة", en: "Correct answers" })}
-            </p>
-            <p className="mt-2 text-2xl font-bold text-primary-dark">{score} / 6</p>
-            <div className="mt-3">
-              <ProgressBar value={Math.round((score / 6) * 100)} />
-            </div>
-          </Card>
-          <Card>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-              {t({ ar: "تقدّمك العام", en: "Overall progress" })}
-            </p>
-            <p className="mt-2 text-2xl font-bold text-primary-dark">
-              {doneLessons} / {totalLessons}
-            </p>
-            <div className="mt-3">
-              <ProgressBar value={Math.round((doneLessons / totalLessons) * 100)} />
-            </div>
-          </Card>
-        </div>
-
-        <section>
-          <h2 className="text-xl font-bold text-primary-dark">{t(placement.recommended)}</h2>
-          <p className="mt-2 text-sm text-muted">
-            {t({
-              ar: "تبدأ من أول وحدة غير مكتملة في هذا المستوى، ثم تنتقل تدريجياً إلى الأصعب.",
-              en: "You start at the first incomplete unit in this level, then move gradually to harder material.",
+      <PageHeader title={`${t({ ar: "مستواك", en: "Your level", fr: "Votre niveau" })}: ${level}`} subtitle={t(levelText[level] ?? levelText.A1)} />
+      <Page narrow>
+        <SetupSteps current={2} />
+        <KeyValueList
+          items={[
+            { label: t({ ar: "النتيجة", en: "Score", fr: "Score" }), value: `${score} / ${placementItems.length}` },
+            { label: t({ ar: "المستوى (CEFR)", en: "Level (CEFR)", fr: "Niveau (CECRL)" }), value: level },
+            { label: t({ ar: "المسار المقترح", en: "Suggested path", fr: "Parcours suggéré" }), value: <span lang="en">{path.name}</span> },
+          ]}
+        />
+        <Section title={t({ ar: "أول دروسك", en: "Your first lessons", fr: "Vos premières leçons" })}>
+          <ol className="divide-y divide-rule border-y border-rule">
+            {path.lessons.slice(0, 4).map((id) => {
+              const l = lessonById(id);
+              return (
+                <li key={id} className="flex items-center gap-3 py-3 text-[15px]">
+                  <span className="w-10 text-[13px] font-semibold text-muted">{id}</span>
+                  {l ? (
+                    <Link href={`/lessons/${l.slug}`} className="text-link hover:underline" lang="en">
+                      {l.title}
+                    </Link>
+                  ) : (
+                    <span className="text-muted">{t({ ar: "قيد الإعداد", en: "In preparation", fr: "En préparation" })}</span>
+                  )}
+                </li>
+              );
             })}
-          </p>
-          <div className="mt-5 space-y-4">
-            {path.units.map((unit) => (
-              <div key={unit.title.en} className="rounded-2xl border border-line p-5">
-                <h3 className="text-sm font-bold text-primary-dark">{t(unit.title)}</h3>
-                <ul className="mt-3 space-y-2">
-                  {unit.lessons.map((lesson) => (
-                    <li key={lesson.slug} className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                      <span>
-                        {lesson.done ? "✓ " : "• "}
-                        {t(lesson.title)}
-                      </span>
-                      <span className="text-xs text-muted">
-                        {lesson.minutes} {t({ ar: "دقيقة", en: "min" })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <Callout tone="info">
-          {t({
-            ar: "النتيجة محفوظة في ملفك المؤقت على هذا الجهاز. بعد ربط الحسابات ستُحفظ في قاعدة البيانات مع بقية تقدّمك.",
-            en: "The result is saved in your temporary profile on this device. Once accounts are connected it will be stored with the rest of your progress.",
-          })}
-        </Callout>
+          </ol>
+        </Section>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/setup/mode">{t({ ar: "اختر طريقة التعلّم", en: "Choose a learning mode", fr: "Choisir un mode" })}</ButtonLink>
+          {firstId && (
+            <ButtonLink href={`/lessons/${slugForId(firstId)}`} variant="secondary">
+              {t({ ar: "ابدأ أول درس الآن", en: "Start the first lesson now", fr: "Commencer la première leçon" })}
+            </ButtonLink>
+          )}
+          <ButtonLink href="/setup/placement" variant="ghost">
+            {t({ ar: "أعد الاختبار", en: "Retake the test", fr: "Refaire le test" })}
+          </ButtonLink>
+        </div>
       </Page>
     </>
   );

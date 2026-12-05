@@ -1,99 +1,84 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ButtonLink, Callout, DataTable, Page, PageHeader, ProgressBar } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { pastMistakes, vocabulary } from "@/lib/content/learn";
+import { Link } from "@/i18n/navigation";
+import { Badge, EmptyState, Page, Section } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { ListenButton } from "@/components/learn/Exercises";
+import { InlineMarkdown } from "@/components/learn/Markdown";
+import { getSession } from "@/lib/session";
 import { localize } from "@/lib/content/types";
+import { lessons, LEVELS } from "@/lib/library";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/vocabulary">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/vocabulary">): Promise<Metadata> {
   const { locale } = await params;
-  return { title: `${localize(locale)({ ar: "المفردات والمراجعة", en: "Vocabulary and review" })} · I love English` };
+  return { title: localize(locale)({ ar: "المفردات", en: "Vocabulary", fr: "Vocabulaire" }) };
 }
 
-export default async function VocabularyPage({ params }: PageProps<"/[locale]/vocabulary">) {
+export default async function VocabularyPage({ params, searchParams }: PageProps<"/[locale]/vocabulary">) {
   const { locale } = await params;
+  const sp = await searchParams;
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
-  const dueToday = vocabulary.filter((word) => word.due.en === "Today").length;
+  const session = await getSession();
+  const q = String(sp.q ?? "").trim().toLowerCase();
+  const level = String(sp.level ?? "");
+  const groups = lessons
+    .filter((l) => !level || l.cefr.includes(level))
+    .map((l) => ({ lesson: l, words: l.vocabulary.filter((v) => !q || `${v.en} ${v.ar} ${v.fr}`.toLowerCase().includes(q)) }))
+    .filter((g) => g.words.length);
+  const total = groups.reduce((n, g) => n + g.words.length, 0);
 
   return (
     <>
-      <PageHeader
-        backLabel={nav("home")}
-        eyebrow={t({ ar: "مراجعة متباعدة", en: "Spaced review" })}
-        title={t({ ar: "المفردات والمراجعة", en: "Vocabulary and review" })}
-        subtitle={t({
-          ar: "الكلمات التي حفظتها والأخطاء التي تكررت. راجع القليل كل يوم بدل الكثير مرة واحدة.",
-          en: "The words you saved and the mistakes that repeated. Review a little every day instead of a lot at once.",
-        })}
-      >
-        <ButtonLink href="/practice">{t({ ar: "تمرين على الكلمات", en: "Practise these words" })}</ButtonLink>
-      </PageHeader>
-
-      <LearnNav />
-
+      <HeroBanner
+        title={t({ ar: "المفردات", en: "Vocabulary", fr: "Vocabulaire" })}
+        description={t({ ar: "كل كلمات الدروس بالإنجليزية مع شرح بالعربية والفرنسية، وزر استماع لكل كلمة.", en: "Every lesson word in English with Arabic and French glosses, and a listen button for each.", fr: "Tous les mots des leçons en anglais, avec l'arabe et le français, et un bouton d'écoute." })}
+        search={{ action: `/${locale}/vocabulary`, placeholder: t({ ar: "ابحث عن كلمة…", en: "Search a word…", fr: "Chercher un mot…" }), defaultValue: q, submit: t({ ar: "بحث", en: "Search", fr: "Rechercher" }) }}
+      />
+      <LearnShell active="/vocabulary">
       <Page>
-        <Callout tone="info">
-          {t({ ar: "كلمات مستحقة اليوم:", en: "Words due today:" })} <strong>{dueToday}</strong>{" "}
-          {t({ ar: "من أصل", en: "out of" })} {vocabulary.length}
-        </Callout>
-
-        <section>
-          <h2 className="text-xl font-bold text-primary-dark">{t({ ar: "كلماتي", en: "My words" })}</h2>
-          <div className="mt-4">
-            <DataTable
-              columns={[
-                t({ ar: "الكلمة", en: "Word" }),
-                t({ ar: "المعنى", en: "Meaning" }),
-                t({ ar: "مثال", en: "Example" }),
-                t({ ar: "القوة", en: "Strength" }),
-                t({ ar: "المراجعة", en: "Review" }),
-              ]}
-              rows={vocabulary.map((word) => [
-                <span key={word.en} dir="ltr" className="font-semibold">{word.en}</span>,
-                word.ar,
-                <span key={`${word.en}-ex`} dir="ltr" className="text-muted">{word.example}</span>,
-                <div key={`${word.en}-s`} className="w-28">
-                  <ProgressBar value={(word.strength / 5) * 100} />
-                </div>,
-                t(word.due),
-              ])}
-            />
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-primary-dark">
-            {t({ ar: "أخطاء سابقة", en: "Past mistakes" })}
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            {t({
-              ar: "كل خطأ هنا جاء من تمرين سابق. تدرّب عليه مرة أخرى ثم سيختفي تدريجياً.",
-              en: "Every mistake here came from an earlier exercise. Practise it again and it fades away.",
-            })}
-          </p>
-          <ul className="mt-4 space-y-3">
-            {pastMistakes.map((mistake) => (
-              <li key={mistake.wrong} className="rounded-2xl border border-line p-4 text-sm">
-                <p className="text-xs font-semibold text-muted">{t(mistake.lesson)}</p>
-                <p className="mt-2 line-through decoration-red-400" dir="ltr">
-                  {mistake.wrong}
-                </p>
-                <p className="mt-1 font-semibold text-green" dir="ltr">
-                  {mistake.right}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4">
-            <ButtonLink href="/practice" variant="secondary">
-              {t({ ar: "أعد التمرين", en: "Redo the exercise" })}
-            </ButtonLink>
-          </div>
-        </section>
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <Link href={`/vocabulary${q ? `?q=${encodeURIComponent(q)}` : ""}`} className={`px-2.5 py-1 ${!level ? "bg-chrome text-white" : "bg-panel-head"}`}>
+            {t({ ar: "الكل", en: "All", fr: "Tous" })}
+          </Link>
+          {LEVELS.map((l) => (
+            <Link key={l} href={`/vocabulary?level=${l}${q ? `&q=${encodeURIComponent(q)}` : ""}`} className={`px-2.5 py-1 ${level === l ? "bg-chrome text-white" : "bg-panel-head"}`}>
+              {l}
+            </Link>
+          ))}
+          <span className="ms-auto text-muted">{t({ ar: `${total} كلمة`, en: `${total} words`, fr: `${total} mots` })}</span>
+        </div>
+        {groups.length === 0 && <EmptyState>{t({ ar: "لا توجد كلمة مطابقة.", en: "No matching word.", fr: "Aucun mot trouvé." })}</EmptyState>}
+        {groups.map(({ lesson, words }) => (
+          <Section
+            key={lesson.id}
+            title={`${lesson.id} · ${lesson.title}`}
+            aside={
+              <span className="flex items-center gap-2">
+                <Badge tone="info">{lesson.cefr}</Badge>
+                <Link href={`/lessons/${lesson.slug}`} className="text-[13px] text-link hover:underline">{t({ ar: "الدرس", en: "Lesson", fr: "Leçon" })}</Link>
+              </span>
+            }
+          >
+            <div className="overflow-x-auto border border-rule">
+              <table className="w-full min-w-[32rem] text-[14px]">
+                <thead className="bg-panel-head">
+                  <tr>{lesson.vocabHeader.map((h) => <th key={h} scope="col" className="px-3 py-2 text-start font-semibold">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {words.map((v) => (
+                    <tr key={v.en} className="border-t border-rule bg-white">
+                      <td className="px-3 py-2 font-medium" lang="en" dir="ltr"><span className="inline-flex items-center gap-1"><ListenButton text={v.en.split("/")[0]} /><InlineMarkdown text={v.en} /></span></td>
+                      <td className="px-3 py-2" lang="ar" dir="rtl"><InlineMarkdown text={v.ar} /></td>
+                      <td className="px-3 py-2" lang="fr" dir="ltr"><InlineMarkdown text={v.fr} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+        ))}
       </Page>
+      </LearnShell>
     </>
   );
 }

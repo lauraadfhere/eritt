@@ -1,117 +1,89 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ButtonLink, Callout, Page, PageHeader, ProgressBar } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { levels } from "@/lib/content/learn";
-import { readProfile } from "@/lib/learner/profile";
+import { Link } from "@/i18n/navigation";
+import { Badge, ButtonLink, Page, Panel } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { getSession } from "@/lib/session";
 import { localize } from "@/lib/content/types";
+import { indexById, lessonById, pathFor, paths } from "@/lib/library";
+import { progressFor, progressMap } from "@/lib/learn/data";
+import { safe } from "@/lib/db";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/path">): Promise<Metadata> {
   const { locale } = await params;
-  return { title: `${localize(locale)({ ar: "مسار التعلم", en: "Learning path" })} · I love English` };
+  return { title: localize(locale)({ ar: "مسارات التعلّم", en: "Learning paths", fr: "Parcours" }) };
 }
 
 export default async function PathPage({ params }: PageProps<"/[locale]/path">) {
   const { locale } = await params;
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
-  const profile = await readProfile();
+  const session = await getSession();
+  const done = progressMap(session ? await safe(() => progressFor(session.active.$id), []) : []);
+  const mine = session ? pathFor(session.active) : null;
 
   return (
     <>
-      <PageHeader
-        backLabel={nav("home")}
-        eyebrow={t({ ar: "من السهل إلى الأصعب", en: "From easy to harder" })}
-        title={t({ ar: "مسار التعلم", en: "Learning path" })}
-        subtitle={t({
-          ar: "ثلاثة مستويات، كل مستوى وحدات قصيرة تنتهي بتمرين. لا تنتقل إلى الأصعب قبل أن تثبت ما قبله.",
-          en: "Three levels, each made of short units that end with practice. You move to harder material once the step before it is solid.",
+      <HeroBanner
+        title={t({ ar: "مسارات التعلّم", en: "Learning paths", fr: "Parcours d'apprentissage" })}
+        description={t({
+          ar: "ستة مسارات مرتّبة من البداية إلى مشروع ختامي. أنهِ كل دروس المسار المتاحة لتحصل على شهادة إتمام برمز تحقق.",
+          en: "Six ordered paths from the first hello to a capstone. Finish every available lesson in a path to earn a completion certificate with a verification code.",
+          fr: "Six parcours ordonnés, du premier bonjour au projet final. Terminez un parcours pour obtenir un certificat vérifiable.",
         })}
       >
-        <ButtonLink href="/setup/placement" variant="secondary">
-          {t({ ar: "إعادة تحديد المستوى", en: "Retake placement" })}
-        </ButtonLink>
-        <ButtonLink href="/progress" variant="ghost">
-          {t({ ar: "تقدّمي بالأرقام", en: "My numbers" })}
-        </ButtonLink>
-      </PageHeader>
-
-      <LearnNav />
-
+        {!session && <ButtonLink href="/setup/profile">{t({ ar: "اعرف مسارك المناسب", en: "Find your path", fr: "Trouver mon parcours" })}</ButtonLink>}
+      </HeroBanner>
+      <LearnShell active="/path">
       <Page>
-        {profile.level && (
-          <Callout tone="info">
-            {t({ ar: "مستواك المقترح من الاختبار:", en: "Your suggested level from the test:" })}{" "}
-            <strong>{profile.level}</strong>
-          </Callout>
-        )}
-
-        <div className="space-y-8">
-          {levels.map((level) => {
-            const total = level.units.reduce((sum, unit) => sum + unit.lessons.length, 0);
-            const done = level.units.reduce(
-              (sum, unit) => sum + unit.lessons.filter((lesson) => lesson.done).length,
-              0,
-            );
+        <div className="grid gap-6 lg:grid-cols-2">
+          {paths.map((p) => {
+            const available = p.lessons.filter((id) => lessonById(id));
+            const completed = available.filter((id) => done.get(id)?.status === "completed").length;
             return (
-              <section key={level.level} className="rounded-2xl border border-line bg-white p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-teal">
-                      {level.level}
-                    </p>
-                    <h2 className="mt-1 text-xl font-bold text-primary-dark">{t(level.name)}</h2>
-                  </div>
-                  <p className="text-sm text-muted">
-                    {done} / {total} {t({ ar: "درساً", en: "lessons" })}
+              <div key={p.id} id={p.id} className="scroll-mt-36">
+                <Panel
+                  title={<span lang="en">{p.name}</span>}
+                  aside={
+                    <span className="flex gap-1.5">
+                      {mine?.id === p.id && <Badge tone="brand">{t({ ar: "مسارك", en: "Your path", fr: "Votre parcours" })}</Badge>}
+                      {session && <Badge>{`${completed}/${available.length}`}</Badge>}
+                    </span>
+                  }
+                >
+                  <p className="text-[14px] text-muted" lang="en">
+                    {p.audience}
                   </p>
-                </div>
-                <div className="mt-4 max-w-md">
-                  <ProgressBar value={Math.round((done / total) * 100)} />
-                </div>
-
-                <div className="mt-6 space-y-5">
-                  {level.units.map((unit) => (
-                    <div key={unit.title.en}>
-                      <h3 className="text-sm font-bold text-primary-dark">{t(unit.title)}</h3>
-                      <ul className="mt-2 divide-y divide-line rounded-xl border border-line">
-                        {unit.lessons.map((lesson) => (
-                          <li
-                            key={lesson.slug}
-                            className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm"
-                          >
-                            <span className="flex items-center gap-2">
-                              <span
-                                aria-hidden
-                                className={`inline-flex size-5 items-center justify-center rounded-full text-xs ${
-                                  lesson.done ? "bg-green-light text-green" : "bg-panel text-muted"
-                                }`}
-                              >
-                                {lesson.done ? "✓" : "•"}
-                              </span>
-                              {t(lesson.title)}
+                  <ol className="mt-4 divide-y divide-rule border-y border-rule bg-white">
+                    {p.lessons.map((id) => {
+                      const l = lessonById(id);
+                      const entry = indexById(id);
+                      const st = done.get(id)?.status;
+                      return (
+                        <li key={id} className="flex items-center gap-3 px-3 py-2.5 text-[14px]">
+                          <span className="w-9 shrink-0 text-[12px] font-semibold text-muted">{id}</span>
+                          {l ? (
+                            <Link href={`/lessons/${l.slug}`} className="flex-1 text-link hover:underline" lang="en">
+                              {l.title}
+                            </Link>
+                          ) : (
+                            <span className="flex-1 text-muted" lang="en">
+                              {entry?.title}
                             </span>
-                            <span className="flex items-center gap-3 text-xs text-muted">
-                              <span>
-                                {lesson.minutes} {t({ ar: "دقيقة", en: "min" })}
-                              </span>
-                              <ButtonLink href={`/lessons/${lesson.slug}`} variant="ghost">
-                                {lesson.done
-                                  ? t({ ar: "مراجعة", en: "Review" })
-                                  : t({ ar: "ابدأ", en: "Start" })}
-                              </ButtonLink>
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </section>
+                          )}
+                          <Badge tone="info">{entry?.cefr ?? ""}</Badge>
+                          {!l && <Badge tone="warn">{t({ ar: "قريباً", en: "Soon", fr: "Bientôt" })}</Badge>}
+                          {st === "completed" && <Badge tone="brand">{t({ ar: "مكتمل", en: "Done", fr: "Fait" })}</Badge>}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </Panel>
+              </div>
             );
           })}
         </div>
       </Page>
+      </LearnShell>
     </>
   );
 }

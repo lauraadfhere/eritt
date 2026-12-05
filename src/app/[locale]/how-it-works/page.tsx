@@ -36,7 +36,11 @@ export default async function HowItWorksPage({
         <Section title={tr(howItWorks.journeyTitle)}>
           <ol className="grid gap-3 sm:grid-cols-2">
             {howItWorks.journey.map((step, index) => (
-              <li key={step.en} className="flex gap-3 rounded-xl border border-line p-4 text-sm">
+              <li
+                key={step.en}
+                className="rise-in flex gap-3 rounded-xl border border-line p-4 text-sm transition duration-200 hover:-translate-y-0.5 hover:border-link/40 hover:shadow-[0_10px_24px_-14px_rgba(20,20,20,0.25)]"
+                style={{ animationDelay: `${index * 90}ms` }}
+              >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal/10 text-xs font-bold text-teal">
                   {index + 1}
                 </span>

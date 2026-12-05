@@ -1,100 +1,63 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ButtonLink, Callout, DataTable, Page, PageHeader } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { certificates } from "@/lib/content/learn";
+import { Badge, ButtonLink, Callout, EmptyState, Page, Panel } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { requireSession } from "@/lib/session";
 import { localize } from "@/lib/content/types";
+import { certificatesFor } from "@/lib/learn/data";
+import { paths } from "@/lib/library";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/certificates">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/certificates">): Promise<Metadata> {
   const { locale } = await params;
-  return { title: `${localize(locale)({ ar: "الشهادات", en: "Certificates" })} · I love English` };
+  return { title: localize(locale)({ ar: "شهاداتي", en: "My certificates", fr: "Mes certificats" }) };
 }
 
 export default async function CertificatesPage({ params }: PageProps<"/[locale]/certificates">) {
   const { locale } = await params;
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
+  const session = await requireSession();
+  const certs = await certificatesFor(session.active.$id);
 
   return (
     <>
-      <PageHeader
-        backLabel={nav("home")}
-        eyebrow={t({ ar: "إنجازاتك", en: "Your achievements" })}
-        title={t({ ar: "الشهادات", en: "Certificates" })}
-        subtitle={t({
-          ar: "شهادة لكل مستوى تُكمله. كل شهادة تحمل رمزاً يمكن لأي شخص التحقق منه.",
-          en: "A certificate for each level you complete. Each one carries a code anyone can verify.",
-        })}
-      >
-        <ButtonLink href="/certificates/verify">{t({ ar: "تحقق من شهادة", en: "Verify a certificate" })}</ButtonLink>
-      </PageHeader>
-
-      <LearnNav />
-
+      <HeroBanner title={t({ ar: "شهاداتي", en: "My certificates", fr: "Mes certificats" })} description={t({ ar: "لكل شهادة رمز يمكن لأي جهة التحقق منه على صفحة التحقق العامة.", en: "Every certificate has a code anyone can check on the public verification page.", fr: "Chaque certificat a un code vérifiable publiquement." })} />
+      <LearnShell active="/certificates">
       <Page>
-        <Callout tone="warn" title={t({ ar: "ملاحظة مهمة", en: "Important note" })}>
+        <Callout tone="note">
           {t({
-            ar: "هذه الشهادات تثبت إتمامك لدروس المنصة فقط، وليست معترفاً بها رسمياً من أي جهة. لن تُقدَّم كشهادة رسمية إلا بعد موافقة الجهات المختصة.",
-            en: "These certificates confirm that you completed the platform's lessons only; they are not officially recognised by any authority. They will not be presented as official certificates unless the competent authorities approve them.",
+            ar: "شهادة الإتمام تثبت أنك أنهيت مساراً على المنصة، وشهادة المستوى الموثّق يصدرها فريق التقييم بعد اختبار مراقَب. لا نصف أي شهادة بأنها «معترف بها رسمياً» قبل وجود اعتراف مكتوب.",
+            en: "A completion certificate shows you finished a path on the platform. A verified level certificate is issued by the assessment team after a supervised test. We never call a certificate “officially recognised” before written recognition exists.",
+            fr: "Le certificat de parcours atteste que vous avez terminé un parcours. Le certificat de niveau vérifié est délivré après un test surveillé. Aucun certificat n'est présenté comme « officiellement reconnu » sans reconnaissance écrite.",
           })}
         </Callout>
-
-        <section>
-          <h2 className="text-xl font-bold text-primary-dark">
-            {t({ ar: "شهاداتي", en: "My certificates" })}
-          </h2>
-          <div className="mt-4">
-            <DataTable
-              columns={[
-                t({ ar: "الشهادة", en: "Certificate" }),
-                t({ ar: "المستوى", en: "Level" }),
-                t({ ar: "التاريخ", en: "Date" }),
-                t({ ar: "الحالة", en: "Status" }),
-                t({ ar: "الرمز", en: "Code" }),
-              ]}
-              rows={certificates.map((certificate) => [
-                t(certificate.title),
-                certificate.level,
-                certificate.date,
-                <span key={`${certificate.code}-s`} className="rounded-full bg-green-light px-2 py-0.5 text-xs font-bold text-green">
-                  {t({ ar: "سارية", en: "Valid" })}
-                </span>,
-                <Link
-                  key={certificate.code}
-                  href={`/certificates/verify/${certificate.code}`}
-                  className="font-mono text-xs text-primary underline underline-offset-4"
-                  dir="ltr"
-                >
-                  {certificate.code}
-                </Link>,
-              ])}
-            />
+        {certs.length === 0 ? (
+          <EmptyState action={<ButtonLink href="/path">{t({ ar: "افتح المسارات", en: "Open the paths", fr: "Voir les parcours" })}</ButtonLink>}>
+            {t({ ar: "لا شهادات بعد. أنهِ كل الدروس المتاحة في مسار لتحصل على شهادة إتمام.", en: "No certificates yet. Finish every available lesson in a path to earn a completion certificate.", fr: "Pas encore de certificat. Terminez un parcours pour en obtenir un." })}
+          </EmptyState>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2">
+            {certs.map((c) => (
+              <Panel key={c.$id} title={c.type === "completion" ? t({ ar: "شهادة إتمام", en: "Completion certificate", fr: "Certificat de parcours" }) : t({ ar: "شهادة مستوى موثّق", en: "Verified level certificate", fr: "Certificat de niveau vérifié" })} aside={<Badge tone={c.status === "valid" ? "brand" : "danger"}>{c.status === "valid" ? t({ ar: "سارية", en: "Valid", fr: "Valide" }) : t({ ar: "ملغاة", en: "Revoked", fr: "Révoqué" })}</Badge>}>
+                <p className="text-[22px] font-semibold">{c.holderName}</p>
+                <p className="mt-1 text-[14px] text-muted" lang="en">
+                  {c.level} · {paths.find((p) => p.id === c.pathId)?.name ?? t({ ar: "تقييم مراقَب", en: "Supervised assessment", fr: "Évaluation surveillée" })} · {new Date(c.$createdAt).toLocaleDateString(locale)}
+                </p>
+                <p className="mt-4 text-[14px]">
+                  {t({ ar: "رمز التحقق", en: "Verification code", fr: "Code de vérification" })}:{" "}
+                  <Link href={`/certificates/verify/${c.code}`} className="font-semibold text-link underline" dir="ltr">{c.code}</Link>
+                </p>
+                <div className="mt-4">
+                  <ButtonLink href={`/certificates/verify/${c.code}/pdf`} variant="secondary" size="sm">
+                    {t({ ar: "تحميل PDF", en: "Download PDF", fr: "Télécharger le PDF" })}
+                  </ButtonLink>
+                </div>
+              </Panel>
+            ))}
           </div>
-        </section>
-
-        <section className="rounded-2xl border border-line p-5">
-          <h2 className="text-lg font-bold text-primary-dark">
-            {t({ ar: "كيف تحصل على الشهادة؟", en: "How do you earn one?" })}
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            {t({
-              ar: "أكمل كل دروس المستوى واجتز تمرينه الأخير بنسبة ٧٠٪ على الأقل. تصدر الشهادة تلقائياً في صفحة التقدّم.",
-              en: "Complete every lesson in the level and pass its final exercise with at least 70%. The certificate is issued automatically on the progress page.",
-            })}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <ButtonLink href="/progress" variant="secondary">
-              {t({ ar: "تقدّمي", en: "My progress" })}
-            </ButtonLink>
-            <ButtonLink href="/path" variant="ghost">
-              {t({ ar: "المسار", en: "Learning path" })}
-            </ButtonLink>
-          </div>
-        </section>
+        )}
       </Page>
+      </LearnShell>
     </>
   );
 }

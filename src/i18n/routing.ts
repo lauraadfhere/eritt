@@ -1,11 +1,10 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // Arabic is the default (RTL). English is available; French is planned.
+  // Arabic is the default (RTL). French and English follow (errit.md §14.1).
   // To add a language: add its code here and create messages/<code>.json.
-  locales: ["ar", "en"],
+  locales: ["ar", "fr", "en"],
   defaultLocale: "ar",
-  // Every page is reachable at /<locale>/... (e.g. /ar/about, /en/about).
   localePrefix: "always",
 });
 

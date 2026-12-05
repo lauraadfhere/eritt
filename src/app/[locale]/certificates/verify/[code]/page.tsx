@@ -1,83 +1,82 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Callout, KeyValueList, Page, PageHeader } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { certificates } from "@/lib/content/learn";
+import { ButtonLink, Callout, KeyValueList, Page, PageHeader } from "@/components/ui";
 import { localize } from "@/lib/content/types";
+import { certificateByCode } from "@/lib/learn/data";
+import { paths } from "@/lib/library";
+import { safe } from "@/lib/db";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/certificates/verify/[code]">): Promise<Metadata> {
-  const { locale, code } = await params;
-  const certificate = certificates.find(
-    (entry) => entry.code.toLowerCase() === decodeURIComponent(code).toLowerCase(),
-  );
-  return {
-    title: certificate
-      ? `${certificate.code} · ${localize(locale)({ ar: "شهادة صادرة", en: "Verified certificate" })}`
-      : localize(locale)({ ar: "شهادة غير موجودة", en: "Certificate not found" }),
-  };
+export async function generateMetadata({ params }: PageProps<"/[locale]/certificates/verify/[code]">): Promise<Metadata> {
+  const { code } = await params;
+  return { title: decodeURIComponent(code), robots: { index: false } };
 }
 
-export default async function VerifyCertificatePage({
-  params,
-}: PageProps<"/[locale]/certificates/verify/[code]">) {
+export default async function VerifyResultPage({ params }: PageProps<"/[locale]/certificates/verify/[code]">) {
   const { locale, code } = await params;
   const t = localize(locale);
-  const certificate = certificates.find(
-    (entry) => entry.code.toLowerCase() === decodeURIComponent(code).toLowerCase(),
-  );
-
-  if (!certificate) notFound();
+  const cert = await safe(() => certificateByCode(decodeURIComponent(code)), null);
 
   return (
     <>
       <PageHeader
-        backLabel={t({ ar: "تحقق من شهادة", en: "Verify a certificate" })}
+        title={t({ ar: "نتيجة التحقق", en: "Verification result", fr: "Résultat" })}
         backHref="/certificates/verify"
-        eyebrow={t({ ar: "نتيجة التحقق", en: "Verification result" })}
-        title={t({ ar: "شهادة صادرة عن المنصة", en: "Certificate issued by the platform" })}
-        subtitle={t({
-          ar: "الرمز موجود في سجلاتنا وهذه بياناته.",
-          en: "The code exists in our records, and this is its data.",
-        })}
+        backLabel={t({ ar: "تحقق من رمز آخر", en: "Check another code", fr: "Vérifier un autre code" })}
       />
-      <LearnNav />
-      <Page>
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-2xl border border-green/30 bg-green-light p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-green">
-              {t({ ar: "شهادة سارية", en: "Valid certificate" })}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold text-primary-dark">{t(certificate.title)}</h2>
-            <p className="mt-1 font-mono text-sm" dir="ltr">
-              {certificate.code}
-            </p>
-            <div className="mt-5">
-              <KeyValueList
-                items={[
-                  { label: t({ ar: "المتعلم", en: "Learner" }), value: t(certificate.learner) },
-                  { label: t({ ar: "المستوى", en: "Level" }), value: certificate.level },
-                  { label: t({ ar: "تاريخ الإصدار", en: "Issued on" }), value: certificate.date },
-                  { label: t({ ar: "المنصة", en: "Platform" }), value: "I love English" },
-                ]}
-              />
-            </div>
-          </div>
-
-          <Callout tone="warn" title={t({ ar: "نطاق الشهادة", en: "What it covers" })}>
+      <Page narrow>
+        {!cert ? (
+          <Callout tone="danger" title={t({ ar: "الرمز غير موجود", en: "Code not found", fr: "Code introuvable" })}>
             {t({
-              ar: "تؤكد الشهادة أن صاحبها أكمل دروس هذا المستوى على المنصة. لا تعني اعتماداً رسمياً من وزارة أو مؤسسة، ولا تُستخدم كوثيقة رسمية.",
-              en: "The certificate confirms that its holder completed this level's lessons on the platform. It does not imply official accreditation by a ministry or institution and must not be used as an official document.",
+              ar: "لم نُصدر شهادة بهذا الرمز. تأكّد من كتابته كما هو مطبوع.",
+              en: "We have not issued a certificate with this code. Check that it is typed exactly as printed.",
+              fr: "Aucun certificat avec ce code. Vérifiez la saisie.",
             })}
-            <p className="mt-3 text-xs">
+          </Callout>
+        ) : (
+          <>
+            <Callout
+              tone={cert.status === "valid" ? "success" : "danger"}
+              title={
+                cert.status === "valid"
+                  ? t({ ar: "شهادة سارية صادرة عن المنصة", en: "Valid certificate issued by the platform", fr: "Certificat valide délivré par la plateforme" })
+                  : t({ ar: "هذه الشهادة ملغاة", en: "This certificate was revoked", fr: "Ce certificat a été révoqué" })
+              }
+            >
+              {cert.status === "revoked" && cert.revokedReason}
+            </Callout>
+            <KeyValueList
+              items={[
+                { label: t({ ar: "الاسم", en: "Holder", fr: "Titulaire" }), value: cert.holderName },
+                {
+                  label: t({ ar: "النوع", en: "Type", fr: "Type" }),
+                  value:
+                    cert.type === "completion"
+                      ? t({ ar: "شهادة إتمام (المستوى ١)", en: "Completion certificate (level 1)", fr: "Certificat de parcours (niveau 1)" })
+                      : t({ ar: "شهادة مستوى موثّق (المستوى ٢)", en: "Verified level certificate (level 2)", fr: "Niveau vérifié (niveau 2)" }),
+                },
+                { label: "CEFR", value: cert.level },
+                { label: t({ ar: "المسار", en: "Path", fr: "Parcours" }), value: paths.find((p) => p.id === cert.pathId)?.name ?? "—" },
+                { label: t({ ar: "مراقَب", en: "Proctored", fr: "Surveillé" }), value: cert.proctored ? t({ ar: "نعم", en: "Yes", fr: "Oui" }) : t({ ar: "لا", en: "No", fr: "Non" }) },
+                { label: t({ ar: "تاريخ الإصدار", en: "Issued", fr: "Délivré le" }), value: new Date(cert.$createdAt).toLocaleDateString(locale) },
+                { label: t({ ar: "الرمز", en: "Code", fr: "Code" }), value: <span dir="ltr">{cert.code}</span> },
+              ]}
+            />
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink href={`/certificates/verify/${cert.code}/pdf`} size="sm">
+                {t({ ar: "تحميل الشهادة PDF", en: "Download PDF", fr: "Télécharger le PDF" })}
+              </ButtonLink>
+            </div>
+            <p className="text-[13px] text-muted">
               {t({
-                ar: "للتحقق من شهادة أخرى، عد إلى أداة التحقق وأدخل رمزها.",
-                en: "To check another certificate, go back to the verification tool and enter its code.",
+                ar: "هذه شهادة صادرة عن المنصة، وليست شهادة رسمية من جهة حكومية.",
+                en: "This certificate is issued by the platform; it is not an official government certificate.",
+                fr: "Certificat délivré par la plateforme, et non par une autorité officielle.",
               })}
             </p>
-          </Callout>
-        </div>
+          </>
+        )}
+        <ButtonLink href="/" variant="secondary">
+          {t({ ar: "الرئيسية", en: "Home", fr: "Accueil" })}
+        </ButtonLink>
       </Page>
     </>
   );

@@ -1,81 +1,94 @@
-import type { Metadata } from "next";
-import { Cairo, Caveat, Geist, Petrona, Zilla_Slab } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, IBM_Plex_Sans_Arabic, Zilla_Slab } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import { SiteHeader, type HeaderUser } from "@/components/shell/SiteHeader";
+import { SiteFooter } from "@/components/shell/SiteFooter";
 import ScrollControls from "@/components/ScrollControls";
+import { getSession, getUser } from "@/lib/session";
+import { ROLES, staffAreas } from "@/lib/rbac";
+import { Query, count, safe } from "@/lib/db";
+import { pick } from "@/lib/content/types";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
-const zillaSlab = Zilla_Slab({
-  variable: "--font-zilla",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const latin = Inter({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-latin",
+  display: "swap",
 });
 
-const petrona = Petrona({
-  variable: "--font-petrona",
-  subsets: ["latin"],
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
+// Slab display voice for headlines — the Postmark-style serif in the brief.
+const display = Zilla_Slab({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+  variable: "--font-slab",
+  display: "swap",
 });
 
-const handFont = Caveat({
-  variable: "--font-hand-caveat",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["arabic", "latin"],
-});
-
-// Pre-render every configured locale at build time.
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[locale]">): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return { metadataBase: new URL(SITE_URL) };
   const t = await getTranslations({ locale, namespace: "Metadata" });
-
   return {
-    title: t("title"),
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("title"), template: `%s · ${SITE_NAME}` },
     description: t("description"),
+    applicationName: SITE_NAME,
+    alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])) },
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps<"/[locale]">) {
+export const viewport: Viewport = { themeColor: "#000000" };
+
+async function headerUser(locale: string): Promise<HeaderUser | null> {
+  const user = await getUser();
+  if (!user) return null;
+  const session = await safe(() => getSession(), null);
+  const primary = [...user.roles].sort((a, b) => Number(ROLES[b].staff) - Number(ROLES[a].staff))[0];
+  const unread = await safe(() => count("notifications", [Query.equal("userId", user.id), Query.isNull("readAt")]), 0);
+  return {
+    name: session?.active.name ?? user.name,
+    avatarFileId: session?.active.avatarFileId ?? null,
+    roleLabel: pick(locale, ROLES[primary].name),
+    home: "/dashboard",
+    unread,
+    areas: staffAreas(user.roles).map((a) => ({ href: a.href, label: pick(locale, a.label) })),
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const user = await headerUser(locale);
 
   return (
-    <html
-      lang={locale}
-      dir={dir}
-      className={`${zillaSlab.variable} ${petrona.variable} ${geist.variable} ${cairo.variable} ${handFont.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${latin.variable} ${arabic.variable} ${display.variable} h-full`}>
+      <body className="flex min-h-full flex-col antialiased">
         <NextIntlClientProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter locale={locale} />
+          <a href="#main" className="sr-only z-[70] bg-white px-3 py-2 text-text focus:not-sr-only focus:fixed focus:top-2 focus:start-2">
+            {pick(locale, { ar: "تخطَّ إلى المحتوى", en: "Skip to content", fr: "Aller au contenu" })}
+          </a>
+          <SiteHeader user={user} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
           <ScrollControls />
         </NextIntlClientProvider>
       </body>

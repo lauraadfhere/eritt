@@ -1,10 +1,11 @@
 "use server";
 
-import { Account, AppwriteException, Client } from "node-appwrite";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { appwriteConfig } from "@/lib/appwrite/config";
+import { createAdminClient } from "@/lib/appwrite/server";
+import { createEmailToken, consumeEmailToken } from "@/lib/email/verify";
+import { Query } from "@/lib/db";
 
 export type ResetState = { error?: "missing" | "invalid" | "sent" | "server" } | null;
 
@@ -14,12 +15,6 @@ function safeLocale(value: FormDataEntryValue | null) {
     : routing.defaultLocale;
 }
 
-function publicAccount() {
-  return new Account(
-    new Client().setEndpoint(appwriteConfig.endpoint).setProject(appwriteConfig.projectId),
-  );
-}
-
 async function origin() {
   const h = await headers();
   const host = h.get("host") ?? "localhost:3000";
@@ -27,7 +22,8 @@ async function origin() {
   return `${proto}://${host}`;
 }
 
-// Appwrite emails a recovery link that returns to /reset-password with userId and secret.
+// Recovery links go out through our branded email template — the single-use
+// token hash lives in email_tokens (1h TTL), and Appwrite's own mail is unused.
 export async function requestPasswordReset(
   _prev: ResetState,
   formData: FormData,
@@ -37,10 +33,20 @@ export async function requestPasswordReset(
   if (!email || !email.includes("@")) return { error: "missing" };
 
   try {
-    await publicAccount().createRecovery(email, `${await origin()}/${locale}/reset-password`);
-  } catch (error) {
+    const { users } = createAdminClient();
+    const found = await users.list({ queries: [Query.equal("email", email), Query.limit(1)] });
+    const user = found.users[0];
     // Do not reveal whether an account exists for that address.
-    if (error instanceof AppwriteException && error.code === 404) return { error: "sent" };
+    if (!user) return { error: "sent" };
+    const token = await createEmailToken(user.$id, email, "password_reset");
+    const { passwordResetEmail } = await import("@/lib/email/templates");
+    const { sendEmail } = await import("@/lib/email/send");
+    const mail = passwordResetEmail(
+      email,
+      `${await origin()}/${locale}/reset-password?userId=${encodeURIComponent(user.$id)}&secret=${encodeURIComponent(token)}`,
+    );
+    await sendEmail({ to: mail.to, subject: mail.subject, html: mail.html, text: mail.text });
+  } catch {
     return { error: "server" };
   }
   return { error: "sent" };
@@ -59,8 +65,13 @@ export async function confirmPasswordReset(
   if (!userId || !secret) return { error: "invalid" };
   if (password.length < 8 || password !== confirm) return { error: "invalid" };
 
+  const row = await consumeEmailToken(secret, "password_reset");
+  if (!row || row.userId !== userId) return { error: "invalid" };
+
   try {
-    await publicAccount().updateRecovery(userId, secret, password);
+    const { users } = createAdminClient();
+    await users.updatePassword({ userId, password });
+    await users.deleteSessions({ userId }).catch(() => undefined);
   } catch {
     return { error: "server" };
   }

@@ -1,204 +1,224 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { ButtonLink, Callout, DataTable, Page, PageHeader, ProgressBar } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { lessons, levels } from "@/lib/content/learn";
-import { localize, pick } from "@/lib/content/types";
+import { notFound } from "next/navigation";
+import { Badge, Breadcrumbs, Callout, Card, DataTable, Page, Select, Submit, TextArea } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { LessonPlayer } from "@/components/learn/LessonPlayer";
+import { LessonReader } from "@/components/learn/LessonReader";
+import { getLesson, lessons, pathFor, slugForId } from "@/lib/library";
+import { localize } from "@/lib/content/types";
+import { getSession } from "@/lib/session";
+import { createReport } from "@/lib/actions/roles";
+import { Query, first, safe } from "@/lib/db";
+import type { LessonProgress } from "@/lib/types";
 
-function findSummary(slug: string) {
-  for (const level of levels) {
-    for (const unit of level.units) {
-      const lesson = unit.lessons.find((entry) => entry.slug === slug);
-      if (lesson) return { level: level.level, unit, lesson };
-    }
-  }
-  return null;
+export async function generateMetadata({ params }: PageProps<"/[locale]/lessons/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const lesson = getLesson(slug);
+  return lesson ? { title: `${lesson.id} · ${lesson.title}`, description: lesson.objectives.join(" ") } : {};
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/lessons/[slug]">): Promise<Metadata> {
+export default async function LessonPage({ params, searchParams }: PageProps<"/[locale]/lessons/[slug]">) {
   const { locale, slug } = await params;
-  const lesson = lessons[slug];
-  const title = lesson ? pick(locale, lesson.title) : findSummary(slug) ? pick(locale, findSummary(slug)!.lesson.title) : slug;
-  return { title: `${title} · I love English` };
-}
-
-export default async function LessonPage({
-  params,
-}: PageProps<"/[locale]/lessons/[slug]">) {
-  const { locale, slug } = await params;
+  const sp = await searchParams;
+  const lesson = getLesson(slug);
+  if (!lesson) notFound();
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
-  const lesson = lessons[slug];
-  const summary = findSummary(slug);
+  const session = await getSession();
+  const progress = session
+    ? await safe(() => first<LessonProgress>("lesson_progress", [Query.equal("profileId", session.active.$id), Query.equal("lessonId", lesson.id)]), null)
+    : null;
 
-  if (!lesson) {
-    return (
-      <>
-        <PageHeader
-          backLabel={t({ ar: "مسار التعلم", en: "Learning path" })}
-          backHref="/path"
-          eyebrow={summary ? `${summary.level} · ${t(summary.unit.title)}` : undefined}
-          title={summary ? t(summary.lesson.title) : slug}
-          subtitle={t({
-            ar: "شرح هذا الدرس قيد الإعداد في هذه النسخة التجريبية، لكن يمكنك التدرب على قواعد المستوى الآن.",
-            en: "The full explanation for this lesson is being prepared in this demo, but you can practise the level's grammar now.",
-          })}
-        />
-        <LearnNav />
-        <Page>
-          <Callout tone="info">
-            {t({
-              ar: "ثلاثة دروس مكتملة في النسخة التجريبية: «مرحباً، اسمي…»، «في السوق»، «زيارة إلى القصبة».",
-              en: "Three lessons are complete in this demo: “Hello, my name is…”, “At the market” and “A visit to the Casbah”.",
-            })}
-          </Callout>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/practice">{t({ ar: "تمارين المستوى", en: "Level practice" })}</ButtonLink>
-            <ButtonLink href="/path" variant="secondary">
-              {t({ ar: "العودة إلى المسار", en: "Back to the path" })}
-            </ButtonLink>
-          </div>
-        </Page>
-      </>
-    );
-  }
-
-  const practiceResult = lesson.practice.options[lesson.practice.answer];
+  const path = pathFor(session?.active ?? {});
+  const order = path.lessons.includes(lesson.id) ? path.lessons : lessons.map((l) => l.id);
+  const nextId = order.slice(order.indexOf(lesson.id) + 1).find((id) => slugForId(id));
+  const nextHref = nextId ? `/lessons/${slugForId(nextId)}` : null;
+  const profile = session?.active;
 
   return (
     <>
-      <PageHeader
-        backLabel={t({ ar: "مسار التعلم", en: "Learning path" })}
-        backHref="/path"
-        eyebrow={`${lesson.level}${summary ? ` · ${t(summary.unit.title)}` : ""}`}
-        title={t(lesson.title)}
-        subtitle={t({
-          ar: "درس قصير: اقرأ الشرح، ثم الأمثلة من الحياة الجزائرية، ثم جرّب التمرين.",
-          en: "A short lesson: read the explanation, then examples from Algerian life, then try the exercise.",
-        })}
-      >
-        <ButtonLink href="#practice">{t({ ar: "إلى التمرين", en: "Go to the exercise" })}</ButtonLink>
-        <ButtonLink href="/practice" variant="secondary">
-          {t({ ar: "تمارين إضافية", en: "More exercises" })}
-        </ButtonLink>
-      </PageHeader>
-
-      <LearnNav />
-
+      <HeroBanner title={`${lesson.id} · ${lesson.title}`} description={lesson.localContext}>
+        <Badge tone="info">{lesson.cefr}</Badge>
+        <Badge>{lesson.track}</Badge>
+        <Badge>{lesson.duration}</Badge>
+        {lesson.ageStages.map((a) => (
+          <Badge key={a}>{a}</Badge>
+        ))}
+        {progress?.status === "completed" && <Badge tone="brand">{t({ ar: "مكتمل", en: "Completed", fr: "Terminée" })}</Badge>}
+      </HeroBanner>
+      <div className="border-b border-rule bg-white px-6 py-3">
+        <div className="mx-auto flex max-w-[1200px] items-center gap-4">
+          <LessonReader lesson={lesson} slow={profile?.ageStage === "senior" || Boolean(profile?.lowData)} />
+          <p className="text-xs text-muted">
+            {t({
+              ar: "القارئ الصوتي يقرأ العنوان والأهداف والمفردات والحوار بصوت إنجليزي — دون مغادرة الجهاز.",
+              en: "The reader speaks the title, objectives, vocabulary and dialogue in English — nothing leaves the device.",
+              fr: "Le lecteur lit le titre, les objectifs, le vocabulaire et le dialogue en anglais — rien ne quitte l'appareil.",
+            })}
+          </p>
+        </div>
+      </div>
+      <Breadcrumbs
+        items={[
+          { label: t({ ar: "الدروس", en: "Lessons", fr: "Leçons" }), href: "/lessons" },
+          { label: lesson.cefr, href: `/lessons?level=${lesson.level}` },
+          { label: lesson.title },
+        ]}
+      />
       <Page>
-        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <div className="space-y-8">
-            <section>
-              <h2 className="text-xl font-bold text-primary-dark">
-                {t({ ar: "ماذا ستتعلم", en: "What you will learn" })}
-              </h2>
-              <ul className="mt-3 space-y-2 text-sm">
-                {lesson.objectives.map((objective) => (
-                  <li key={objective.en} className="flex gap-2">
-                    <span aria-hidden className="text-teal">✓</span>
-                    <span>{t(objective)}</span>
+        {sp.reported && (
+          <Callout tone="success">{t({ ar: "شكراً، وصل بلاغك إلى فريق المراجعة.", en: "Thank you. Your report reached the review team.", fr: "Merci, votre signalement a été transmis." })}</Callout>
+        )}
+        {!session && (
+          <Callout tone="info">
+            {t({
+              ar: "يمكنك تجربة الدرس كاملاً دون حساب. لحفظ تقدّمك وإرسال عملك إلى أستاذ، أنشئ حساباً مجانياً.",
+              en: "You can try the whole lesson without an account. To save progress and send work to a teacher, create a free account.",
+              fr: "Vous pouvez essayer toute la leçon sans compte. Créez un compte gratuit pour enregistrer vos progrès.",
+            })}
+          </Callout>
+        )}
+        {profile?.accountState === "pending_consent" ? (
+          <Callout tone="warn" title={t({ ar: "بانتظار موافقة الولي", en: "Waiting for guardian consent", fr: "En attente du consentement parental" })}>
+            {t({ ar: "يبدأ الطفل الدروس بعد موافقة وليّه من لوحة الولي.", en: "The child can start once their guardian consents in the parent dashboard.", fr: "L'enfant pourra commencer après le consentement du parent." })}
+          </Callout>
+        ) : (
+          <LessonPlayer
+            lesson={lesson}
+            signedIn={Boolean(session)}
+            startStep={progress && progress.status !== "completed" ? progress.step : 1}
+            nextHref={nextHref}
+            slowAudio={profile?.ageStage === "senior" || Boolean(profile?.lowData)}
+          />
+        )}
+
+        {/* Full lesson plan: everything in this lesson at a glance — objectives,
+            vocabulary, the 8-step flow, the dialogue and the teacher notes. */}
+        <section className="mt-10 border-t border-rule pt-8">
+          <h2 className="font-display text-xl font-bold text-ink">
+            {t({ ar: "خطة الدرس كاملة", en: "Full lesson plan", fr: "Plan de la leçon" })}
+          </h2>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <Card>
+              <h3 className="text-sm font-bold text-ink">
+                {t({ ar: "الأهداف", en: "Objectives", fr: "Objectifs" })}
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-text" dir="ltr">
+                {lesson.objectives.map((o) => (
+                  <li key={o} className="flex gap-2">
+                    <span aria-hidden className="mt-1 size-1.5 shrink-0 rounded-full bg-sun ring-1 ring-ink/30" />
+                    {o}
                   </li>
                 ))}
               </ul>
-            </section>
+              {lesson.roleMap.length > 0 && (
+                <>
+                  <h3 className="mt-5 text-sm font-bold text-ink">
+                    {t({ ar: "لمن هذا الدرس", en: "Who this lesson serves", fr: "Pour qui" })}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-muted">
+                    {lesson.roleMap.map((r) => (
+                      <li key={r.label}>
+                        <span className="font-semibold text-text">{r.label}:</span> {r.text}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </Card>
 
-            <section className="space-y-5">
-              <h2 className="text-xl font-bold text-primary-dark">{t({ ar: "الشرح", en: "Explanation" })}</h2>
-              {lesson.explanation.map((block) => (
-                <article key={block.heading.en} className="rounded-2xl border border-line p-5">
-                  <h3 className="font-bold text-primary-dark">{t(block.heading)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{t(block.body)}</p>
-                </article>
-              ))}
-            </section>
+            <Card>
+              <h3 className="text-sm font-bold text-ink">
+                {t({ ar: "المفردات", en: "Vocabulary", fr: "Vocabulaire" })}
+              </h3>
+              <div className="mt-3" dir="ltr">
+                <DataTable
+                  columns={[lesson.vocabHeader[0] ?? "English", "العربية", "Français"]}
+                  rows={lesson.vocabulary.map((v) => [v.en, v.ar, v.fr])}
+                />
+              </div>
+            </Card>
+          </div>
 
-            <section>
-              <h2 className="text-xl font-bold text-primary-dark">
-                {t({ ar: "جمل من الحياة اليومية", en: "Sentences from daily life" })}
-              </h2>
-              <ul className="mt-3 divide-y divide-line rounded-2xl border border-line">
-                {lesson.phrases.map((phrase) => (
-                  <li key={phrase.en} className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between">
-                    <span className="font-semibold" dir="ltr">{phrase.en}</span>
-                    <span className="text-xs text-muted">{t(phrase.note)}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section id="practice" className="scroll-mt-24 rounded-2xl border border-primary/20 bg-primary-light p-5">
-              <h2 className="text-xl font-bold text-primary-dark">
-                {t({ ar: "تمرين الدرس", en: "Lesson exercise" })}
-              </h2>
-              <p className="mt-2 text-sm">{t(lesson.practice.question)}</p>
-              <ol className="mt-3 space-y-2 text-sm" dir="ltr">
-                {lesson.practice.options.map((option, index) => (
-                  <li key={option} className="rounded-lg border border-line bg-white px-3 py-2">
-                    {String.fromCharCode(65 + index)}. {option}
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <Card>
+              <h3 className="text-sm font-bold text-ink">
+                {t({ ar: "خطوات الدرس", en: "Lesson steps", fr: "Étapes" })}
+              </h3>
+              <ol className="mt-3 space-y-2.5">
+                {lesson.steps.map((s) => (
+                  <li key={s.n} className="flex gap-3 text-sm">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded bg-ink text-[11px] font-bold text-sun">
+                      {s.n}
+                    </span>
+                    <span>
+                      <span className="font-semibold text-ink">{s.name}</span>
+                      <span className="text-muted"> · {s.duration}</span>
+                      {s.note && <span className="mt-0.5 block text-xs text-muted">{s.note}</span>}
+                    </span>
                   </li>
                 ))}
               </ol>
-              <details className="mt-4 rounded-lg bg-white p-3 text-sm">
-                <summary className="cursor-pointer font-bold text-primary-dark">
-                  {t({ ar: "اعرض الإجابة والشرح", en: "Show the answer and explanation" })}
-                </summary>
-                <p className="mt-2">
-                  {t({ ar: "الإجابة الصحيحة:", en: "Correct answer:" })}{" "}
-                  <strong dir="ltr">{practiceResult}</strong>
-                </p>
-                <p className="mt-1 text-muted">
-                  {t({
-                    ar: "قارن اختيارك بالجملة الصحيحة، ولاحظ موضع الفعل أو الكلمة المفقودة. أعد التمرين مرة أخرى دون النظر.",
-                    en: "Compare your choice with the correct sentence and notice the verb or missing word. Then repeat it without looking.",
-                  })}
-                </p>
-              </details>
-            </section>
+            </Card>
+
+            <div className="space-y-5">
+              {lesson.dialogue.length > 0 && (
+                <Card>
+                  <h3 className="text-sm font-bold text-ink">
+                    {t({ ar: "الحوار", en: "Dialogue", fr: "Dialogue" })}
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-sm" dir="ltr">
+                    {lesson.dialogue.map((d, i) => (
+                      <li key={i}>
+                        <span className="font-bold text-link">{d.speaker}:</span> {d.line}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              )}
+              {lesson.notes.length > 0 && (
+                <Card>
+                  <h3 className="text-sm font-bold text-ink">
+                    {t({ ar: "ملاحظات", en: "Notes", fr: "Remarques" })}
+                  </h3>
+                  <ul className="mt-3 space-y-2.5 text-sm">
+                    {lesson.notes.map((n, i) => (
+                      <li key={i}>
+                        <span className="font-semibold text-ink">{n.label}</span>
+                        <p className="mt-0.5 leading-relaxed text-muted">{n.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              )}
+            </div>
           </div>
+        </section>
 
-          <aside className="space-y-5">
-            <section className="rounded-2xl border border-line p-5">
-              <h2 className="text-sm font-bold text-primary-dark">
-                {t({ ar: "مفردات الدرس", en: "Lesson vocabulary" })}
-              </h2>
-              <div className="mt-3" dir="ltr">
-                <DataTable
-                  columns={[locale === "en" ? "Word" : "الكلمة", locale === "en" ? "Meaning" : "المعنى"]}
-                  rows={lesson.vocabulary.map((word) => [word.en, word.ar])}
-                />
-              </div>
-            </section>
-
-            <section className="rounded-2xl border border-line p-5">
-              <h2 className="text-sm font-bold text-primary-dark">
-                {t({ ar: "تقدّمك في المستوى", en: "Progress in this level" })}
-              </h2>
-              <div className="mt-3">
-                <ProgressBar value={lesson.level === "A1" ? 40 : lesson.level === "A2" ? 20 : 10} />
-              </div>
-              <div className="mt-4">
-                <ButtonLink href="/progress" variant="ghost">
-                  {t({ ar: "تفاصيل التقدّم", en: "Progress details" })}
-                </ButtonLink>
-              </div>
-            </section>
-
-            <Callout tone="warn" title={t({ ar: "لاحظت خطأ؟", en: "Spotted a mistake?" })}>
-              {t({
-                ar: "أبلغنا باسم الدرس ورقم السؤال، وسيراجع المختصون المحتوى.",
-                en: "Tell us the lesson name and question number, and a specialist will review the content.",
-              })}
-              <div className="mt-3">
-                <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">
-                  {t({ ar: "أبلغ عن خطأ", en: "Report it" })}
-                </Link>
-              </div>
-            </Callout>
-          </aside>
-        </div>
+        <details className="border border-rule bg-panel px-4 py-3">
+          <summary className="cursor-pointer text-[14px] font-medium">{t({ ar: "أبلغ عن خطأ في هذا الدرس", en: "Report a mistake in this lesson", fr: "Signaler une erreur dans cette leçon" })}</summary>
+          <form action={createReport} className="mt-4 grid gap-4 sm:max-w-xl">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="targetType" value="content" />
+            <input type="hidden" name="targetId" value={lesson.id} />
+            <input type="hidden" name="back" value={`/lessons/${lesson.slug}`} />
+            <Select
+              label={t({ ar: "السبب", en: "Reason", fr: "Motif" })}
+              name="reason"
+              options={[
+                { value: "error", label: t({ ar: "خطأ لغوي أو في الجواب", en: "Language or answer error", fr: "Erreur de langue ou de réponse" }) },
+                { value: "inappropriate", label: t({ ar: "محتوى غير لائق", en: "Inappropriate content", fr: "Contenu inapproprié" }) },
+                { value: "other", label: t({ ar: "سبب آخر", en: "Other", fr: "Autre" }) },
+              ]}
+            />
+            <TextArea label={t({ ar: "التفاصيل", en: "Details", fr: "Détails" })} name="details" rows={3} />
+            <div>
+              <Submit variant="dark" size="sm">
+                {t({ ar: "أرسل البلاغ", en: "Send report", fr: "Envoyer" })}
+              </Submit>
+            </div>
+          </form>
+        </details>
       </Page>
     </>
   );

@@ -1,91 +1,70 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ButtonLink, Callout, Page, PageHeader } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { Quiz, type QuizItem } from "@/components/learn/Quiz";
-import { lessons, pastMistakes } from "@/lib/content/learn";
+import { Link } from "@/i18n/navigation";
+import { Page, Section } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { PracticeList } from "@/components/learn/Exercises";
+import { getSession } from "@/lib/session";
 import { localize } from "@/lib/content/types";
+import { getLesson, lessons } from "@/lib/library";
+import { progressFor } from "@/lib/learn/data";
+import { safe } from "@/lib/db";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/practice">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/practice">): Promise<Metadata> {
   const { locale } = await params;
-  return { title: `${localize(locale)({ ar: "التمارين والاختبارات", en: "Exercises and quizzes" })} · I love English` };
+  return { title: localize(locale)({ ar: "التمارين", en: "Practice", fr: "Exercices" }) };
 }
 
-const rules: Record<string, { ar: string; en: string }> = {
-  "hello-my-name": {
-    ar: "مع الاسم المفرد نستخدم is: My name is Amina، وليس My name am.",
-    en: "With a singular name we use is: My name is Amina, not My name am.",
-  },
-  "at-the-market": {
-    ar: "للسؤال عن السعر نقول How much is this? وللعدد How many kilos?",
-    en: "For a price we ask How much is this? and for a count How many kilos?",
-  },
-  "a-visit-to-the-casbah": {
-    ar: "في الحديث عن الماضي نضيف ed للأفعال المنتظمة: visit ← visited.",
-    en: "For the past we add ed to regular verbs: visit becomes visited.",
-  },
-};
-
-export default async function PracticePage({ params }: PageProps<"/[locale]/practice">) {
+export default async function PracticePage({ params, searchParams }: PageProps<"/[locale]/practice">) {
   const { locale } = await params;
+  const sp = await searchParams;
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
-
-  const items: QuizItem[] = [
-    ...Object.values(lessons).map((lesson) => ({
-      question: t(lesson.practice.question),
-      options: lesson.practice.options,
-      answer: lesson.practice.answer,
-      explanation: t(rules[lesson.slug] ?? {
-        ar: "راجع الشرح في الدرس ثم أعد المحاولة.",
-        en: "Review the lesson explanation, then try again.",
-      }),
-    })),
-    ...pastMistakes.map((mistake) => ({
-      question: t({ ar: "اختر الجملة الصحيحة:", en: "Choose the correct sentence:" }),
-      options: [mistake.wrong, mistake.right],
-      answer: 1,
-      explanation: `${t({ ar: "الصيغة الصحيحة", en: "The correct form" })}: "${mistake.right}" — ${t(mistake.lesson)}.`,
-    })),
-  ];
+  const session = await getSession();
+  const progress = session ? await safe(() => progressFor(session.active.$id), []) : [];
+  const weakest = [...progress].filter((p) => p.status === "completed").sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0];
+  const chosen = getLesson(String(sp.lesson ?? "")) ?? (weakest ? getLesson(weakest.lessonId) : null) ?? lessons[0];
+  const items = [...chosen.practice, ...chosen.exitCheck];
 
   return (
     <>
-      <PageHeader
-        backLabel={nav("home")}
-        eyebrow={t({ ar: "تمارين قصيرة", en: "Short exercises" })}
-        title={t({ ar: "التمارين والاختبارات", en: "Exercises and quizzes" })}
-        subtitle={t({
-          ar: "ستة أسئلة من دروسك. تحقق من كل إجابة لترى التصحيح والشرح مباشرة، ثم أعد المحاولة.",
-          en: "Six questions from your lessons. Check each answer to see the correction and explanation, then try again.",
+      <HeroBanner
+        title={t({ ar: "التمارين", en: "Practice", fr: "Exercices" })}
+        description={t({
+          ar: "تمارين قصيرة مع تصحيح فوري. نقترح الدرس الذي كانت نتيجتك فيه الأضعف.",
+          en: "Short exercises with instant feedback. We suggest the lesson where your score was lowest.",
+          fr: "Des exercices courts corrigés immédiatement. Nous proposons la leçon où votre score était le plus faible.",
         })}
-      >
-        <ButtonLink href="/vocabulary" variant="secondary">
-          {t({ ar: "مراجعة المفردات", en: "Review vocabulary" })}
-        </ButtonLink>
-      </PageHeader>
-
-      <LearnNav />
-
+      />
+      <LearnShell active="/practice">
       <Page>
-        <Callout tone="info">
-          {t({
-            ar: "الشرح يظهر بعد كل إجابة، وليس في النهاية فقط، حتى تفهم الخطأ في وقته.",
-            en: "The explanation appears after each answer, not only at the end, so you understand the mistake right away.",
-          })}
-        </Callout>
-
-        <Quiz items={items} title={t({ ar: "تمرين اليوم", en: "Today's exercise" })} />
-
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/vocabulary">{t({ ar: "كلماتي وأخطائي", en: "My words and mistakes" })}</ButtonLink>
-          <ButtonLink href="/progress" variant="secondary">
-            {t({ ar: "عرض تقدّمي", en: "View progress" })}
-          </ButtonLink>
+        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <nav aria-label={t({ ar: "اختر درساً", en: "Choose a lesson", fr: "Choisir une leçon" })}>
+            <ul className="max-h-[70vh] divide-y divide-rule overflow-y-auto border border-rule text-[14px]">
+              {lessons.map((l) => (
+                <li key={l.id}>
+                  <Link
+                    href={`/practice?lesson=${l.id}`}
+                    aria-current={l.id === chosen.id ? "page" : undefined}
+                    className={`flex gap-2 px-3 py-2 ${l.id === chosen.id ? "bg-chrome text-white" : "bg-white hover:bg-panel"}`}
+                    lang="en"
+                  >
+                    <span className="w-8 shrink-0 text-[12px] opacity-70">{l.id}</span>
+                    <span className="truncate">{l.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Section
+            title={`${chosen.id} · ${chosen.title}`}
+            description={t({ ar: `${items.length} تمارين · المستوى ${chosen.cefr}`, en: `${items.length} exercises · level ${chosen.cefr}`, fr: `${items.length} exercices · niveau ${chosen.cefr}` })}
+            aside={<Link href={`/lessons/${chosen.slug}`} className="text-[14px] text-link hover:underline">{t({ ar: "افتح الدرس", en: "Open the lesson", fr: "Ouvrir la leçon" })}</Link>}
+          >
+            <PracticeList key={chosen.id} items={items} />
+          </Section>
         </div>
       </Page>
+      </LearnShell>
     </>
   );
 }

@@ -99,34 +99,67 @@ export const professions = {
   },
   tracks: [
     {
-      slug: "shopkeeper",
-      name: { ar: "بائع في محل", en: "Shopkeeper" },
+      slug: "souk-retail",
+      name: { ar: "بائع في السوق", en: "Selling at the souk" },
       sentence: "How many pieces do you need?",
       terms: ["price", "size", "change", "receipt", "discount"],
+      lessonIds: ["L09", "L02"],
     },
     {
-      slug: "taxi-driver",
-      name: { ar: "سائق تاكسي", en: "Taxi driver" },
+      slug: "taxi-transport",
+      name: { ar: "سائق تاكسي", en: "Taxi and transport" },
       sentence: "Where would you like to go?",
       terms: ["fare", "destination", "traffic", "stop", "meter"],
+      lessonIds: ["L06"],
     },
     {
-      slug: "carpenter",
-      name: { ar: "نجار", en: "Carpenter" },
-      sentence: "What size do you want the table?",
-      terms: ["wood", "measure", "screw", "shelf", "finish"],
+      slug: "auto-repair",
+      name: { ar: "ميكانيكي وحرفي", en: "Mechanic and trades" },
+      sentence: "The engine makes a strange noise.",
+      terms: ["engine", "brake", "oil", "spare part", "wrench"],
+      lessonIds: ["L16"],
     },
     {
-      slug: "cook",
-      name: { ar: "طباخ", en: "Cook" },
-      sentence: "This dish is ready to serve.",
-      terms: ["ingredients", "boil", "grill", "portion", "order"],
+      slug: "tourism-guide",
+      name: { ar: "مرشد سياحي", en: "Tour guide" },
+      sentence: "Welcome to Timgad.",
+      terms: ["ruins", "ticket", "guide", "century", "souvenir"],
+      lessonIds: ["L17"],
     },
     {
-      slug: "nurse",
-      name: { ar: "ممرض", en: "Nurse" },
+      slug: "healthcare",
+      name: { ar: "ممرض والصحة", en: "Healthcare" },
       sentence: "Where do you feel pain?",
       terms: ["symptom", "dose", "blood pressure", "appointment", "recovery"],
+      lessonIds: ["L18"],
+    },
+    {
+      slug: "call-center",
+      name: { ar: "خدمة الزبائن", en: "Call center" },
+      sentence: "Thank you for calling, how can I help?",
+      terms: ["hold", "line", "account", "request", "refund"],
+      lessonIds: ["L19"],
+    },
+    {
+      slug: "export-artisan",
+      name: { ar: "التصدير والحرف", en: "Export and crafts" },
+      sentence: "I can offer a better price for a large order.",
+      terms: ["quote", "order", "shipping", "sample", "invoice"],
+      lessonIds: ["L20"],
+    },
+    {
+      slug: "job-interview",
+      name: { ar: "مقابلة عمل", en: "Job interview" },
+      sentence: "Tell me about yourself.",
+      terms: ["CV", "experience", "salary", "skill", "interview"],
+      lessonIds: ["L21"],
+    },
+    {
+      slug: "freelance",
+      name: { ar: "العمل الحر", en: "Freelance" },
+      sentence: "I can deliver the project by Friday.",
+      terms: ["proposal", "deadline", "client", "invoice", "portfolio"],
+      lessonIds: ["L22"],
     },
   ],
   structureTitle: { ar: "بنية كل مسار", en: "How each track is built" },
@@ -147,7 +180,7 @@ export const pricing = {
     {
       slug: "trial",
       name: { ar: "التجربة المجانية", en: "Free trial" },
-      price: { ar: "٠ دج", en: "0 DZD" },
+      priceDzd: 0,
       period: { ar: "بدون التزام", en: "No commitment" },
       features: [
         { ar: "اختبار تحديد المستوى.", en: "The placement test." },
@@ -160,7 +193,7 @@ export const pricing = {
     {
       slug: "basic",
       name: { ar: "الاشتراك الأساسي", en: "Basic subscription" },
-      price: { ar: "يُحدد لاحقاً", en: "To be set" },
+      priceDzd: 1500,
       period: { ar: "شهرياً", en: "per month" },
       features: [
         { ar: "كل الدروس والتمارين.", en: "All lessons and exercises." },
@@ -173,7 +206,7 @@ export const pricing = {
     {
       slug: "advanced",
       name: { ar: "الاشتراك المتقدم", en: "Advanced subscription" },
-      price: { ar: "يُحدد لاحقاً", en: "To be set" },
+      priceDzd: 3000,
       period: { ar: "شهرياً", en: "per month" },
       features: [
         { ar: "كل ميزات الأساسي.", en: "Everything in Basic." },
@@ -426,3 +459,10 @@ export const privacy = {
     },
   ],
 };
+
+export const references = [
+  { name: "Cambridge Dictionary", kind: { ar: "قاموس", en: "Dictionary" }, note: { ar: "معنى الكلمة بأمثلة ونطق.", en: "Meaning with examples and pronunciation." }, href: "https://dictionary.cambridge.org" },
+  { name: "Oxford Learner's Dictionaries", kind: { ar: "قاموس", en: "Dictionary" }, note: { ar: "تعريفات مبسطة للمتعلمين.", en: "Simplified definitions for learners." }, href: "https://www.oxfordlearnersdictionaries.com" },
+  { name: "CEFR", kind: { ar: "إطار مرجعي", en: "Reference framework" }, note: { ar: "مستويات A1 إلى C2 المعتمدة أوروبياً.", en: "The A1 to C2 levels used across Europe." }, href: "https://www.coe.int/en/web/common-european-framework-reference-languages" },
+  { name: "British Council LearnEnglish", kind: { ar: "مصدر تعليمي", en: "Learning resource" }, note: { ar: "دروس وتمارين مجانية.", en: "Free lessons and exercises." }, href: "https://learnenglish.britishcouncil.org" },
+];

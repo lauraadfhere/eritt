@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink, Callout, Page, PageHeader } from "@/components/ui";
-import { ContactForm } from "@/components/forms/ContactForm";
+import { TicketForm } from "@/components/forms/TicketForm";
 import { contact } from "@/lib/content/public";
 import { localize, pick } from "@/lib/content/types";
 
@@ -12,8 +12,12 @@ export async function generateMetadata({
   return { title: `${pick(locale, contact.title)} · I love English` };
 }
 
-export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
+export default async function ContactPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/contact">) {
   const { locale } = await params;
+  const { sent } = await searchParams;
   const t = localize(locale);
   const nav = await getTranslations({ locale, namespace: "Nav" });
 
@@ -74,8 +78,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 en: "For an account or payment issue, include the email you registered with. For a lesson report, include the lesson name and question number.",
               })}
             </Callout>
-            <ButtonLink href="/help" variant="secondary">
-              {t({ ar: "مركز المساعدة", en: "Help centre" })}
+            <ButtonLink href="/how-it-works" variant="secondary">
+              {t({ ar: "كيف تعمل المنصة", en: "How it works" })}
             </ButtonLink>
           </aside>
         </div>
@@ -84,7 +88,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <h2 className="text-xl font-bold text-primary-dark">{t(contact.formTitle)}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{t(contact.formIntro)}</p>
           <div className="mt-6">
-            <ContactForm to={contact.email} />
+            <TicketForm locale={locale} back="/contact" sent={sent === "1"} />
           </div>
         </section>
       </Page>

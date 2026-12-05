@@ -1,27 +1,48 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ButtonLink, Callout, DataTable, Page, PageHeader } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { trackDetails, trackStructure } from "@/lib/content/learn";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { professions } from "@/lib/content/public";
+import { lessonById, type Lesson } from "@/lib/library";
 import { localize, pick } from "@/lib/content/types";
+
+type Track = (typeof professions.tracks)[number];
+
+function findTrack(slug: string): Track | undefined {
+  return professions.tracks.find((t) => t.slug === slug);
+}
+
+function trackLessons(track: Track): Lesson[] {
+  return track.lessonIds
+    .map((id) => lessonById(id))
+    .filter((l): l is Lesson => Boolean(l));
+}
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/tracks/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
-  const track = trackDetails[slug];
+  const track = findTrack(slug);
   return { title: `${track ? pick(locale, track.name) : slug} · I love English` };
 }
 
 export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/[slug]">) {
   const { locale, slug } = await params;
-  const track = trackDetails[slug];
+  const track = findTrack(slug);
   if (!track) notFound();
 
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
+  const trackLessonList = trackLessons(track);
+
+  const vocab = new Map<string, { en: string; ar: string; fr: string }>();
+  const sentences: string[] = [];
+  for (const lesson of trackLessonList) {
+    for (const row of lesson.vocabulary) if (!vocab.has(row.en)) vocab.set(row.en, row);
+    for (const item of lesson.practice) if (sentences.length < 8) sentences.push(item.prompt);
+  }
+  const vocabulary = [...vocab.values()].slice(0, 24);
+  const dialogue = trackLessonList.flatMap((l) => l.dialogue).slice(0, 12);
 
   return (
     <>
@@ -30,7 +51,10 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/
         backHref="/professions"
         eyebrow={t({ ar: "مسار مهني", en: "Professional track" })}
         title={t(track.name)}
-        subtitle={t(track.roles)}
+        subtitle={t({
+          ar: "مصطلحات وجمل من دروس المنصة الحقيقية، ثم محادثة عمل محاكاة.",
+          en: "Terms and sentences from the platform's real lessons, then a simulated work conversation.",
+        })}
       >
         <ButtonLink href="/ai-practice">{t({ ar: "جرّب المحادثة", en: "Try the conversation" })}</ButtonLink>
         <ButtonLink href="/professions" variant="secondary">
@@ -38,7 +62,7 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/
         </ButtonLink>
       </PageHeader>
 
-      <LearnNav />
+      <LearnShell>
 
       <Page>
         <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
@@ -49,63 +73,77 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/
               </h2>
               <p className="mt-2 text-sm text-muted">
                 {t({
-                  ar: "المصطلحات التي تتكرر في يوم العمل، بالعربية والإنجليزية.",
-                  en: "The terms that come up in a working day, in Arabic and English.",
+                  ar: "المصطلحات التي تتكرر في يوم العمل، بالإنجليزية والعربية والفرنسية.",
+                  en: "The terms that come up in a working day, in English, Arabic and French.",
                 })}
               </p>
               <div className="mt-4" dir="ltr">
                 <DataTable
-                  columns={[locale === "en" ? "English" : "الإنجليزية", locale === "en" ? "Arabic" : "العربية"]}
-                  rows={track.terms.map((term) => [term.en, term.ar])}
+                  columns={["English", "العربية", "Français"]}
+                  rows={vocabulary.map((term) => [term.en, term.ar, term.fr])}
                 />
               </div>
             </section>
 
-            <section>
-              <h2 className="text-xl font-bold text-primary-dark">
-                {t({ ar: "جمل شائعة", en: "Common sentences" })}
-              </h2>
-              <ul className="mt-3 space-y-2" dir="ltr">
-                {track.sentences.map((sentence) => (
-                  <li key={sentence} className="rounded-xl border border-line px-4 py-3 text-sm font-medium">
-                    {sentence}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {sentences.length > 0 && (
+              <section>
+                <h2 className="text-xl font-bold text-primary-dark">
+                  {t({ ar: "جمل شائعة", en: "Common sentences" })}
+                </h2>
+                <ul className="mt-3 space-y-2" dir="ltr">
+                  {sentences.map((sentence) => (
+                    <li key={sentence} className="rounded-xl border border-line px-4 py-3 text-sm font-medium">
+                      {sentence}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-            <section>
-              <h2 className="text-xl font-bold text-primary-dark">
-                {t({ ar: "محادثة عمل محاكاة", en: "A simulated work conversation" })}
-              </h2>
-              <div className="mt-3 space-y-3">
-                {track.dialogue.map((line, index) => (
-                  <div
-                    key={`${line.line}-${index}`}
-                    className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
-                      index % 2 === 0 ? "bg-panel" : "ms-auto bg-primary/10"
-                    }`}
-                  >
-                    <p className="text-xs font-bold text-teal">{t(line.speaker)}</p>
-                    <p className="mt-1" dir="ltr">{line.line}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {dialogue.length > 0 && (
+              <section>
+                <h2 className="text-xl font-bold text-primary-dark">
+                  {t({ ar: "محادثة عمل محاكاة", en: "A simulated work conversation" })}
+                </h2>
+                <div className="mt-3 space-y-3">
+                  {dialogue.map((line, index) => (
+                    <div
+                      key={`${line.line}-${index}`}
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
+                        index % 2 === 0 ? "bg-panel" : "ms-auto bg-primary/10"
+                      }`}
+                    >
+                      <p className="text-xs font-bold text-teal">{line.speaker}</p>
+                      <p className="mt-1" dir="ltr">{line.line}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           <aside className="space-y-5">
             <section className="rounded-2xl border border-line p-5">
               <h2 className="text-sm font-bold text-primary-dark">
-                {t({ ar: "كيف يُبنى المسار", en: "How the track is built" })}
+                {t({ ar: "دروس هذا المسار", en: "Lessons in this track" })}
               </h2>
               <ol className="mt-3 space-y-3 text-sm">
-                {trackStructure.map((step, index) => (
-                  <li key={step.en} className="flex gap-3">
+                {trackLessonList.map((lesson, index) => (
+                  <li key={lesson.id} className="flex gap-3">
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                       {index + 1}
                     </span>
-                    <span>{t(step)}</span>
+                    <span>
+                      <Link
+                        href={`/lessons/${lesson.slug}`}
+                        className="font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {lesson.title}
+                      </Link>
+                      <span className="mt-0.5 block text-xs text-muted">
+                        {lesson.cefr} · {lesson.duration}
+                      </span>
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -113,8 +151,8 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/
 
             <Callout tone="info" title={t({ ar: "تدريب على النطق", en: "Speaking practice" })}>
               {t({
-                ar: "المحادثة في هذه النسخة تجريبية بنصوص ثابتة، لكنها تدرّبك على ترتيب الجمل قبل ربط خدمة المحادثة.",
-                en: "The conversation in this version is a fixed-text demo, but it trains you to order sentences before the live service is connected.",
+                ar: "افتح الدرس الكامل للتدرب على النطق والاستماع والكتابة مع التصحيح الفوري.",
+                en: "Open the full lesson to practise speaking, listening and writing with instant correction.",
               })}
             </Callout>
 
@@ -130,6 +168,11 @@ export default async function TrackPage({ params }: PageProps<"/[locale]/tracks/
           </aside>
         </div>
       </Page>
+      </LearnShell>
     </>
   );
+}
+
+export function generateStaticParams() {
+  return professions.tracks.map((t) => ({ slug: t.slug }));
 }

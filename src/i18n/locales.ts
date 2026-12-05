@@ -28,5 +28,6 @@ export function localizedPath(locale: Locale, pathname: string): string {
 
 export const localeNames: Record<Locale, string> = {
   ar: "العربية",
+  fr: "Français",
   en: "English",
 };

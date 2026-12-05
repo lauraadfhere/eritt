@@ -8,11 +8,14 @@ import {
   SESSION_COOKIE,
   createAdminClient,
   createPasswordSession,
+  createSessionClient,
 } from "@/lib/appwrite/server";
+import { ACTIVE_PROFILE_COOKIE } from "@/lib/session";
+import { ROLES, isRole } from "@/lib/rbac";
 import type { AuthState } from "./types";
 
-// Public sign-up always creates a learner. Staff labels are granted only by admins.
-const LEARNER_LABEL = "learner";
+// Public sign-up offers only self-service roles; staff labels come from admins.
+const SELF_SERVICE_LABELS = new Set(["learner", "parent"]);
 
 function safeLocale(value: FormDataEntryValue | null) {
   return routing.locales.includes(value as (typeof routing.locales)[number])
@@ -39,6 +42,27 @@ async function storeSession(secret: string, expire: string) {
   });
 }
 
+// Optional post-auth destination — only clean internal app paths, never the
+// auth pages themselves (avoids loops and open redirects).
+function safeNext(value: FormDataEntryValue | null): string | null {
+  const s = String(value ?? "").trim();
+  return /^\/(?!\/)[\w\-/]*$/.test(s) && !s.startsWith("/login") && !s.startsWith("/register") ? s : null;
+}
+
+// Picks the smartest landing spot: an explicit `next` path first, else the
+// highest-privilege role's home (admin → /admin, teacher → /teach, …).
+async function postLoginPath(userId: string, next: string | null): Promise<string> {
+  if (next) return next;
+  try {
+    const account = await createAdminClient().users.get({ userId });
+    const roles = (account.labels ?? []).filter(isRole);
+    const primary = [...roles].sort((a, b) => Number(ROLES[b].staff) - Number(ROLES[a].staff))[0];
+    return ROLES[primary ?? "learner"].home;
+  } catch {
+    return "/dashboard";
+  }
+}
+
 export async function loginAction(
   _prev: AuthState,
   formData: FormData,
@@ -57,7 +81,7 @@ export async function loginAction(
   }
 
   await storeSession(session.secret, session.expire);
-  redirect(`/${locale}`);
+  redirect(`/${locale}${await postLoginPath(session.userId, safeNext(formData.get("next")))}`);
 }
 
 export async function registerAction(
@@ -67,6 +91,8 @@ export async function registerAction(
   const { locale, name, email, password } = readFields(formData);
   if (!email || !password) return { error: "missing" };
   if (password.length < 8 || !email.includes("@")) return { error: "invalid" };
+  const requestedRole = String(formData.get("role") ?? "learner");
+  const role = SELF_SERVICE_LABELS.has(requestedRole) ? requestedRole : "learner";
 
   if (!process.env.APPWRITE_API_KEY) {
     // Server key missing: do not crash the action with a 500 on sign-up.
@@ -83,7 +109,18 @@ export async function registerAction(
       password,
       name || undefined,
     );
-    await users.updateLabels(user.$id, [LEARNER_LABEL]);
+    await users.updateLabels(user.$id, [role]);
+    // Confirmation email — fires when SMTP is configured; never blocks sign-up.
+    try {
+      const { createEmailToken } = await import("@/lib/email/verify");
+      const { signupConfirmEmail } = await import("@/lib/email/templates");
+      const { sendEmail } = await import("@/lib/email/send");
+      const token = await createEmailToken(user.$id, email, "signup_confirm");
+      const mail = signupConfirmEmail(email, name, token, locale);
+      await sendEmail({ to: mail.to, subject: mail.subject, html: mail.html, text: mail.text });
+    } catch (e) {
+      console.error("[auth] confirmation email failed:", e);
+    }
   } catch (error) {
     if (error instanceof AppwriteException && error.code === 409) {
       return { error: "exists" };
@@ -98,5 +135,19 @@ export async function registerAction(
     // The account exists; send the user to sign in.
     redirect(`/${locale}/login`);
   }
+  redirect(`/${locale}${role === "parent" ? "/parent" : "/dashboard"}`);
+}
+
+export async function logoutAction(formData: FormData) {
+  const locale = safeLocale(formData.get("locale"));
+  const client = await createSessionClient();
+  try {
+    await client?.account.deleteSession({ sessionId: "current" });
+  } catch {
+    // The session may already be gone; clearing the cookie is enough.
+  }
+  const jar = await cookies();
+  jar.delete(SESSION_COOKIE);
+  jar.delete(ACTIVE_PROFILE_COOKIE);
   redirect(`/${locale}`);
 }

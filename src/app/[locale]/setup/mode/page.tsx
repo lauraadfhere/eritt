@@ -1,94 +1,60 @@
 import type { Metadata } from "next";
-import { Callout, Page, PageHeader } from "@/components/ui";
-import { modes } from "@/lib/content/learn";
-import { readProfile } from "@/lib/learner/profile";
-import { saveModeAction } from "@/lib/learner/actions";
+import { Callout, Page, PageHeader, Select, Submit } from "@/components/ui";
+import { SetupSteps } from "@/components/learn/SetupSteps";
+import { MODES } from "@/lib/learn/taxonomy";
+import { saveMode } from "@/lib/actions/learn";
+import { readGuestProfile } from "@/lib/learner/profile";
+import { getSession } from "@/lib/session";
 import { localize } from "@/lib/content/types";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/setup/mode">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/setup/mode">): Promise<Metadata> {
   const { locale } = await params;
-  const t = localize(locale);
-  return { title: `${t({ ar: "طريقة التعلم", en: "Learning mode" })} · I love English` };
+  return { title: localize(locale)({ ar: "طريقة التعلّم", en: "Learning mode", fr: "Mode d'apprentissage" }) };
 }
 
-export default async function ModePage({
-  params,
-  searchParams,
-}: PageProps<"/[locale]/setup/mode">) {
+export default async function ModePage({ params, searchParams }: PageProps<"/[locale]/setup/mode">) {
   const { locale } = await params;
-  const query = await searchParams;
+  const sp = await searchParams;
   const t = localize(locale);
-  const profile = await readProfile();
-  const current = profile.mode;
+  const session = await getSession();
+  const current = session?.active.mode ?? (await readGuestProfile()).mode;
 
   return (
     <>
       <PageHeader
-        backLabel={t({ ar: "نتيجة تحديد المستوى", en: "Placement result" })}
+        title={t({ ar: "كيف تريد أن تتعلّم؟", en: "How do you want to learn?", fr: "Comment voulez-vous apprendre ?" })}
+        subtitle={t({ ar: "تغيّر الطريقة طول الدروس وإيقاعها والتذكيرات. يمكنك تغييرها في أي وقت من ملفك.", en: "The mode changes lesson length, pace and reminders. You can change it any time in your profile.", fr: "Le mode change la durée, le rythme et les rappels. Modifiable à tout moment." })}
         backHref="/setup/result"
-        eyebrow={t({ ar: "الخطوة ٣ من ٣", en: "Step 3 of 3" })}
-        title={t({ ar: "كيف تحب أن تتعلم؟", en: "How do you like to learn?" })}
-        subtitle={t({
-          ar: "اختر الطريقة التي تناسب وقتك. يمكنك تغييرها في أي وقت من الإعدادات، دون أن تفقد تقدّمك.",
-          en: "Pick the approach that fits your time. You can change it any time in settings without losing progress.",
-        })}
+        backLabel={t({ ar: "النتيجة", en: "Result", fr: "Résultat" })}
       />
-
-      <Page>
-        {query.error === "missing" && (
-          <Callout tone="warn">
-            {t({ ar: "اختر طريقة واحدة قبل المتابعة.", en: "Choose one mode before continuing." })}
-          </Callout>
-        )}
-
-        {current && (
-          <Callout tone="info">
-            {t({ ar: "طريقتك الحالية:", en: "Your current mode:" })}{" "}
-            <strong>{t(modes.find((mode) => mode.slug === current)?.name ?? modes[0].name)}</strong>
-          </Callout>
-        )}
-
-        <form action={saveModeAction} className="space-y-6">
+      <Page narrow>
+        <SetupSteps current={3} />
+        {sp.error === "missing" && <Callout tone="warn">{t({ ar: "اختر طريقة للمتابعة.", en: "Choose a mode to continue.", fr: "Choisissez un mode." })}</Callout>}
+        <form action={saveMode} className="space-y-6">
           <input type="hidden" name="locale" value={locale} />
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {modes.map((mode) => (
-              <label
-                key={mode.slug}
-                className="flex cursor-pointer flex-col rounded-2xl border border-line bg-white p-5 transition hover:border-primary/50 has-checked:border-primary has-checked:ring-2 has-checked:ring-primary/20"
-              >
-                <span className="flex items-center justify-between gap-3">
-                  <span className="text-base font-bold text-primary-dark">{t(mode.name)}</span>
-                  <input
-                    type="radio"
-                    name="mode"
-                    value={mode.slug}
-                    defaultChecked={(current ?? "regular") === mode.slug}
-                    required
-                    className="accent-primary"
-                  />
-                </span>
-                <span className="mt-2 text-sm leading-relaxed text-muted">{t(mode.body)}</span>
-                <span className="mt-4 inline-flex w-fit rounded-full bg-panel px-2.5 py-1 text-xs font-semibold text-teal">
-                  {t(mode.minutes)}
+          <fieldset className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
+            <legend className="sr-only">{t({ ar: "طريقة التعلّم", en: "Learning mode", fr: "Mode" })}</legend>
+            {MODES.map((m) => (
+              <label key={m.slug} className="flex cursor-pointer gap-3 bg-white p-4 hover:bg-panel has-checked:bg-brand-soft">
+                <input type="radio" name="mode" value={m.slug} defaultChecked={current === m.slug} required className="mt-1 size-4 accent-[var(--color-brand)]" />
+                <span>
+                  <span className="block text-[15px] font-semibold">{t(m.name)}</span>
+                  <span className="mt-1 block text-[13px] text-muted">{t(m.body)}</span>
                 </span>
               </label>
             ))}
+          </fieldset>
+          <div className="max-w-xs">
+            <Select
+              label={t({ ar: "هدفك اليومي", en: "Daily goal", fr: "Objectif quotidien" })}
+              name="minutes"
+              defaultValue="10"
+              options={[5, 10, 15, 20, 30, 45].map((m) => ({ value: String(m), label: t({ ar: `${m} دقيقة`, en: `${m} minutes`, fr: `${m} minutes` }) }))}
+            />
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              className="rounded-full bg-primary px-7 py-3 text-sm font-bold text-white transition hover:bg-primary-dark"
-            >
-              {t({ ar: "ابدأ التعلم", en: "Start learning" })}
-            </button>
-            <span className="text-xs text-muted">
-              {t({ ar: "ستنتقل إلى لوحة المتعلم.", en: "You will go to the learner dashboard." })}
-            </span>
-          </div>
+          <Submit>
+            {session ? t({ ar: "احفظ وافتح لوحتي", en: "Save and open my dashboard", fr: "Enregistrer et ouvrir mon tableau de bord" }) : t({ ar: "احفظ وأنشئ حسابي", en: "Save and create my account", fr: "Enregistrer et créer mon compte" })}
+          </Submit>
         </form>
       </Page>
     </>

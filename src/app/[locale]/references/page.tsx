@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Callout, Card, CardGrid, Page, PageHeader } from "@/components/ui";
-import { LearnNav } from "@/components/learn/LearnNav";
-import { references } from "@/lib/content/learn";
+import { LearnShell } from "@/components/learn/LearnShell";
+import { references } from "@/lib/content/public";
 import { localize } from "@/lib/content/types";
 
 export async function generateMetadata({
@@ -29,7 +29,7 @@ export default async function ReferencesPage({ params }: PageProps<"/[locale]/re
         })}
       />
 
-      <LearnNav />
+      <LearnShell>
 
       <Page>
         <CardGrid cols={2}>
@@ -59,6 +59,7 @@ export default async function ReferencesPage({ params }: PageProps<"/[locale]/re
           })}
         </Callout>
       </Page>
+      </LearnShell>
     </>
   );
 }

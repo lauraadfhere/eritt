@@ -157,7 +157,13 @@
         "f3": "Exam preparation and intensive programmes",
         "cta": "Request tailored training"
       }
-    }
+    },
+    "heroLead": "Learn English,",
+    "heroWord1": "step by step.",
+    "heroWord2": "for school.",
+    "heroWord3": "for work.",
+    "heroWord4": "for travel.",
+    "heroWord5": "for real life."
   },
   "NotFound": {
     "title": "Page not found",
@@ -211,9 +217,24 @@
         "title": "A Fast, Accurate and Effective Platform",
         "summary": "Learners easily reach what they need, receive correct content and see real progress.",
         "sections": [
-          { "heading": "Speed", "items": ["Light pages that work well on phones and weak internet connections"] },
-          { "heading": "Accuracy", "items": ["Content reviewed by language specialists"] },
-          { "heading": "Effectiveness", "items": ["Short tests and continuous progress tracking"] }
+          {
+            "heading": "Speed",
+            "items": [
+              "Light pages that work well on phones and weak internet connections"
+            ]
+          },
+          {
+            "heading": "Accuracy",
+            "items": [
+              "Content reviewed by language specialists"
+            ]
+          },
+          {
+            "heading": "Effectiveness",
+            "items": [
+              "Short tests and continuous progress tracking"
+            ]
+          }
         ],
         "note": "These ideas are suggestions for discussion, not final decisions."
       },
@@ -221,10 +242,30 @@
         "title": "For All Groups, with a Choice of Learning Mode",
         "summary": "People do not all learn the same way, so each person chooses what suits their goal and available time.",
         "sections": [
-          { "heading": "Quick mode", "items": ["Short lessons for people with limited time"] },
-          { "heading": "Regular mode", "items": ["A step-by-step program from one level to the next"] },
-          { "heading": "Conversation mode", "items": ["A focus on pronunciation and speaking"] },
-          { "heading": "Professional mode", "items": ["Language related to the learner's field of work"] }
+          {
+            "heading": "Quick mode",
+            "items": [
+              "Short lessons for people with limited time"
+            ]
+          },
+          {
+            "heading": "Regular mode",
+            "items": [
+              "A step-by-step program from one level to the next"
+            ]
+          },
+          {
+            "heading": "Conversation mode",
+            "items": [
+              "A focus on pronunciation and speaking"
+            ]
+          },
+          {
+            "heading": "Professional mode",
+            "items": [
+              "Language related to the learner's field of work"
+            ]
+          }
         ],
         "note": "These ideas are suggestions for discussion, not final decisions."
       },
@@ -232,10 +273,30 @@
         "title": "Adapted to Age Stages",
         "summary": "What suits a child may not suit a student or an adult, so lessons are planned for each stage.",
         "sections": [
-          { "heading": "Children", "items": ["Pictures, games, educational songs and simple sentences"] },
-          { "heading": "Teenagers", "items": ["Study and daily-life situations, with interactive challenges"] },
-          { "heading": "Adults", "items": ["Practical conversations about work and travel"] },
-          { "heading": "Older adults", "items": ["A relaxed pace, clear text and plenty of repetition"] }
+          {
+            "heading": "Children",
+            "items": [
+              "Pictures, games, educational songs and simple sentences"
+            ]
+          },
+          {
+            "heading": "Teenagers",
+            "items": [
+              "Study and daily-life situations, with interactive challenges"
+            ]
+          },
+          {
+            "heading": "Adults",
+            "items": [
+              "Practical conversations about work and travel"
+            ]
+          },
+          {
+            "heading": "Older adults",
+            "items": [
+              "A relaxed pace, clear text and plenty of repetition"
+            ]
+          }
         ],
         "note": "Age alone is not enough, since an adult may be a complete beginner. A placement test at the start is recommended."
       },
@@ -243,9 +304,24 @@
         "title": "Examples from Algerian Life",
         "summary": "People learn from situations they know and live, which makes English easier to understand, remember and use.",
         "sections": [
-          { "heading": "Visiting the Casbah", "items": ["We are visiting the Casbah of Algiers."] },
-          { "heading": "Food", "items": ["My mother makes delicious couscous."] },
-          { "heading": "Travelling within the country", "items": ["I am taking the train from Algiers to Oran."] }
+          {
+            "heading": "Visiting the Casbah",
+            "items": [
+              "We are visiting the Casbah of Algiers."
+            ]
+          },
+          {
+            "heading": "Food",
+            "items": [
+              "My mother makes delicious couscous."
+            ]
+          },
+          {
+            "heading": "Travelling within the country",
+            "items": [
+              "I am taking the train from Algiers to Oran."
+            ]
+          }
         ],
         "note": "These examples are suggestions for discussion, not final decisions."
       },
@@ -253,12 +329,42 @@
         "title": "A Track for Professionals and Craftspeople",
         "summary": "Learners first study the English they need in their work.",
         "sections": [
-          { "heading": "Shopkeeper", "items": ["How many pieces do you need?"] },
-          { "heading": "Taxi driver", "items": ["Where would you like to go?"] },
-          { "heading": "Carpenter", "items": ["What size do you want the table?"] },
-          { "heading": "Cook", "items": ["This dish is ready to serve."] },
-          { "heading": "Nurse", "items": ["Where do you feel pain?"] },
-          { "heading": "Structure of each track", "items": ["Key terms, then common sentences, then a simulated conversation with a customer or colleague"] }
+          {
+            "heading": "Shopkeeper",
+            "items": [
+              "How many pieces do you need?"
+            ]
+          },
+          {
+            "heading": "Taxi driver",
+            "items": [
+              "Where would you like to go?"
+            ]
+          },
+          {
+            "heading": "Carpenter",
+            "items": [
+              "What size do you want the table?"
+            ]
+          },
+          {
+            "heading": "Cook",
+            "items": [
+              "This dish is ready to serve."
+            ]
+          },
+          {
+            "heading": "Nurse",
+            "items": [
+              "Where do you feel pain?"
+            ]
+          },
+          {
+            "heading": "Structure of each track",
+            "items": [
+              "Key terms, then common sentences, then a simulated conversation with a customer or colleague"
+            ]
+          }
         ],
         "note": "These examples are suggestions for discussion, not final decisions."
       },
@@ -266,8 +372,20 @@
         "title": "AI Combined with Other References",
         "summary": "AI helps personalize learning, but it is not the only source.",
         "sections": [
-          { "heading": "Role of AI", "items": ["Conversation practice", "Correcting and explaining mistakes", "Recommending lessons and reviews based on the learner's level"] },
-          { "heading": "Role of other references", "items": ["Trusted dictionaries, reliable curricula and textbooks (respecting their usage rights), and the Common European Framework of Reference for Languages (CEFR), with levels from A1 to C2"] }
+          {
+            "heading": "Role of AI",
+            "items": [
+              "Conversation practice",
+              "Correcting and explaining mistakes",
+              "Recommending lessons and reviews based on the learner's level"
+            ]
+          },
+          {
+            "heading": "Role of other references",
+            "items": [
+              "Trusted dictionaries, reliable curricula and textbooks (respecting their usage rights), and the Common European Framework of Reference for Languages (CEFR), with levels from A1 to C2"
+            ]
+          }
         ],
         "note": "AI can make mistakes, so content should be reviewed and learners should be able to report errors."
       },
@@ -275,9 +393,24 @@
         "title": "A Gradual Approach with Customers and a Suitable Price",
         "summary": "Users move step by step from trying the platform to subscribing, at a price they can afford.",
         "sections": [
-          { "heading": "Free trial", "items": ["A placement test and a few lessons"] },
-          { "heading": "Basic subscription", "items": ["Lessons and exercises"] },
-          { "heading": "Advanced subscription", "items": ["Extra features, such as more conversation practice"] }
+          {
+            "heading": "Free trial",
+            "items": [
+              "A placement test and a few lessons"
+            ]
+          },
+          {
+            "heading": "Basic subscription",
+            "items": [
+              "Lessons and exercises"
+            ]
+          },
+          {
+            "heading": "Advanced subscription",
+            "items": [
+              "Extra features, such as more conversation practice"
+            ]
+          }
         ],
         "note": "Prices should be set after studying what the target groups can afford and calculating costs, especially the cost of using AI."
       }
@@ -338,6 +471,14 @@
     "errorInvalid": "Enter a valid email and a password of at least 8 characters.",
     "errorCredentials": "The email or password is incorrect.",
     "errorExists": "An account with this email already exists.",
-    "errorServer": "Something went wrong. Please try again."
+    "errorServer": "Something went wrong. Please try again.",
+    "demoTitle": "Demo accounts",
+    "demoPassword": "Password",
+    "roleLabel": "I am signing up as",
+    "roleLearner": "Learner",
+    "roleLearnerBody": "I learn English for myself: lessons, review and certificates.",
+    "roleParent": "Parent",
+    "roleParentBody": "I manage my children's profiles and follow their progress.",
+    "roleNote": "Teacher or content team? Create an account, then apply for the role from your profile page."
   }
 }

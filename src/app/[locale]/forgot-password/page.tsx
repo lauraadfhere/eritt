@@ -38,7 +38,7 @@ export default async function ForgotPasswordPage({
           {nav("login")}
         </Link>
         {" · "}
-        <Link href="/help" className="font-semibold text-primary">
+        <Link href="/contact" className="font-semibold text-primary">
           {t({ ar: "تحتاج مساعدة؟", en: "Need help?" })}
         </Link>
       </p>

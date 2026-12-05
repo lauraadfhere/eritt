@@ -1,208 +1,100 @@
-'use client';
+import type { Metadata } from "next";
+import { Link } from "@/i18n/navigation";
+import { DataTable, Page, Panel, StatGrid } from "@/components/ui";
+import { HeroBanner } from "@/components/shell/HeroBanner";
+import { AreaNav } from "@/components/roles/AreaNav";
+import { requirePermission } from "@/lib/session";
+import { localize } from "@/lib/content/types";
+import { lessons } from "@/lib/library";
+import { Query, count, list } from "@/lib/db";
+import { createAdminClient } from "@/lib/appwrite/server";
+import { daysAgoIso } from "@/lib/time";
+import type { AuditLog, LessonProgress } from "@/lib/types";
 
-import { useCallback, useEffect, useState } from 'react';
-import { ArrowRight, Loader2, MessageSquare, Plus, Pencil, Trash2, ExternalLink } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
-import { AdminPanelHeader } from '@/components/admin/AdminRefreshButton';
-import { useAuth } from '@/components/auth/AuthProvider';
-import { deleteBlogPost, getAllAdminPosts, type AdminPost } from '@/lib/blog/admin';
-import { getAllComments } from '@/lib/blog/comments';
+export async function generateMetadata({ params }: PageProps<"/[locale]/admin">): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: localize(locale)({ ar: "الإدارة", en: "Administration", fr: "Administration" }) };
+}
 
-type CommentTally = { total: number; hidden: number };
+export default async function AdminPage({ params }: PageProps<"/[locale]/admin">) {
+  const { locale } = await params;
+  const t = localize(locale);
+  await requirePermission("analytics.agg");
+  const weekAgo = daysAgoIso(7);
+  const { users } = createAdminClient();
+  const [userList, completions, activeLearners, openTickets, openReports, pendingRoles, pendingDsr, reviewQueue, certs, flaggedAi, recent] = await Promise.all([
+    users.list({ queries: [Query.limit(1)] }),
+    count("lesson_progress", [Query.equal("status", "completed")]),
+    count("profiles", [Query.greaterThan("lastActiveAt", weekAgo)]),
+    count("tickets", [Query.notEqual("status", "resolved")]),
+    count("reports", [Query.equal("status", ["open", "escalated"])]),
+    count("role_requests", [Query.equal("status", "pending")]),
+    count("data_requests", [Query.equal("status", "pending")]),
+    count("content_items", [Query.equal("status", "in_review")]),
+    count("certificates", [Query.equal("status", "valid")]),
+    count("ai_logs", [Query.equal("flagged", true)]),
+    list<AuditLog>("audit_logs", [Query.orderDesc("$createdAt"), Query.limit(12)]),
+  ]);
+  const progress = await list<LessonProgress>("lesson_progress", [Query.equal("status", "completed"), Query.orderDesc("completedAt"), Query.limit(500)]);
+  const byLesson = lessons
+    .map((l) => {
+      const rows = progress.filter((p) => p.lessonId === l.id);
+      return { l, n: rows.length, avg: rows.length ? Math.round((rows.reduce((a, p) => a + (p.score ?? 0), 0) / rows.length) * 100) : null };
+    })
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 8);
 
-export default function AdminPostsPage() {
-  const { user } = useAuth();
-  const [posts, setPosts] = useState<AdminPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState('');
-  const [commentCounts, setCommentCounts] = useState<Map<string, CommentTally>>(new Map());
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [error, setError] = useState('');
-
-  const load = useCallback(async () => {
-    setLoading(true);
-
-    // One comment fetch tallied locally, rather than a request per row.
-    const [fetchedPosts, allComments] = await Promise.all([
-      getAllAdminPosts(),
-      getAllComments(),
-    ]);
-
-    const tally = new Map<string, CommentTally>();
-    for (const comment of allComments) {
-      const entry = tally.get(comment.postId) ?? { total: 0, hidden: 0 };
-      entry.total += 1;
-      if (!comment.isActive) entry.hidden += 1;
-      tally.set(comment.postId, entry);
-    }
-
-    setPosts(fetchedPosts);
-    setCommentCounts(tally);
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const handleDelete = async (post: AdminPost) => {
-    if (!window.confirm(`Delete "${post.title}"? This cannot be undone.`)) return;
-
-    setDeletingId(post.id);
-    setError('');
-
-    try {
-      await deleteBlogPost(post.id, {
-        className: post.className,
-        sessionToken: user?.sessionToken,
-      });
-      setPosts((current) => current.filter((candidate) => candidate.id !== post.id));
-    } catch (deleteError) {
-      setError(deleteError instanceof Error ? deleteError.message : 'Delete failed.');
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
-  const filtered = posts.filter((post) =>
-    `${post.title} ${post.category}`.toLowerCase().includes(query.trim().toLowerCase())
-  );
+  const queue = [
+    { href: "/admin/support", label: t({ ar: "تذاكر مفتوحة", en: "Open tickets", fr: "Tickets ouverts" }), n: openTickets },
+    { href: "/admin/support", label: t({ ar: "بلاغات تنتظر", en: "Reports waiting", fr: "Signalements" }), n: openReports },
+    { href: "/admin/requests", label: t({ ar: "طلبات أدوار", en: "Role requests", fr: "Demandes de rôle" }), n: pendingRoles },
+    { href: "/admin/privacy", label: t({ ar: "طلبات بيانات", en: "Data requests", fr: "Demandes de données" }), n: pendingDsr },
+    { href: "/studio?status=in_review", label: t({ ar: "دروس قيد المراجعة", en: "Lessons in review", fr: "Leçons en relecture" }), n: reviewQueue },
+  ];
 
   return (
-    <main className="admin-main">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Content</h1>
-          <p className="mt-1 text-sm text-gray-500">Create, edit and remove blog posts.</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/space"
-            className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-gray-400 hover:bg-gray-50"
-            title="Open Space as a member"
-            aria-label="Open Space"
-          >
-            Space
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/admin/posts/new"
-            className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
-          >
-            <Plus className="h-4 w-4" />
-            New post
-          </Link>
-        </div>
-      </div>
-
-      <input
-        type="search"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search posts…"
-        className="mt-6 w-full max-w-sm rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-teal-600"
-      />
-
-      {error && (
-        <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
-      )}
-
-      <div className="admin-panel mt-6 overflow-hidden">
-        <AdminPanelHeader onRefresh={load} refreshing={loading}>
-          All posts ({filtered.length})
-        </AdminPanelHeader>
-
-        {loading ? (
-          <div className="flex justify-center py-16">
-            <Loader2 className="h-7 w-7 animate-spin text-teal-600" />
-          </div>
-        ) : filtered.length === 0 ? (
-          <p className="px-5 py-16 text-center text-sm text-gray-500">
-            {posts.length === 0 ? 'No posts yet.' : 'No posts match that search.'}
-          </p>
-        ) : (
-          <ul className="divide-y divide-gray-100">
-            {filtered.map((post) => {
-              const tally = commentCounts.get(post.id) ?? { total: 0, hidden: 0 };
-
-              return (
-              <li
-                key={post.id}
-                className="flex flex-wrap items-center gap-4 px-5 py-4 transition-colors hover:bg-gray-50"
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-gray-900">{post.title}</p>
-                  <p className="mt-0.5 text-xs text-gray-500">
-                    {post.category || 'Uncategorized'}
-                    {post.publishedAt &&
-                      ` · ${new Date(post.publishedAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      })}`}
-                  </p>
-                </div>
-
-                <Link
-                  href={`/admin/comments?post=${post.id}`}
-                  title={
-                    tally.hidden > 0
-                      ? `${tally.total} comments · ${tally.hidden} hidden`
-                      : `${tally.total} comments`
-                  }
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors ${
-                    tally.total > 0
-                      ? 'bg-gray-100 font-medium text-gray-800 hover:bg-gray-200'
-                      : 'text-gray-400 hover:bg-gray-100'
-                  }`}
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  {tally.total}
-                  {tally.hidden > 0 && (
-                    <span className="rounded bg-amber-100 px-1.5 text-[11px] font-medium text-amber-800">
-                      {tally.hidden} hidden
-                    </span>
-                  )}
-                </Link>
-
-                <div className="flex items-center gap-1">
-                  {post.slug && (
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      View
-                    </Link>
-                  )}
-                  <Link
-                    href={`/admin/posts/${post.id}/edit`}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-teal-700 hover:bg-teal-50"
-                  >
-                    <Pencil className="h-4 w-4" />
-                    Edit
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(post)}
-                    disabled={deletingId === post.id}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 disabled:opacity-50"
-                  >
-                    {deletingId === post.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Trash2 className="h-4 w-4" />
-                    )}
-                    Delete
-                  </button>
-                </div>
+    <>
+      <HeroBanner title={t({ ar: "نظرة عامة على المنصة", en: "Platform overview", fr: "Vue d'ensemble" })} description={t({ ar: "أرقام مجمّعة دون بيانات شخصية.", en: "Aggregate figures, no personal data.", fr: "Chiffres agrégés, sans données personnelles." })} />
+      <AreaNav area="admin" active="/admin" />
+      <Page>
+        <StatGrid
+          items={[
+            { label: t({ ar: "الحسابات", en: "Accounts", fr: "Comptes" }), value: String(userList.total) },
+            { label: t({ ar: "متعلمون نشطون (٧ أيام)", en: "Active learners (7 days)", fr: "Apprenants actifs (7 j)" }), value: String(activeLearners) },
+            { label: t({ ar: "دروس مكتملة", en: "Lessons completed", fr: "Leçons terminées" }), value: String(completions) },
+            { label: t({ ar: "شهادات سارية", en: "Valid certificates", fr: "Certificats valides" }), value: String(certs) },
+          ]}
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Panel title={t({ ar: "ما ينتظر قراراً", en: "Waiting for a decision", fr: "En attente de décision" })}>
+            <ul className="divide-y divide-rule border-y border-rule bg-white text-[14px]">
+              {queue.map((q) => (
+                <li key={q.label} className="flex items-center justify-between px-3 py-2.5">
+                  <Link href={q.href} className="text-link hover:underline">{q.label}</Link>
+                  <span className={`font-semibold ${q.n ? "text-text" : "text-muted"}`}>{q.n}</span>
+                </li>
+              ))}
+              <li className="flex items-center justify-between px-3 py-2.5">
+                <span>{t({ ar: "ردود ذكاء اصطناعي مُبلّغ عنها", en: "Flagged AI replies", fr: "Réponses IA signalées" })}</span>
+                <span className="font-semibold">{flaggedAi}</span>
               </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-    </main>
+            </ul>
+          </Panel>
+          <Panel title={t({ ar: "الدروس الأكثر إتماماً", en: "Most completed lessons", fr: "Leçons les plus terminées" })}>
+            <DataTable
+              columns={[t({ ar: "الدرس", en: "Lesson", fr: "Leçon" }), t({ ar: "الإتمامات", en: "Completions", fr: "Terminées" }), t({ ar: "المتوسط", en: "Average", fr: "Moyenne" })]}
+              rows={byLesson.map(({ l, n, avg }) => [<span key="l" lang="en">{l.id} · {l.title}</span>, String(n), avg === null ? "—" : `${avg}%`])}
+            />
+          </Panel>
+        </div>
+        <Panel title={t({ ar: "آخر الأحداث", en: "Latest events", fr: "Derniers événements" })} aside={<Link href="/admin/audit" className="text-[13px] text-link hover:underline">{t({ ar: "سجل التدقيق", en: "Audit log", fr: "Journal" })}</Link>}>
+          <DataTable
+            columns={[t({ ar: "الوقت", en: "Time", fr: "Heure" }), t({ ar: "الإجراء", en: "Action", fr: "Action" }), t({ ar: "الهدف", en: "Target", fr: "Cible" })]}
+            empty={t({ ar: "لا أحداث بعد.", en: "No events yet.", fr: "Aucun événement." })}
+            rows={recent.map((r) => [new Date(r.$createdAt).toLocaleString(locale), <code key="a" className="text-[13px]">{r.action}</code>, `${r.targetType ?? ""} ${r.targetId ?? ""}`])}
+          />
+        </Panel>
+      </Page>
+    </>
   );
 }
