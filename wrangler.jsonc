@@ -20,5 +20,14 @@
   },
   "observability": {
     "enabled": true
+  },
+  // Non-secret runtime env — NEXT_PUBLIC_* are also inlined at build time.
+  // Secrets (APPWRITE_API_KEY, SMTP_*) are set via `wrangler secret put`.
+  "vars": {
+    "NEXT_PUBLIC_APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io/v1",
+    "NEXT_PUBLIC_APPWRITE_PROJECT_ID": "6b140c200030bc692fa5",
+    "APPWRITE_DATABASE_ID": "ile_main",
+    "NEXT_PUBLIC_APP_URL": "https://eritt.laufderhar.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://eritt.laufderhar.workers.dev"
   }
 }

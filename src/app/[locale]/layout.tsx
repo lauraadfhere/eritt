@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SiteHeader, type HeaderUser } from "@/components/shell/SiteHeader";
+import { CookieBanner } from "@/components/CookieBanner";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import ScrollControls from "@/components/ScrollControls";
 import { getSession, getUser } from "@/lib/session";
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {children}
           </main>
           <SiteFooter />
+          <CookieBanner />
           <ScrollControls />
         </NextIntlClientProvider>
       </body>
