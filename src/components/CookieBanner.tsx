@@ -47,34 +47,34 @@ export function CookieBanner() {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="cookie-title" className="fixed inset-0 z-[90] grid place-items-center bg-ink/45 px-4 backdrop-blur-[2px]">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-line bg-white text-ink shadow-[0_30px_80px_-20px_rgba(20,20,20,0.55)]">
-        <div className="h-1.5 bg-sun" aria-hidden />
+    <div role="dialog" aria-modal="true" aria-labelledby="cookie-title" className="fixed inset-0 z-[90] grid place-items-center bg-ink/55 px-4 backdrop-blur-[3px]">
+      <div className="w-full max-w-md bg-ink text-white shadow-[0_36px_90px_-18px_rgba(0,0,0,0.75)]">
+        <div className="h-2 bg-sun" aria-hidden />
         <div className="p-6">
           <div className="flex items-center gap-3">
-            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-sun text-ink">
+            <span aria-hidden className="grid size-11 shrink-0 place-items-center bg-sun text-ink">
               <Cookie className="size-5" />
             </span>
-            <h2 id="cookie-title" className="font-display text-xl font-bold">{t(copy.title)}</h2>
+            <h2 id="cookie-title" className="font-display text-xl font-bold text-white">{t(copy.title)}</h2>
           </div>
-          <p className="mt-3.5 text-[13.5px] leading-relaxed text-muted">{t(copy.body)}</p>
+          <p className="mt-3.5 text-[13.5px] leading-relaxed text-white/70">{t(copy.body)}</p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
               onClick={() => choose("all")}
-              className="min-h-11 flex-1 rounded-lg bg-ink px-5 text-[14px] font-bold text-sun transition hover:bg-[#2a2a2a]"
+              className="min-h-11 flex-1 bg-sun px-5 text-[14px] font-bold text-ink transition hover:bg-white"
             >
               {t(copy.accept)}
             </button>
             <button
               type="button"
               onClick={() => choose("essential")}
-              className="min-h-11 flex-1 rounded-lg border border-ink/25 px-5 text-[14px] font-bold text-ink transition hover:bg-panel"
+              className="min-h-11 flex-1 border border-white/30 px-5 text-[14px] font-bold text-white transition hover:border-sun hover:text-sun"
             >
               {t(copy.essential)}
             </button>
           </div>
-          <Link href="/privacy" className="mt-4 inline-block text-[12.5px] font-semibold text-link underline underline-offset-4">
+          <Link href="/privacy" className="mt-4 inline-block text-[12.5px] font-semibold text-sun underline underline-offset-4 hover:text-white">
             {t(copy.more)}
           </Link>
         </div>
