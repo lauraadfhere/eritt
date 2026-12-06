@@ -8,8 +8,9 @@ import { ACTIVE_PROFILE_COOKIE, getSession, requirePermission, requireSession } 
 import { readGuestProfile, writeGuestProfile } from "@/lib/learner/profile";
 import { isAgeStage, isGoal, isMode, WILAYAS } from "@/lib/learn/taxonomy";
 import { scorePlacement, placementItems } from "@/lib/learn/placement";
-import { completeLesson, reviewCounts, saveStep, schedule, touchActivity } from "@/lib/learn/data";
+import { completeLesson, logActivityEvent, reviewCounts, saveStep, schedule, touchActivity } from "@/lib/learn/data";
 import { matches } from "@/lib/learn/check";
+import { loadWeekPlan } from "@/lib/learn/planner";
 import { getLesson, slugForId } from "@/lib/library";
 import { can, SELF_SERVICE_ROLES, type Role } from "@/lib/rbac";
 import { createAdminClient } from "@/lib/appwrite/server";
@@ -107,25 +108,48 @@ export async function submitExitCheck(lessonId: string, answers: string[], timeS
 }
 
 // Smart activity tracking — one profile write per day (streak + lastActiveAt),
-// plus a deduped review reminder so learners get at most one nudge per day.
-export async function trackActivity() {
+// a typed activity event for the page being visited, plus a deduped review
+// reminder so learners get at most one nudge per day.
+export async function trackActivity(type = "visit", refKey?: string) {
   const session = await getSession();
   if (!session) return { ok: false };
   const changed = await touchActivity(session.active);
+  try {
+    await logActivityEvent(session.active, type, refKey);
+  } catch {
+    // Activity logging must never break the page — the collection may not
+    // exist yet until `npm run appwrite:setup` is re-run.
+  }
   if (changed) {
-    const reviews = await reviewCounts(session.active.$id);
-    if (reviews.due > 0) {
-      const dayStart = new Date();
-      dayStart.setHours(0, 0, 0, 0);
+    // Smart daily nudges on the first visit of the day — each kind at most
+    // once per day: due reviews, today's plan digest, upcoming deadlines.
+    const dayStart = new Date();
+    dayStart.setHours(0, 0, 0, 0);
+    const once = async (kind: string, title: string, body: string, href: string) => {
       const existing = await first<Notification>("notifications", [
         Query.equal("userId", session.user.id),
-        Query.equal("kind", "review"),
+        Query.equal("kind", kind),
         Query.greaterThanEqual("$createdAt", dayStart.toISOString()),
         Query.limit(1),
       ]);
-      if (!existing) {
-        await notify(session.user.id, "review", `${reviews.due} words due for review`, "A short session keeps your streak — and your memory — strong.", "/review");
+      if (!existing) await notify(session.user.id, kind, title, body, href);
+    };
+    const reviews = await reviewCounts(session.active.$id);
+    if (reviews.due > 0) await once("review", `${reviews.due} words due for review`, "A short session keeps your streak — and your memory — strong.", "/review");
+    try {
+      const plan = await loadWeekPlan(session.active);
+      const left = plan.today.tasks.filter((t) => !t.done);
+      if (left.length) {
+        const minutes = left.reduce((n, t) => n + t.minutes, 0);
+        await once("plan", `Today's plan: ${left.length} tasks · ${minutes} min`, left.slice(0, 3).map((t) => t.title).join(" · "), "/planner");
       }
+      const idx = plan.days.findIndex((d) => d.isToday);
+      const due = plan.days
+        .slice(idx, idx + 2)
+        .flatMap((d, i) => d.tasks.filter((t) => t.kind === "assignment" && !t.done).map((t) => ({ t, when: i === 0 ? "today" : "tomorrow" })));
+      if (due.length) await once("deadline", `Assignment due ${due[0].when}: ${due[0].t.title}`, due.length > 1 ? `+${due.length - 1} more due soon` : "Finish it before the deadline.", due[0].t.href);
+    } catch {
+      // Planner data is best-effort for nudges.
     }
   }
   return { ok: true, changed };

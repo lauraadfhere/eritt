@@ -12,7 +12,7 @@ type AuthPageShellProps = {
   homeSubtitle: string;
   imageAlt: string;
   locale: string;
-  /** Optional illustration used as the page background below the yellow band. */
+  /** Optional illustration used as the page background below the red band. */
   bgImage?: string;
   children: ReactNode;
 };

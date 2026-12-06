@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { ID, Query, AppwriteException, type Models } from "node-appwrite";
 import { createAdminClient } from "@/lib/appwrite/server";
 import { appwriteConfig } from "@/lib/appwrite/config";
@@ -27,6 +28,10 @@ export type Table =
   | "tickets"
   | "reports"
   | "notifications"
+  | "activity_events"
+  | "feedback_messages"
+  | "notes"
+  | "materials"
   | "data_requests"
   | "email_tokens"
   | "ai_logs"
@@ -104,6 +109,11 @@ export async function audit(actorId: string, action: string, targetType?: string
     null,
   );
 }
+
+// Unread notification count, deduplicated per request (layout + shell).
+export const unreadCount = cache((userId: string) =>
+  safe(() => count("notifications", [Query.equal("userId", userId), Query.isNull("readAt")]), 0),
+);
 
 export async function notify(userId: string, kind: string, title: string, body?: string, href?: string) {
   await safe(() => create("notifications", { userId, kind, title, body: body ?? null, href: href ?? null }), null);

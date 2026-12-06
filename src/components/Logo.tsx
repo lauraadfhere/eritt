@@ -1,5 +1,6 @@
 // Brand logo (public/Brandfinal.png — white artwork on transparency).
-// `tone="ink"` inverts it to black for yellow chrome; `tone="white"` keeps it.
+// `tone="ink"` inverts it to black for light chrome; `tone="white"` keeps it.
+// Inside .bg-sun/.bg-hero the invert is cancelled by globals.css (white art on red).
 export default function Logo({
   className = "",
   tone = "ink",

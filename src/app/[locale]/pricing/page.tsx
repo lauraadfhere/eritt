@@ -23,10 +23,10 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
 
   return (
     <>
-      {/* Clean yellow hero flowing from the site header */}
+      {/* Clean red hero flowing from the site header */}
       <section className="bg-sun text-ink">
         <div className="mx-auto max-w-3xl px-6 pb-20 pt-9 text-center">
-          <h1 className="font-display text-4xl font-bold text-balance sm:text-5xl">{tr(pricing.title)}</h1>
+          <h1 className="font-hand text-[2.75rem] text-balance sm:text-[3.4rem]">{tr(pricing.title)}</h1>
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink/75">{tr(pricing.subtitle)}</p>
           <div className="mt-6 flex justify-center">
             <CurrencySwitcher current={currency} label={tr({ ar: "العملة", en: "Currency", fr: "Devise" })} />

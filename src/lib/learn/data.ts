@@ -1,8 +1,8 @@
 import "server-only";
 import { randomInt } from "node:crypto";
-import { Query, audit, create, first, list, notify, update, type Row } from "@/lib/db";
+import { Query, audit, count, create, first, list, notify, update, type Row } from "@/lib/db";
 import { lessons, lessonById, paths, type Lesson } from "@/lib/library";
-import type { Certificate, Cefr, LessonProgress, Profile, ReviewItem } from "@/lib/types";
+import type { ActivityEvent, Certificate, Cefr, LessonProgress, Profile, ReviewItem } from "@/lib/types";
 
 const DAY = 86_400_000;
 
@@ -86,6 +86,32 @@ export async function touchActivity(profile: Row<Profile>): Promise<boolean> {
   return true;
 }
 
+// Typed activity events — one row per (profile, day, type, ref) with repeat
+// visits folded into `hits`, so the day stays a compact activity picture:
+// which kinds of learning happened (review, practice, lesson views, …).
+export async function logActivityEvent(profile: Row<Profile>, type: string, refKey?: string | null): Promise<void> {
+  const dayKey = new Date().toISOString().slice(0, 10);
+  const ref = refKey?.slice(0, 120) ?? null;
+  const existing = await first<ActivityEvent>("activity_events", [
+    Query.equal("profileId", profile.$id),
+    Query.equal("dayKey", dayKey),
+    Query.equal("type", type.slice(0, 24)),
+    ref ? Query.equal("refKey", ref) : Query.isNull("refKey"),
+    Query.limit(1),
+  ]);
+  if (existing) {
+    await update<ActivityEvent>("activity_events", existing.$id, { hits: (existing.hits ?? 1) + 1 });
+    return;
+  }
+  await create<ActivityEvent>("activity_events", {
+    profileId: profile.$id,
+    type: type.slice(0, 24),
+    refKey: ref,
+    dayKey,
+    hits: 1,
+  });
+}
+
 // Vocabulary enters spaced repetition when a lesson is completed (errit.md §10.5).
 async function seedReviewItems(profile: Row<Profile>, lesson: Lesson) {
   const existing = await list<ReviewItem>("review_items", [
@@ -123,14 +149,15 @@ export async function dueReviews(profileId: string, limit = 20) {
   ]);
 }
 
+// Three server-side counts instead of downloading every review row.
 export async function reviewCounts(profileId: string) {
-  const all = await list<ReviewItem>("review_items", [Query.equal("profileId", profileId), Query.limit(1000)]);
-  const now = Date.now();
-  return {
-    total: all.length,
-    due: all.filter((i) => new Date(i.dueAt).getTime() <= now).length,
-    mastered: all.filter((i) => i.intervalDays >= 21).length,
-  };
+  const mine = Query.equal("profileId", profileId);
+  const [total, due, mastered] = await Promise.all([
+    count("review_items", [mine]),
+    count("review_items", [mine, Query.lessThanEqual("dueAt", new Date().toISOString())]),
+    count("review_items", [mine, Query.greaterThanEqual("intervalDays", 21)]),
+  ]);
+  return { total, due, mastered };
 }
 
 // SM-2 with four buttons: 0 again, 1 hard, 2 good, 3 easy.

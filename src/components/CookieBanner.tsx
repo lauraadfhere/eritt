@@ -47,22 +47,26 @@ export function CookieBanner() {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="cookie-title" className="fixed inset-0 z-[90] grid place-items-center bg-ink/55 px-4 backdrop-blur-[3px]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookie-title"
+      style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+      className="fixed inset-0 z-[90] grid place-items-center bg-ink/55 px-4 backdrop-blur-[3px]"
+    >
       <div className="w-full max-w-md bg-ink text-white shadow-[0_36px_90px_-18px_rgba(0,0,0,0.75)]">
         <div className="h-2 bg-sun" aria-hidden />
         <div className="p-6">
           <div className="flex items-center gap-3">
-            <span aria-hidden className="grid size-11 shrink-0 place-items-center bg-sun text-ink">
-              <Cookie className="size-5" />
-            </span>
-            <h2 id="cookie-title" className="font-display text-xl font-bold text-white">{t(copy.title)}</h2>
+            <Cookie className="size-8 shrink-0 text-sun" aria-hidden />
+            <h2 id="cookie-title" className="text-xl font-bold text-white">{t(copy.title)}</h2>
           </div>
-          <p className="mt-3.5 text-[13.5px] leading-relaxed text-white/70">{t(copy.body)}</p>
+          <p className="mt-3.5 text-[13.5px] font-semibold leading-relaxed text-white/75">{t(copy.body)}</p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
               onClick={() => choose("all")}
-              className="min-h-11 flex-1 bg-sun px-5 text-[14px] font-bold text-ink transition hover:bg-white"
+              className="min-h-11 flex-1 bg-go px-5 text-[14px] font-bold text-ink transition hover:bg-go-deep"
             >
               {t(copy.accept)}
             </button>

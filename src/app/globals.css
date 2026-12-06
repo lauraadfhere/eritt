@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Visual world: black chrome bar, signature sun-yellow brand surfaces, blue
+/* Visual world: black chrome bar, signature brand-blue (#002c91) surfaces, blue
    action color, flat gray panels — in the spirit of Postmark's marketing site.
    Replaces the earlier green/cream identity. */
 @theme {
@@ -8,6 +8,9 @@
   /* Display voice: slab serif like the reference; Arabic glyphs fall back to
      IBM Plex automatically since Zilla Slab carries none. */
   --font-display: var(--font-slab, "Zilla Slab"), var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), Georgia, serif;
+  /* Hand-drawn accent voice (Libertinage) for short highlighted words in
+     headings; Arabic falls back to IBM Plex. */
+  --font-hand: var(--font-libertinage, "Libertinage"), var(--font-arabic, "IBM Plex Sans Arabic"), cursive;
 
   --color-chrome: #000000;
   --color-chrome-line: #2b2b2b;
@@ -15,11 +18,15 @@
   --color-chrome-button: #5c5c5c;
   --color-subnav: #333333;
   --color-subnav-active: #4f4f4f;
-  --color-hero: #ffdd00;
+  --color-hero: #002c91;
 
-  --color-sun: #ffdd00;
-  --color-sun-deep: #f2cf00;
-  --color-sun-soft: #fff6bf;
+  --color-sun: #002c91;
+  --color-sun-deep: #001d63;
+  --color-sun-soft: #e7edfb;
+  --color-sun-light: #9db4f5;
+  --color-go: #27cf1b;
+  --color-go-deep: #1a8a12;
+  --color-go-soft: #e5f9e2;
   --color-ink: #141414;
 
   --color-panel: #f2f2f2;
@@ -33,7 +40,7 @@
   --color-brand: #1a6fb0;
   --color-brand-dark: #0f4f82;
   --color-brand-soft: #e8f1f9;
-  --color-accent: #ffdd00;
+  --color-accent: #002c91;
   --color-warn: #b8650c;
   --color-warn-soft: #fbf1e4;
   --color-danger: #b4232f;
@@ -95,8 +102,8 @@ html:lang(ar) body {
 }
 
 ::selection {
-  background: var(--color-sun);
-  color: var(--color-ink);
+  background: var(--color-go);
+  color: #141414;
 }
 
 /* Motion helpers for staggered reveals and the rotating hero word. */
@@ -275,3 +282,116 @@ select {
     animation: reveal-up 320ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
+
+/* Learner sidebar: pad the whole page (heroes and footer included) so the
+   fixed sidebar never covers content. State comes from the server-rendered
+   aside, so there is no layout shift. */
+body:has([data-learner-sidebar]) {
+  transition: padding 0.2s ease;
+}
+@media (min-width: 1024px) {
+  body:has([data-learner-sidebar="open"]) {
+    padding-inline-start: 20rem;
+  }
+  body:has([data-learner-sidebar="rail"]) {
+    padding-inline-start: 5rem;
+  }
+}
+@media (max-width: 1023.98px) {
+  body:has([data-learner-sidebar]) {
+    padding-top: 3.5rem;
+  }
+}
+
+/* Brand blue (#002c91) surfaces: everything drawn in "ink" inside them
+   flips to white, so text, borders and dark chips stay readable. Exact class
+   selectors only — substring matching would catch hover:bg-white etc. */
+:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95) {
+  --color-ink: #ffffff;
+  color: #ffffff;
+}
+/* Light islands inside blue restore dark ink. */
+:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95)
+  :is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95,
+      .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-sun-light, .bg-go, .bg-go-soft,
+      .bg-sun/5, .bg-sun/10, .bg-sun/15, .bg-sun/20, .bg-sun/25, .bg-sun/30, .bg-sun/40, .bg-sun/50,
+      input, select, textarea) {
+  --color-ink: #141414;
+}
+/* Black chips inside blue keep their dark fill (ink restores for them too). */
+:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95)
+  :is(.bg-ink, .bg-chrome, .bg-black, .bg-chrome-line, .bg-chrome-field, .bg-chrome-button, .bg-subnav, .bg-subnav-active) {
+  --color-ink: #141414;
+}
+:is(.bg-sun, .bg-hero, .bg-sun-deep) .text-muted:not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-ink, .bg-chrome, .bg-black) *) {
+  color: rgb(255 255 255 / 0.78);
+}
+/* Accent-colored text/icons that would sit blue-on-blue turn white;
+   ones on a dark chip keep the light tint via the dark-surface rule below. */
+:is(.bg-sun, .bg-hero, .bg-sun-deep) :is(.text-sun, [class*="text-sun/"]):not(.bg-ink):not(.bg-chrome):not(.bg-black)
+  :not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-sun-light, .bg-go, .bg-go-soft, .bg-ink, .bg-chrome, .bg-black) *) {
+  color: #ffffff;
+}
+:is(.bg-sun, .bg-hero, .bg-sun-deep) [class*="hover:text-sun"]:hover {
+  color: #ffffff;
+}
+/* Accent borders/rings/fills on blue read as white. */
+:is(.bg-sun, .bg-hero, .bg-sun-deep) :is(.border-sun, [class*="border-sun/"], .border-sun-deep, [class*="border-sun-deep/"])
+  :not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-ink, .bg-chrome, .bg-black) *) {
+  border-color: rgb(255 255 255 / 0.5);
+}
+:is(.bg-sun, .bg-hero, .bg-sun-deep):is(.border-sun, [class*="border-sun/"], .border-sun-deep) {
+  border-color: rgb(255 255 255 / 0.5);
+}
+:is(.bg-sun, .bg-hero, .bg-sun-deep) .fill-sun {
+  fill: #ffffff;
+}
+:is(.bg-sun, .bg-hero, .bg-sun-deep) [class*="ring-sun"] {
+  --tw-ring-color: rgb(255 255 255 / 0.55);
+}
+/* Logo artwork is white — inside blue, undo the invert used on light chrome. */
+:is(.bg-sun, .bg-hero, .bg-sun-deep) img.invert {
+  filter: none;
+}
+/* Hand-drawn ink art sitting on blue bands. */
+:is(.bg-sun, .bg-hero) svg [stroke="#141414"] {
+  stroke: #ffffff;
+}
+
+/* Accent blue on dark surfaces is too dim — use the light tint. */
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-chrome-line, .bg-chrome-field, .bg-chrome-button, .bg-subnav, .bg-subnav-active)
+  :is(.text-sun, [class*="text-sun/"]),
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active):is(.text-sun, [class*="text-sun/"]) {
+  color: var(--color-sun-light);
+}
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="hover:text-sun"]:hover {
+  color: var(--color-sun-light);
+}
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) :is(.border-sun, [class*="border-sun/"], .border-sun-deep) {
+  border-color: var(--color-sun-light);
+}
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="hover:border-sun"]:hover {
+  border-color: var(--color-sun-light);
+}
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) .fill-sun {
+  fill: var(--color-sun-light);
+}
+:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="ring-sun"] {
+  --tw-ring-color: var(--color-sun-light);
+}
+
+/* Elements that turn blue on interaction flip their ink while blue. */
+[class*="hover:bg-sun"]:not([class*="hover:bg-sun-soft"]):not([class*="hover:bg-sun-light"]):hover,
+[class*="hover:bg-sun-deep"]:hover {
+  --color-ink: #ffffff;
+  color: #ffffff;
+}
+.group:hover [class*="group-hover:bg-sun"]:not([class*="group-hover:bg-sun-soft"]):not([class*="group-hover:bg-sun-light"]) {
+  --color-ink: #ffffff;
+  color: #ffffff;
+}
+[class*="has-checked:bg-sun"]:not([class*="has-checked:bg-sun-soft"]):has(:checked) {
+  --color-ink: #ffffff;
+  color: #ffffff;
+}
+

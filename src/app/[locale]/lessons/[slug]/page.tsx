@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { Badge, Breadcrumbs, Callout, Card, DataTable, Page, Select, Submit, TextArea } from "@/components/ui";
 import { HeroBanner } from "@/components/shell/HeroBanner";
 import { LessonPlayer } from "@/components/learn/LessonPlayer";
+import { ActivityTracker } from "@/components/learn/ActivityTracker";
+import { Link } from "@/i18n/navigation";
+import { FileText, MonitorPlay, Presentation } from "lucide-react";
 import { LessonReader } from "@/components/learn/LessonReader";
 import { getLesson, lessons, pathFor, slugForId } from "@/lib/library";
 import { localize } from "@/lib/content/types";
@@ -36,6 +39,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/[
 
   return (
     <>
+      {session && <ActivityTracker type="lesson" refKey={slug} />}
       <HeroBanner title={`${lesson.id} · ${lesson.title}`} description={lesson.localContext}>
         <Badge tone="info">{lesson.cefr}</Badge>
         <Badge>{lesson.track}</Badge>
@@ -43,6 +47,14 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/[
         {lesson.ageStages.map((a) => (
           <Badge key={a}>{a}</Badge>
         ))}
+        <span className="flex w-full flex-wrap gap-2 pt-2">
+          {(["slides", "pdf", "video"] as const).map((v) => (
+            <Link key={v} href={`/lessons/${lesson.slug}/reader?view=${v}`} className="inline-flex items-center gap-1.5 bg-ink px-3.5 py-2 text-[13px] font-bold text-sun transition hover:bg-[#2a2a2a]">
+              {v === "slides" ? <Presentation className="size-4" aria-hidden /> : v === "pdf" ? <FileText className="size-4" aria-hidden /> : <MonitorPlay className="size-4" aria-hidden />}
+              {v === "slides" ? t({ ar: "عرض الشرائح", en: "Slides", fr: "Diapositives" }) : v === "pdf" ? t({ ar: "ملف PDF", en: "PDF handout", fr: "Fiche PDF" }) : t({ ar: "فيديو", en: "Video", fr: "Vidéo" })}
+            </Link>
+          ))}
+        </span>
         {progress?.status === "completed" && <Badge tone="brand">{t({ ar: "مكتمل", en: "Completed", fr: "Terminée" })}</Badge>}
       </HeroBanner>
       <div className="border-b border-rule bg-white px-6 py-3">

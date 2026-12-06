@@ -244,7 +244,7 @@ export async function reviewSubmission(formData: FormData) {
   });
   const learner = await get<Profile>("profiles", sub.profileId);
   const target = learner?.managedBy ?? learner?.userId;
-  if (target) await notify(target, "feedback", `Your teacher reviewed your work (${grade}/100)`, sub.lessonId, "/progress");
+  if (target) await notify(target, "feedback", `Your teacher reviewed your work (${grade}/100)`, sub.lessonId, "/feedback");
   await audit(session.user.id, "submission.review", "submission", sub.$id, { grade });
   redirect(`/${locale}/teach/submissions?reviewed=1`);
 }

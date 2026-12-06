@@ -33,13 +33,13 @@ export default async function LevelTestPage({ params, searchParams }: PageProps<
 
   return (
     <>
-      {/* Clean yellow hero flowing from the site header */}
+      {/* Clean red hero flowing from the site header */}
       <section className="bg-sun text-ink">
         <div className="mx-auto max-w-3xl px-6 pb-12 pt-9 text-center">
           <span className="inline-grid size-12 place-items-center rounded-full bg-ink text-sun">
             <ClipboardList className="size-6" aria-hidden />
           </span>
-          <h1 className="mt-4 font-display text-4xl font-bold text-balance sm:text-[2.6rem]">
+          <h1 className="mt-4 font-hand text-[2.75rem] text-balance sm:text-[3.2rem]">
             {t({ ar: "اختبار المستوى", en: "Level test", fr: "Test de niveau" })}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink/75">

@@ -21,7 +21,7 @@ const toneClasses: Record<"dark" | "light" | "sun", { button: string; item: stri
     active: "font-bold text-text",
   },
   sun: {
-    // Rendered on the sun-yellow chrome — ink text, ink hover wash.
+    // Rendered on the brand-red chrome — ink var flips to white there.
     button: "text-ink/80 hover:bg-ink/10 hover:text-ink",
     item: "text-text hover:bg-panel",
     active: "font-bold text-text",

@@ -2,14 +2,24 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { BookOpenCheck, ChevronDown, GraduationCap, Menu, Milestone, Search, UserRound, X } from "lucide-react";
+import { BookOpenCheck, ChevronDown, CircleHelp, GraduationCap, Menu, Milestone, Search, UserRound, X, type LucideIcon } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import Logo from "@/components/Logo";
 import { Avatar } from "@/components/Avatar";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { PUBLIC_NAV, LEARNER_SHELL_ROUTES } from "./nav";
 import { pick, type Localized } from "@/lib/content/types";
 import { logoutAction } from "@/lib/auth/actions";
+
+// Navlinks are text-only; Help alone carries an icon so it stands out.
+const NAV_ICONS: Record<string, LucideIcon> = {
+  "/help": CircleHelp,
+};
+const NavIcon = ({ href, className = "size-4" }: { href: string; className?: string }) => {
+  const Icon = NAV_ICONS[href];
+  return Icon ? <Icon className={`${className} shrink-0`} aria-hidden /> : null;
+};
 
 export type HeaderUser = {
   name: string;
@@ -107,16 +117,17 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
       aria-current={isActive(item.href) ? "page" : undefined}
       className={
         mobile
-          ? `border-b border-white/10 py-3.5 font-medium last:border-b-0 hover:bg-ink/5 ${
+          ? `flex items-center gap-3 border-b border-white/10 py-3.5 font-medium last:border-b-0 hover:bg-ink/5 ${
               isActive(item.href) ? "font-bold text-ink" : "text-ink/75"
             }`
-          : `whitespace-nowrap px-3 py-2 font-sans text-[15px] font-medium underline decoration-[3px] underline-offset-[7px] transition ${
+          : `inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 font-sans text-[15px] font-medium underline decoration-[3px] underline-offset-[7px] transition ${
               isActive(item.href)
                 ? "font-bold text-ink decoration-link"
                 : "text-ink/70 decoration-transparent hover:text-ink hover:decoration-link"
             }`
       }
     >
+      <NavIcon href={item.href} className={mobile ? "size-[18px]" : "size-4"} />
       {pick(locale, item.label)}
     </Link>
   );
@@ -169,7 +180,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
                 className="flex items-center justify-between gap-2 px-3.5 py-2.5 font-medium transition hover:bg-ink/5"
               >
                 {l.label}
-                {l.badge > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-link px-1.5 text-[11px] leading-5 font-bold text-white">{l.badge}</span>}
+                {l.badge > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-go px-1.5 text-[11px] leading-5 font-bold text-ink">{l.badge}</span>}
               </Link>
             ))}
             <hr className="my-1 border-line" />
@@ -182,7 +193,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
         {accountLinks.map((l) => (
           <Link key={l.href} href={l.href} className="flex items-center justify-between border-b border-ink/10 py-3 font-medium text-ink/80 last:border-b-0">
             {l.label}
-            {l.badge > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-link px-1.5 text-[11px] leading-5 font-bold text-white">{l.badge}</span>}
+            {l.badge > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-go px-1.5 text-[11px] leading-5 font-bold text-ink">{l.badge}</span>}
           </Link>
         ))}
         <form action={logoutAction}>
@@ -203,7 +214,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
           <span className="relative font-display text-[17px] font-bold text-ink transition group-hover:text-link">
             {t(copy.register)}
             {/* hand-drawn wavy underline */}
-            <svg aria-hidden viewBox="0 0 76 8" preserveAspectRatio="none" className="absolute -bottom-1 start-0 h-[7px] w-full text-link">
+            <svg aria-hidden viewBox="0 0 76 8" preserveAspectRatio="none" className="absolute -bottom-1 start-0 h-[7px] w-full text-go">
               <path d="M1 5 Q 10.5 1, 19.5 5 T 38 5 T 56.5 5 T 75 5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
             </svg>
           </span>
@@ -381,6 +392,7 @@ export function SiteHeader({ user }: { user: HeaderUser | null }) {
           <div className="px-2">
             <LanguageSwitcher tone="sun" />
           </div>
+          {user && <NotificationCenter initialUnread={user.unread} />}
           {account}
         </div>
       </div>

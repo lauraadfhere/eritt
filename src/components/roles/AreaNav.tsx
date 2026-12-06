@@ -7,6 +7,7 @@ import { getUser } from "@/lib/session";
 const TEACH: { href: string; label: Localized }[] = [
   { href: "/teach", label: { ar: "أقسامي", en: "My classes", fr: "Mes classes" } },
   { href: "/teach/submissions", label: { ar: "أعمال للتقييم", en: "Submissions", fr: "Copies à corriger" } },
+  { href: "/teach/feedback", label: { ar: "صندوق الملاحظات", en: "Feedback inbox", fr: "Retours" } },
   { href: "/lessons", label: { ar: "مكتبة الدروس", en: "Lesson library", fr: "Bibliothèque" } },
 ];
 

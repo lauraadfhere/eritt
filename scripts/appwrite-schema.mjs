@@ -300,7 +300,63 @@ export const tables = [
       v("href", 200),
       date("readAt"),
     ],
-    indexes: [idx("user_i", ["userId"])],
+    indexes: [idx("user_i", ["userId"]), idx("user_read_i", ["userId", "readAt"])],
+  },
+  {
+    id: "activity_events",
+    name: "Typed learner activity events (smart tracking)",
+    columns: [
+      v("profileId", 36, { required: true }),
+      v("type", 24, { required: true }), // visit | dashboard | review | practice | lesson | ...
+      v("refKey", 120), // page href, lesson slug, …
+      v("dayKey", 10, { required: true }), // YYYY-MM-DD — dedupe window
+      int("hits", { default: 1 }), // repeat visits within the day accumulate
+    ],
+    indexes: [
+      idx("profile_day_type_ref_u", ["profileId", "dayKey", "type", "refKey"], "unique"),
+      idx("profile_day_i", ["profileId", "dayKey"]),
+      idx("profile_type_ref_i", ["profileId", "type", "refKey"]),
+    ],
+  },
+  {
+    id: "feedback_messages",
+    name: "Teacher <-> learner feedback threads",
+    columns: [
+      v("learnerId", 36, { required: true }), // learner profile id
+      v("teacherId", 36, { required: true }), // teacher user id
+      v("submissionId", 36), // thread anchor; empty = general conversation
+      v("authorId", 36, { required: true }), // user id of the writer
+      bool("fromTeacher", { default: false }),
+      text("body", { required: true }),
+      date("readAt"),
+    ],
+    indexes: [idx("learner_i", ["learnerId"]), idx("teacher_i", ["teacherId"]), idx("submission_i", ["submissionId"])],
+  },
+  {
+    id: "notes",
+    name: "Learner personal notes",
+    columns: [
+      v("profileId", 36, { required: true }),
+      v("lessonId", 40),
+      v("title", 120, { required: true }),
+      text("body"),
+      bool("pinned", { default: false }),
+    ],
+    indexes: [idx("profile_i", ["profileId"])],
+  },
+  {
+    id: "materials",
+    name: "Class materials shared by teachers (video, pdf, slides, link)",
+    columns: [
+      v("classId", 36, { required: true }),
+      v("teacherId", 36, { required: true }),
+      v("title", 140, { required: true }),
+      en("kind", ["video", "pdf", "slides", "link"], { required: true }),
+      v("url", 500, { required: true }),
+      v("lessonId", 40),
+      text("note"),
+    ],
+    indexes: [idx("class_i", ["classId"]), idx("teacher_i", ["teacherId"]), idx("lesson_i", ["lessonId"])],
   },
   {
     id: "data_requests",

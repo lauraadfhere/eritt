@@ -184,6 +184,11 @@ export type Report = {
 };
 
 export type Notification = { userId: string; kind: string; title: string; body: string | null; href: string | null; readAt: string | null };
+export type ActivityEvent = { profileId: string; type: string; refKey: string | null; dayKey: string; hits: number };
+export type FeedbackMessage = { learnerId: string; teacherId: string; submissionId: string | null; authorId: string; fromTeacher: boolean; body: string; readAt: string | null };
+export type Note = { profileId: string; lessonId: string | null; title: string; body: string | null; pinned: boolean };
+export type MaterialKind = "video" | "pdf" | "slides" | "link";
+export type Material = { classId: string; teacherId: string; title: string; kind: MaterialKind; url: string; lessonId: string | null; note: string | null };
 export type DataRequest = { userId: string; kind: "export" | "delete"; status: "pending" | "completed" | "rejected"; handledBy: string | null };
 export type Consent = { subjectId: string; grantedBy: string; purpose: string; granted: boolean; policyVersion: string };
 export type Placement = { profileId: string; score: number; total: number; level: Cefr; answers: string | null };

@@ -5,46 +5,65 @@ import {
   Award,
   Bell,
   BookA,
+  CalendarCheck,
   ClipboardCheck,
   CreditCard,
+  GraduationCap,
   Home,
   KeyRound,
   LayoutDashboard,
   LogOut,
+  MessageSquareText,
   MessagesSquare,
+  MonitorPlay,
+  NotebookPen,
   Milestone,
   PanelLeftClose,
   PanelLeftOpen,
+  PenTool,
   RotateCcw,
+  ShieldCheck,
   TrendingUp,
   UserRound,
+  Users,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import Logo from "@/components/Logo";
 import { Avatar } from "@/components/Avatar";
+import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
 import { logoutAction } from "@/lib/auth/actions";
 
 const ICONS: Record<string, ReactNode> = {
-  "/dashboard": <LayoutDashboard size={18} />,
-  "/path": <Milestone size={18} />,
-  "/review": <RotateCcw size={18} />,
-  "/practice": <ClipboardCheck size={18} />,
-  "/ai-practice": <MessagesSquare size={18} />,
-  "/vocabulary": <BookA size={18} />,
-  "/progress": <TrendingUp size={18} />,
-  "/certificates": <Award size={18} />,
-  "/subscription": <CreditCard size={18} />,
-  "/notifications": <Bell size={18} />,
-  "/profile": <UserRound size={18} />,
+  "/dashboard": <LayoutDashboard size={20} />,
+  "/planner": <CalendarCheck size={20} />,
+  "/materials": <MonitorPlay size={20} />,
+  "/notes": <NotebookPen size={20} />,
+  "/feedback": <MessageSquareText size={20} />,
+  "/path": <Milestone size={20} />,
+  "/review": <RotateCcw size={20} />,
+  "/practice": <ClipboardCheck size={20} />,
+  "/ai-practice": <MessagesSquare size={20} />,
+  "/vocabulary": <BookA size={20} />,
+  "/progress": <TrendingUp size={20} />,
+  "/certificates": <Award size={20} />,
+  "/subscription": <CreditCard size={20} />,
+  "/notifications": <Bell size={20} />,
+  "/profile": <UserRound size={20} />,
+  "/parent": <Users size={20} />,
+  "/teach": <GraduationCap size={20} />,
+  "/studio": <PenTool size={20} />,
+  "/admin": <ShieldCheck size={20} />,
 };
 
 export type SidebarLink = { href: string; label: string; active: boolean };
 
-// Full-height yellow app sidebar: replaces the site header on learner pages.
+// Full-height red app sidebar: replaces the site header on learner pages.
 // Collapses to a slim icon rail on desktop (never fully disappears); on mobile
 // it is an overlay drawer summoned by the floating toggle.
 export function LearnerSidebar({
   items,
+  areas = [],
   name,
   avatarFileId,
   levelLabel,
@@ -54,6 +73,7 @@ export function LearnerSidebar({
   children,
 }: {
   items: SidebarLink[];
+  areas?: SidebarLink[];
   name: string;
   avatarFileId?: string | null;
   levelLabel: string;
@@ -61,6 +81,7 @@ export function LearnerSidebar({
   unread?: number;
   labels: {
     nav: string;
+    spaces: string;
     signOut: string;
     resetPassword: string;
     backToSite: string;
@@ -88,7 +109,7 @@ export function LearnerSidebar({
   const rail = !open && isLg;
 
   const itemCls = (active: boolean, rail: boolean) =>
-    `relative flex items-center ${rail ? "justify-center" : "gap-3 px-3"} rounded-lg py-2.5 text-[14px] font-semibold transition ${
+    `relative flex items-center ${rail ? "justify-center py-3.5" : "gap-3.5 px-4 py-3"} rounded-lg text-[15px] font-semibold transition ${
       active ? "bg-ink text-sun" : "text-ink/75 hover:bg-white/50 hover:text-ink"
     }`;
 
@@ -98,8 +119,8 @@ export function LearnerSidebar({
     </span>
   );
 
-  const navItems = (rail: boolean) =>
-    items.map((item) => (
+  const renderItems = (list: SidebarLink[], rail: boolean) =>
+    list.map((item) => (
       <Link
         key={item.href}
         href={item.href}
@@ -126,7 +147,7 @@ export function LearnerSidebar({
       onClick={() => setOpen((v) => !v)}
       aria-expanded={open}
       aria-label={open ? labels.hideSidebar : labels.showSidebar}
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/25 bg-sun text-ink transition hover:bg-white/60 max-lg:hidden"
+      className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/25 bg-sun text-ink transition hover:bg-sun-deep max-lg:hidden"
     >
       {open ? <PanelLeftClose className="size-[18px]" aria-hidden /> : <PanelLeftOpen className="size-[18px]" aria-hidden />}
     </button>
@@ -139,20 +160,26 @@ export function LearnerSidebar({
         <button type="button" aria-hidden tabIndex={-1} onClick={() => setDrawer(false)} className="fixed inset-0 z-40 bg-ink/40 lg:hidden" />
       )}
 
-      {/* Content — padded by the rail (w-16) or the full panel (w-72) on lg */}
-      <div className={`min-h-dvh transition-[padding] duration-200 ${open ? "lg:ps-72" : "lg:ps-16"}`}>
-        <div className="flex items-center gap-3 border-b border-ink/10 bg-sun px-4 py-2.5 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setDrawer(true)}
-            aria-label={labels.showSidebar}
-            className="grid size-9 place-items-center rounded-full border border-ink/25 text-ink transition hover:bg-white/60"
-          >
-            <PanelLeftOpen className="size-[18px]" aria-hidden />
-          </button>
-          <Link href="/" aria-label="I Love English">
-            <Logo tagline={false} />
-          </Link>
+      {/* Content — padded by the rail (w-20) or the full panel (w-80) on lg */}
+      <div className="min-h-dvh">
+        <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-ink/10 bg-sun px-4 lg:hidden">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              aria-label={labels.showSidebar}
+              className="grid size-9 place-items-center rounded-full border border-ink/25 text-ink transition hover:bg-white/60"
+            >
+              <PanelLeftOpen className="size-[18px]" aria-hidden />
+            </button>
+            <Link href="/" aria-label="I Love English">
+              <Logo tagline={false} />
+            </Link>
+          </div>
+          <div className="flex items-center gap-1.5">
+            {!isLg && <NotificationCenter initialUnread={unread} />}
+            <LanguageSwitcher tone="sun" />
+          </div>
         </div>
         <div className="px-3 py-4 sm:px-5 lg:px-7 lg:py-6">{children}</div>
       </div>
@@ -170,18 +197,23 @@ export function LearnerSidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 start-0 z-50 flex w-72 flex-col bg-sun text-ink transition-[transform,width] duration-200 ${
+        data-learner-sidebar={open ? "open" : "rail"}
+        className={`fixed inset-y-0 start-0 z-50 flex w-80 flex-col bg-sun text-ink transition-[transform,width] duration-200 ${
           drawer ? "max-lg:translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full"
-        } ${open ? "lg:w-72" : "lg:w-16"}`}
+        } ${open ? "lg:w-80" : "lg:w-20"}`}
       >
-        {/* Header row */}
-        <div className={`flex items-center border-b border-ink/15 py-3.5 ${rail ? "justify-center px-2" : "justify-between px-4"}`}>
+        {/* Header row — logo, language, collapse */}
+        <div className={`flex items-center gap-2 border-b border-ink/15 py-3.5 ${rail ? "justify-center px-2" : "justify-between px-4"}`}>
           {open && (
             <Link href="/" aria-label="I Love English" className="min-w-0">
               <Logo tagline={false} />
             </Link>
           )}
-          {toggle}
+          <div className="flex shrink-0 items-center gap-1">
+            {!rail && isLg && <NotificationCenter initialUnread={unread} />}
+            {!rail && <LanguageSwitcher tone="sun" />}
+            {toggle}
+          </div>
           <button
             type="button"
             onClick={() => setDrawer(false)}
@@ -192,27 +224,22 @@ export function LearnerSidebar({
           </button>
         </div>
 
-        {/* Profile chip / rail avatar */}
-        {!rail ? (
-          <Link href="/profile" className="mx-3 mt-3 flex items-center gap-3 rounded-xl bg-ink/10 p-3 transition hover:bg-ink/15">
-            <Avatar name={name} fileId={avatarFileId} size="md" className="ring-ink/15" />
-            <span className="min-w-0">
-              <span className="block truncate font-display text-[15px] font-bold">{name}</span>
-              <span className="block text-[12px] font-semibold text-ink/65">{levelLabel}</span>
-            </span>
-          </Link>
-        ) : (
-          <Link href="/profile" title={name} className="mx-auto mt-3 block transition hover:opacity-80">
-            <Avatar name={name} fileId={avatarFileId} size="sm" className="ring-ink/15" />
-          </Link>
-        )}
-
         {/* Nav */}
-        <nav aria-label={labels.nav} className={`mt-3 flex-1 space-y-0.5 overflow-y-auto ${rail ? "px-2" : "px-3"}`}>
-          {navItems(rail)}
+        <nav aria-label={labels.nav} className={`mt-3 flex-1 space-y-1 overflow-y-auto ${rail ? "px-2" : "px-3"}`}>
+          {renderItems(items.filter((i) => i.href !== "/profile"), rail)}
+
+          {areas.length > 0 && (
+            <>
+              {!rail && (
+                <p className="px-4 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.spaces}</p>
+              )}
+              {rail && <hr className="mx-1 my-3 border-ink/15" aria-hidden />}
+              {renderItems(areas, rail)}
+            </>
+          )}
 
           {!rail && (
-            <p className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.nav}</p>
+            <p className="px-4 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.nav}</p>
           )}
           {rail && <hr className="mx-1 my-3 border-ink/15" aria-hidden />}
           <Link
@@ -222,14 +249,21 @@ export function LearnerSidebar({
             onClick={() => setDrawer(false)}
             className={itemCls(false, rail)}
           >
-            <KeyRound size={18} aria-hidden className="shrink-0" />
+            <KeyRound size={20} aria-hidden className="shrink-0" />
             {!rail && labels.resetPassword}
           </Link>
         </nav>
 
-        {/* Bottom actions */}
+        {/* Profile + bottom actions */}
         {!rail ? (
           <div className="space-y-2 border-t border-ink/15 p-3">
+            <Link href="/profile" className="flex items-center gap-3 rounded-lg bg-ink/10 p-3 transition hover:bg-ink/15">
+              <Avatar name={name} fileId={avatarFileId} size="md" className="ring-ink/15" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-display text-[15px] font-bold">{name}</span>
+                <span className="block text-[12px] font-semibold text-ink/65">{levelLabel}</span>
+              </span>
+            </Link>
             <Link
               href="/"
               className="flex items-center justify-center gap-2 rounded-lg border border-ink/25 px-3 py-2 text-[13px] font-bold transition hover:bg-white/50"
@@ -250,6 +284,9 @@ export function LearnerSidebar({
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1.5 border-t border-ink/15 p-2">
+            <Link href="/profile" title={name} aria-label={name} className={itemCls(false, true)}>
+              <Avatar name={name} fileId={avatarFileId} size="sm" className="ring-ink/15" />
+            </Link>
             <Link href="/" title={labels.backToSite} aria-label={labels.backToSite} className={itemCls(false, true)}>
               <Home size={18} aria-hidden />
             </Link>

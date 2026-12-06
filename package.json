@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "lessons:extra": "node scripts/build-extra-lessons.mjs",
     "start": "next start",
     "lint": "eslint",
     "appwrite:check": "node scripts/appwrite-check.mjs",

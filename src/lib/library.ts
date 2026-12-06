@@ -1,6 +1,7 @@
 // The published lesson library, generated from EXPNESION/ls_p1.md + ls_p2.md
 // by `npm run lessons:build`. Safe on server and client.
 import catalogue from "@/content/lessons.json";
+import extra from "@/content/lessons-extra.json";
 
 export type LessonStep = { n: number; name: string; duration: string; note: string; body: string };
 export type CheckItem = { prompt: string; answer: string };
@@ -32,9 +33,20 @@ export type Lesson = {
 export type IndexEntry = { id: string; title: string; cefr: string; track: string; roles: string[]; slug: string | null; available: boolean };
 export type LearningPath = { id: string; name: string; audience: string; lessons: string[] };
 
-export const lessons = catalogue.lessons as Lesson[];
-export const lessonIndex = catalogue.index as IndexEntry[];
-export const paths = catalogue.paths as LearningPath[];
+// Main catalogue + extra lessons (scripts/build-extra-lessons.mjs). Extra
+// lessons fill planned index slots (L23–L30) and add new ones (L31+).
+const extraLessons = extra.lessons as Lesson[];
+export const lessons = [...(catalogue.lessons as Lesson[]), ...extraLessons.filter((x) => !catalogue.lessons.some((l) => l.id === x.id))];
+const baseIndex = catalogue.index as IndexEntry[];
+const entry = (l: Lesson): IndexEntry => ({ id: l.id, title: l.title, cefr: l.cefr, track: l.track, roles: l.roles, slug: l.slug, available: true });
+export const lessonIndex: IndexEntry[] = [
+  ...baseIndex.map((e) => {
+    const x = extraLessons.find((l) => l.id === e.id);
+    return x && !e.available ? entry(x) : e;
+  }),
+  ...extraLessons.filter((l) => !baseIndex.some((e) => e.id === l.id)).map(entry),
+];
+export const paths = [...(catalogue.paths as LearningPath[]), ...(extra.paths as LearningPath[])];
 
 const bySlug = new Map(lessons.map((l) => [l.slug, l]));
 const byId = new Map(lessons.map((l) => [l.id, l]));
@@ -53,6 +65,9 @@ export function lessonsForLevel(level: string) {
 
 // Recommended path for a learner profile (errit.md §5 onboarding, ls_p1 §2).
 export function pathFor(profile: { ageStage?: string | null; goal?: string | null; cefrCurrent?: string | null; mode?: string | null }) {
+  if (profile.ageStage === "little" || profile.ageStage === "explorer") return paths.find((p) => p.id === "kids-and-explorers")!;
+  if (profile.cefrCurrent === "B2" || profile.cefrCurrent === "C1") return paths.find((p) => p.id === "upper-level-b2")!;
+  if (profile.goal === "travel") return paths.find((p) => p.id === "travel-and-daily-life")!;
   if (profile.ageStage === "teen" || profile.goal === "school" || profile.goal === "exam" || profile.mode === "exam")
     return paths.find((p) => p.id === "school-and-exams")!;
   if (profile.goal === "job" || profile.goal === "trade" || profile.mode === "career") return paths.find((p) => p.id === "work-and-trades")!;

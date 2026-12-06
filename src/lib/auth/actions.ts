@@ -80,8 +80,8 @@ export async function loginAction(
     return { error: "server" };
   }
 
-  await storeSession(session.secret, session.expire);
-  redirect(`/${locale}${await postLoginPath(session.userId, safeNext(formData.get("next")))}`);
+  const [, path] = await Promise.all([storeSession(session.secret, session.expire), postLoginPath(session.userId, safeNext(formData.get("next")))]);
+  redirect(`/${locale}${path}`);
 }
 
 export async function registerAction(

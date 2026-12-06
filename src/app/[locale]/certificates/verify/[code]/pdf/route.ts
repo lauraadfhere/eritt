@@ -4,7 +4,7 @@ import { paths } from "@/lib/library";
 import { safe } from "@/lib/db";
 
 const INK = rgb(0.078, 0.078, 0.078);
-const SUN = rgb(1, 0.867, 0);
+const SUN = rgb(0.569, 0, 0.039);
 const MUTED = rgb(0.42, 0.42, 0.42);
 const RED = rgb(0.78, 0.16, 0.16);
 

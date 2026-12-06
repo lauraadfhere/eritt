@@ -36,7 +36,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{t("blurb")}</p>
             <Link
               href="/register"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#FFE53B] px-5 py-2.5 text-sm font-bold text-header transition hover:bg-[#ffd60a]"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#002c91] px-5 py-2.5 text-sm font-bold text-header transition hover:bg-[#001d63]"
             >
               {t("cta")}
               <svg
@@ -57,7 +57,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
               <a
                 href={`mailto:${contact.email}`}
                 dir="ltr"
-                className="underline decoration-white/30 underline-offset-4 transition hover:decoration-[#FFE53B]"
+                className="underline decoration-white/30 underline-offset-4 transition hover:decoration-[#002c91]"
               >
                 {contact.email}
               </a>
@@ -67,7 +67,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
           <nav className="grid gap-8 sm:grid-cols-3" aria-label={t("navLabel")}>
             {columns.map((col) => (
               <div key={col.heading}>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#FFE53B]">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#002c91]">
                   {t(`columns.${col.heading}`)}
                 </h2>
                 <ul className="mt-3 space-y-1 text-[15px]">
@@ -75,7 +75,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
                     <li key={link}>
                       <Link
                         href={hrefs[link]}
-                        className="inline-block py-1.5 text-white/80 transition hover:text-white hover:underline hover:decoration-[#FFE53B] hover:underline-offset-4"
+                        className="inline-block py-1.5 text-white/80 transition hover:text-white hover:underline hover:decoration-[#002c91] hover:underline-offset-4"
                       >
                         {t(`links.${link}`)}
                       </Link>

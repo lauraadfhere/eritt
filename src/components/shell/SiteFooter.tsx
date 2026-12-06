@@ -15,10 +15,12 @@ export async function SiteFooter() {
       links: [
         ["/lessons", t({ ar: "مكتبة الدروس", en: "Lesson library", fr: "Bibliothèque de leçons" })],
         ["/course", t({ ar: "المنهج الكامل", en: "Full course", fr: "Cours complet" })],
-        ["/path", t({ ar: "مسارات التعلّم", en: "Learning paths", fr: "Parcours" })],
+        ["/tracks", t({ ar: "المسارات التعليمية", en: "Learning tracks", fr: "Parcours" })],
+        ["/ages", t({ ar: "حسب العمر", en: "Paths by age", fr: "Par âge" })],
         ["/professions", t({ ar: "المهن والحرف", en: "Professions and trades", fr: "Métiers" })],
-        ["/setup/placement", t({ ar: "اختبار تحديد المستوى", en: "Placement test", fr: "Test de niveau" })],
-        ["/vocabulary", t({ ar: "المفردات", en: "Vocabulary", fr: "Vocabulaire" })],
+        ["/levels", t({ ar: "المستويات والمنهج", en: "Levels and curriculum", fr: "Niveaux" })],
+        ["/tests", t({ ar: "التمارين والاختبارات", en: "Exercises and tests", fr: "Exercices et tests" })],
+        ["/library", t({ ar: "المكتبة والقاموس", en: "Library and dictionary", fr: "Bibliothèque" })],
       ],
     },
     {
@@ -26,8 +28,9 @@ export async function SiteFooter() {
       links: [
         ["/about", t({ ar: "قصتنا", en: "Our story", fr: "Notre histoire" })],
         ["/how-it-works", t({ ar: "كيف نعمل", en: "How it works", fr: "Fonctionnement" })],
+        ["/learning-modes", t({ ar: "أوضاع التعلّم", en: "Learning modes", fr: "Modes d'apprentissage" })],
         ["/key-ideas", t({ ar: "الأفكار الأساسية", en: "Key ideas", fr: "Idées clés" })],
-        ["/references", t({ ar: "المراجع", en: "References", fr: "Références" })],
+        ["/blog", t({ ar: "المدوّنة", en: "Blog", fr: "Blog" })],
         ["/certificates/verify", t({ ar: "تحقق من شهادة", en: "Verify a certificate", fr: "Vérifier un certificat" })],
       ],
     },
@@ -35,6 +38,7 @@ export async function SiteFooter() {
       title: t({ ar: "انضم إلينا", en: "Join", fr: "Rejoindre" }),
       links: [
         ["/pricing", t({ ar: "الأسعار والخطط", en: "Plans and pricing", fr: "Tarifs" })],
+        ["/level-test", t({ ar: "اختبار المستوى", en: "Level test", fr: "Test de niveau" })],
         ["/parent", t({ ar: "للأولياء", en: "For parents", fr: "Pour les parents" })],
         ["/teach", t({ ar: "للأساتذة", en: "For teachers", fr: "Pour les enseignants" })],
         ["/partnerships", t({ ar: "للمدارس والشركاء", en: "Schools and partners", fr: "Écoles et partenaires" })],
@@ -43,9 +47,11 @@ export async function SiteFooter() {
     {
       title: t({ ar: "الدعم", en: "Support", fr: "Assistance" }),
       links: [
-        ["/contact", t({ ar: "مركز المساعدة", en: "Help center", fr: "Centre d'aide" })],
-        ["/privacy", t({ ar: "سياسة الخصوصية", en: "Privacy policy", fr: "Confidentialité" })],
-        ["/terms", t({ ar: "شروط الاستخدام", en: "Terms of use", fr: "Conditions d'utilisation" })],
+        ["/help", t({ ar: "الأسئلة الشائعة", en: "FAQ and help", fr: "FAQ et aide" })],
+        ["/contact", t({ ar: "اتصل بنا", en: "Contact us", fr: "Nous contacter" })],
+        ["/references", t({ ar: "المراجع", en: "References", fr: "Références" })],
+        ["/refund", t({ ar: "سياسة الاسترجاع", en: "Refund policy", fr: "Remboursement" })],
+        ["/children-privacy", t({ ar: "حماية بيانات الأطفال", en: "Children's data", fr: "Données des enfants" })],
       ],
     },
   ];
@@ -53,15 +59,15 @@ export async function SiteFooter() {
   const legalLinks: [string, string][] = [
     ["/privacy", t({ ar: "سياسة الخصوصية", en: "Privacy Policy", fr: "Politique de confidentialité" })],
     ["/terms", t({ ar: "شروط الاستخدام", en: "Terms of Use", fr: "Conditions d'utilisation" })],
-    ["/pricing", t({ ar: "شروط الاشتراك", en: "Subscription Terms", fr: "Conditions d'abonnement" })],
-    ["/privacy", t({ ar: "اختياراتك للخصوصية", en: "Your Privacy Choices", fr: "Vos choix de confidentialité" })],
+    ["/refund", t({ ar: "سياسة الاسترجاع", en: "Refund Policy", fr: "Politique de remboursement" })],
+    ["/cookies", t({ ar: "ملفات الارتباط", en: "Cookie Policy", fr: "Politique des cookies" })],
+    ["/parental-consent", t({ ar: "موافقة الولي", en: "Parental Consent", fr: "Consentement parental" })],
     ["/certificates/verify", t({ ar: "تحقق من شهادة", en: "Verify a Certificate", fr: "Vérifier un certificat" })],
-    ["/contact", t({ ar: "اتصل بنا", en: "Contact Us", fr: "Nous contacter" })],
   ];
 
   return (
     <footer className="mt-auto">
-      {/* Signature yellow strip — the brand closes the page the way it opened it */}
+      {/* Signature red strip — the brand closes the page the way it opened it */}
       <div className="h-1.5 bg-sun" aria-hidden />
       <div className="bg-panel">
         <div className="mx-auto grid max-w-[1200px] gap-x-8 gap-y-10 px-6 py-12 text-[13px] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">

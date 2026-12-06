@@ -197,12 +197,12 @@ export default async function CoursePage({ params, searchParams }: PageProps<"/[
 
   return (
     <>
-      {/* Clean yellow hero — flows straight from the site header, ink arts flanking */}
+      {/* Clean red hero — flows straight from the site header, ink arts flanking */}
       <section className="bg-sun text-ink">
         <div className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pb-12 pt-9 text-center">
           <SmileArt className="pointer-events-none absolute -start-2 top-6 hidden w-20 text-ink sm:block md:w-24" />
           <ScholarArt className="pointer-events-none absolute -end-4 top-4 hidden w-28 text-ink sm:block md:w-32" />
-          <h1 className="font-display text-4xl font-bold text-balance sm:text-[2.6rem]">
+          <h1 className="font-hand text-[2.75rem] text-balance sm:text-[3.2rem]">
             {t({ ar: "المنهج الكامل", en: "Full English course", fr: "Cours d'anglais complet" })}
           </h1>
           <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink/75">

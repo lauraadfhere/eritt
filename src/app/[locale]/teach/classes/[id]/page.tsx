@@ -6,10 +6,11 @@ import { AreaNav } from "@/components/roles/AreaNav";
 import { requirePermission } from "@/lib/session";
 import { localize } from "@/lib/content/types";
 import { archiveClass, createAssignment, removeLearner } from "@/lib/actions/roles";
+import { addMaterial, removeMaterial } from "@/lib/actions/workspace";
 import { lessons, slugForId } from "@/lib/library";
 import { Query, get, list } from "@/lib/db";
 import { daysAgoMs } from "@/lib/time";
-import type { Assignment, ClassRow, LessonProgress, Profile } from "@/lib/types";
+import type { Assignment, ClassRow, LessonProgress, Material, Profile } from "@/lib/types";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/teach/classes/[id]">): Promise<Metadata> {
   const { locale } = await params;
@@ -25,10 +26,11 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/[l
   // ABAC: progress.read.class only for the class owner.
   if (!klass || klass.teacherId !== session.user.id) notFound();
 
-  const [learners, assignments, progress] = await Promise.all([
+  const [learners, assignments, progress, materials] = await Promise.all([
     Promise.all(klass.learnerIds.map((l) => get<Profile>("profiles", l))),
     list<Assignment>("assignments", [Query.equal("classId", klass.$id), Query.orderDesc("$createdAt"), Query.limit(50)]),
     klass.learnerIds.length ? list<LessonProgress>("lesson_progress", [Query.equal("profileId", klass.learnerIds), Query.limit(2000)]) : Promise.resolve([]),
+    list<Material>("materials", [Query.equal("classId", klass.$id), Query.orderDesc("$createdAt"), Query.limit(50)]),
   ]);
   const roster = learners.filter((l): l is NonNullable<typeof l> => Boolean(l));
   const cell = (pid: string, lessonId: string) => progress.find((p) => p.profileId === pid && p.lessonId === lessonId);
@@ -47,6 +49,8 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/[l
       <Breadcrumbs items={[{ label: t({ ar: "أقسامي", en: "My classes", fr: "Mes classes" }), href: "/teach" }, { label: klass.name }]} />
       <Page>
         {sp.assigned && <Callout tone="success">{t({ ar: "أُرسل الواجب وأُشعر المتعلمون.", en: "Assignment sent and learners notified.", fr: "Devoir envoyé, élèves notifiés." })}</Callout>}
+        {sp.material === "1" && <Callout tone="success">{t({ ar: "شوركت المادة وأُشعر المتعلمون.", en: "Material shared and learners notified.", fr: "Support partagé, élèves notifiés." })}</Callout>}
+        {sp.material === "invalid" && <Callout tone="warn">{t({ ar: "أدخل عنوانًا ورابطًا يبدأ بـ https://", en: "Enter a title and a link starting with https://", fr: "Saisissez un titre et un lien https://" })}</Callout>}
         {sp.error && <Callout tone="warn">{t({ ar: "اختر درساً منشوراً.", en: "Choose a published lesson.", fr: "Choisissez une leçon publiée." })}</Callout>}
 
         <Panel title={t({ ar: "سجل الدرجات", en: "Gradebook", fr: "Carnet de notes" })}>
@@ -98,6 +102,36 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/[l
                 <a key="l" href={`/${locale}/lessons/${slugForId(a.lessonId) ?? ""}`} className="text-link hover:underline">{a.lessonId}</a>,
                 a.dueAt ? new Date(a.dueAt).toLocaleDateString(locale) : "—",
                 `${roster.filter((l) => cell(l.$id, a.lessonId)?.status === "completed").length}/${roster.length}`,
+              ])}
+            />
+          </Panel>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+          <Panel title={t({ ar: "مادة جديدة", en: "Share a material", fr: "Partager un support" })}>
+            <form action={addMaterial} className="space-y-4">
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="classId" value={klass.$id} />
+              <Field label={t({ ar: "العنوان", en: "Title", fr: "Titre" })} name="title" maxLength={140} required />
+              <Select label={t({ ar: "النوع", en: "Type", fr: "Type" })} name="kind" options={[{ value: "video", label: t({ ar: "فيديو (YouTube، Vimeo، MP4)", en: "Video (YouTube, Vimeo, MP4)", fr: "Vidéo (YouTube, Vimeo, MP4)" }) }, { value: "pdf", label: "PDF" }, { value: "slides", label: t({ ar: "شرائح (PowerPoint، Google Slides)", en: "Slides (PowerPoint, Google Slides)", fr: "Diapos (PowerPoint, Google Slides)" }) }, { value: "link", label: t({ ar: "رابط", en: "Link", fr: "Lien" }) }]} />
+              <Field label="URL" name="url" type="url" maxLength={500} placeholder="https://" required />
+              <Select label={t({ ar: "درس مرتبط (اختياري)", en: "Linked lesson (optional)", fr: "Leçon liée (facultatif)" })} name="lessonId" options={[{ value: "", label: "—" }, ...lessons.map((l) => ({ value: l.id, label: `${l.id} · ${l.title}` }))]} />
+              <TextArea label={t({ ar: "ملاحظة للمتعلمين", en: "Note for learners", fr: "Note pour les élèves" })} name="note" rows={2} />
+              <Submit>{t({ ar: "شارك", en: "Share", fr: "Partager" })}</Submit>
+            </form>
+          </Panel>
+          <Panel title={t({ ar: "مواد القسم", en: "Class materials", fr: "Supports de la classe" })}>
+            <DataTable
+              columns={[t({ ar: "العنوان", en: "Title", fr: "Titre" }), t({ ar: "النوع", en: "Type", fr: "Type" }), t({ ar: "الدرس", en: "Lesson", fr: "Leçon" }), ""]}
+              empty={t({ ar: "لا مواد بعد.", en: "No materials yet.", fr: "Aucun support." })}
+              rows={materials.map((m) => [
+                <a key="t" href={`/${locale}/materials/${m.$id}`} className="font-medium text-link hover:underline">{m.title}</a>,
+                <Badge key="k">{m.kind}</Badge>,
+                m.lessonId ?? "—",
+                <form key="r" action={removeMaterial}>
+                  <input type="hidden" name="locale" value={locale} />
+                  <input type="hidden" name="id" value={m.$id} />
+                  <button type="submit" className="text-[13px] text-danger underline">{t({ ar: "حذف", en: "Remove", fr: "Retirer" })}</button>
+                </form>,
               ])}
             />
           </Panel>

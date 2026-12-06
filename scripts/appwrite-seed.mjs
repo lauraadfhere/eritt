@@ -287,6 +287,50 @@ const main = async () => {
     grade: null, feedback: null, status: "submitted", reviewedBy: null, reviewedAt: null,
   });
 
+  // Materials, notes and teacher <-> learner feedback (planner/reader demo).
+  const SITE = "https://eritt.laufderhar.workers.dev";
+  await seed("assignments", "demo-assignment-l35", {
+    classId: "demo-class-a1", teacherId: teacher, lessonId: "L35",
+    title: "Weather report — 3 cities", instructions: "Write a weather report for three wilayas and send it from step 6.",
+    dueAt: daysAhead(2),
+  });
+  await seed("materials", "demo-material-video", {
+    classId: "demo-class-a1", teacherId: teacher, title: "Listening warm-up video", kind: "video",
+    url: "https://www.w3schools.com/html/mov_bbb.mp4", lessonId: "L02",
+    note: "Watch at 0.75x speed first, then at normal speed. Note three words you hear.",
+  });
+  await seed("materials", "demo-material-handout-l02", {
+    classId: "demo-class-a1", teacherId: teacher, title: "Numbers and prices — printable handout", kind: "pdf",
+    url: `${SITE}/en/lessons/l02-numbers-prices-and-dinars/handout`, lessonId: "L02", note: "Print page 1 and bring it to class.",
+  });
+  await seed("materials", "demo-material-handout-l35", {
+    classId: "demo-class-a1", teacherId: teacher, title: "Weather and seasons — handout", kind: "pdf",
+    url: `${SITE}/en/lessons/l35-weather-and-seasons-in-algeria/handout`, lessonId: "L35", note: null,
+  });
+  await seed("materials", "demo-material-link", {
+    classId: "demo-class-a1", teacherId: teacher, title: "British Council — free listening practice", kind: "link",
+    url: "https://learnenglish.britishcouncil.org", lessonId: null, note: "Try one A1 listening activity this week.",
+  });
+  await seed("feedback_messages", "demo-feedback-1", {
+    learnerId: learner, teacherId: teacher, submissionId: null, authorId: teacher, fromTeacher: true,
+    body: "Welcome to the A1 group, Amine! Your pronunciation of numbers is already good. This week, focus on 13 vs 30.",
+    readAt: null,
+  });
+  await seed("feedback_messages", "demo-feedback-2", {
+    learnerId: learner, teacherId: teacher, submissionId: null, authorId: learner, fromTeacher: false,
+    body: "Thank you! Is there a video to practise the difference?", readAt: daysAgo(0),
+  });
+  await seed("feedback_messages", "demo-feedback-3", {
+    learnerId: learner, teacherId: teacher, submissionId: "demo-submission-l02", authorId: teacher, fromTeacher: true,
+    body: "Nice work on the exit check. Number 3 is right — 'change' is the money you get back.", readAt: null,
+  });
+  await seed("notes", "demo-note-1", {
+    profileId: learner, lessonId: "L02", title: "13 vs 30", body: "thir-TEEN (stress at the end) / THIR-ty (stress at the start)", pinned: true,
+  });
+  await seed("notes", "demo-note-2", {
+    profileId: learner, lessonId: null, title: "Words to review", body: "receipt, change, discount, how much", pinned: false,
+  });
+
   console.log("\nTrust, commerce and support");
   await seed("certificates", "demo-cert-learner", {
     profileId: learner, holderName: "Amine", type: "verified_level", level: "A1",

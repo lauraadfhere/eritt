@@ -1,8 +1,8 @@
-// Branded HTML emails — Postmark-style yellow ground, ink text, blue CTA.
+// Branded HTML emails — brand-red header band, ink text, red CTA.
 // Table-based layout for email-client compatibility; all styling is inline.
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const SUN = "#ffdd00";
+const SUN = "#91000a";
 const INK = "#141414";
 const LINK = "#1a6fb0";
 
@@ -24,7 +24,7 @@ function layout(copy: Copy, ctaUrl?: string) {
     .map((p) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:${INK};">${escapeHtml(p)}</p>`)
     .join("");
   const cta = copy.ctaLabel && ctaUrl
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px;"><tr><td style="border-radius:6px;background:${LINK};">
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px;"><tr><td style="border-radius:6px;background:${SUN};">
          <a href="${ctaUrl}" style="display:inline-block;padding:13px 30px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">${escapeHtml(copy.ctaLabel)}</a>
        </td></tr></table>`
     : "";
@@ -41,8 +41,8 @@ function layout(copy: Copy, ctaUrl?: string) {
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
     <tr><td style="background:${SUN};border-radius:14px 14px 0 0;padding:22px 32px;">
-      <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:${INK};letter-spacing:-0.5px;">Eritt<span style="color:${LINK};">.</span></span>
-      <span style="display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:${INK};opacity:0.7;margin-top:2px;">I love English</span>
+      <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">Eritt<span style="color:#ffb3b8;">.</span></span>
+      <span style="display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ffffff;opacity:0.8;margin-top:2px;">I love English</span>
     </td></tr>
     <tr><td style="background:#ffffff;padding:32px;font-family:Arial,Helvetica,sans-serif;">
       <h1 style="margin:0 0 18px;font-family:Georgia,serif;font-size:26px;font-weight:600;color:${INK};">${escapeHtml(copy.headline)}</h1>

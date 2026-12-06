@@ -44,7 +44,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
           <circle cx="70" cy="55" r="22" fill="#FFF6BF" />
           <path d="M40 140 Q45 88 70 84 Q95 88 100 140" fill="#1A6FB0" />
           <circle cx="130" cy="60" r="20" fill="#FFF6BF" />
-          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#FFDD00" />
+          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#002C91" />
           <path d="M140 124 L176 100" stroke="#B8650C" strokeWidth="5" />
         </g>
       )}
@@ -52,7 +52,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
         <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
           <rect x="30" y="20" width="62" height="112" rx="10" fill="#FFFFFF" />
           <rect x="100" y="40" width="80" height="64" rx="8" fill="#141414" />
-          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#FFDD00" />
+          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#002C91" />
           <path d="M44 50 H76 M44 66 H70" />
           <path d="M150 120 Q170 100 186 120" stroke="#1A6FB0" strokeWidth="4" />
         </g>
@@ -60,7 +60,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
       {kind === "family" && (
         <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
           <circle cx="60" cy="52" r="20" fill="#FFF6BF" />
-          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#FFDD00" />
+          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#002C91" />
           <circle cx="132" cy="46" r="16" fill="#FFF6BF" />
           <circle cx="160" cy="62" r="12" fill="#FFF6BF" />
           <path d="M108 140 Q112 98 132 94 Q154 98 158 140" fill="#1A6FB0" />
@@ -163,8 +163,8 @@ function ChipIcon({ kind }: { kind: (typeof programmeChips)[number] }) {
 
 // Our own phone-style illustration, drawn in SVG (no stock images).
 function PhoneArt({ tone }: { tone: "ink" | "sun" }) {
-  const screen = tone === "ink" ? "#141414" : "#FFDD00";
-  const accent = tone === "ink" ? "#FFDD00" : "#1A6FB0";
+  const screen = tone === "ink" ? "#141414" : "#91000A";
+  const accent = tone === "ink" ? "#9db4f5" : "#1A6FB0";
   return (
     <svg aria-hidden viewBox="0 0 260 260" className="h-full w-full">
       <rect x="20" y="30" width="118" height="220" rx="22" fill="#141414" />
@@ -245,13 +245,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* Signature yellow hero — bold ink headline on sun, like the reference */}
+      {/* Signature red hero — bold ink headline on sun, like the reference */}
       <section className="bg-sun text-ink">
         <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-6 pt-5 text-center sm:pt-7">
           <PlaneArt />
           <h1 className="mt-4 max-w-3xl font-display text-balance text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.6rem] lg:text-[3rem]">
             {t("heroLead")}{" "}
-            <RotatingWord words={[1, 2, 3, 4, 5].map((i) => t(`heroWord${i}`))} />
+            <RotatingWord words={[1, 2, 3, 4, 5].map((i) => t(`heroWord${i}`))} className="font-hand text-[1.12em] text-go" />
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-[0.95rem] leading-relaxed text-ink/75 sm:text-lg">
             {t("subtitle")}
@@ -259,13 +259,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link
               href="/setup/profile"
-              className="inline-flex items-center gap-2 rounded-md bg-link px-6 py-3 text-base font-bold text-white shadow-[0_6px_16px_-6px_rgba(15,79,130,0.55)] transition hover:bg-link-hover"
+              className="inline-flex items-center gap-2 rounded-md bg-go px-6 py-3 font-display text-base font-bold text-ink shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] transition hover:bg-go-deep"
             >
               {t("primaryCta")}
             </Link>
             <Link
               href="/how-it-works"
-              className="inline-flex items-center gap-2 border-b-2 border-ink/30 pb-1 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="inline-flex items-center gap-2 border-b-2 border-go pb-1 font-display text-base font-bold text-ink transition-colors hover:border-white"
             >
               {t("secondaryCta")}
             </Link>

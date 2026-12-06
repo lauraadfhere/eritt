@@ -1,0 +1,3405 @@
+{
+ "lessons": [
+  {
+   "id": "L23",
+   "slug": "l23-english-for-teachers-classroom-language",
+   "title": "English for Teachers: Classroom Language",
+   "cefr": "A2–B1",
+   "level": "A2–B1",
+   "ageStages": [
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Career",
+    "Guided with Teacher"
+   ],
+   "duration": "20 min",
+   "minutes": 20,
+   "localContext": "A middle-school English class in Blida; a private course in Oran",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R07",
+    "R08"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R07, R08"
+    }
+   ],
+   "objectives": [
+    "I can give clear classroom instructions in English.",
+    "I can praise and correct learners politely.",
+    "I can manage pair and group work with simple phrases."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "open your books",
+     "ar": "افتحوا كتبكم",
+     "fr": "ouvrez vos livres"
+    },
+    {
+     "en": "work in pairs",
+     "ar": "اعملوا في ثنائيات",
+     "fr": "travaillez en binômes"
+    },
+    {
+     "en": "hand in",
+     "ar": "يسلّم",
+     "fr": "rendre"
+    },
+    {
+     "en": "raise your hand",
+     "ar": "ارفع يدك",
+     "fr": "lève la main"
+    },
+    {
+     "en": "well done",
+     "ar": "أحسنت",
+     "fr": "bien joué"
+    },
+    {
+     "en": "try again",
+     "ar": "حاول مرة أخرى",
+     "fr": "essaie encore"
+    },
+    {
+     "en": "homework",
+     "ar": "واجب منزلي",
+     "fr": "devoirs"
+    },
+    {
+     "en": "swap",
+     "ar": "تبادلوا",
+     "fr": "échangez"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Mime five instructions (*sit down, listen, look at the board*). Learners shout the English phrase."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "3 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Teacher:** Good morning everyone. Please open your books at page twelve.\n> **Learner:** Sorry, which page?\n> **Teacher:** Page twelve. Now work in pairs and answer questions one to four.\n> **Learner:** Can we use a dictionary?\n> **Teacher:** Yes, but try without it first. You have five minutes.\n> **Teacher:** Well done, Amel! Great answer. Yacine, try again — look at the verb."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "3 min",
+     "note": "",
+     "body": "**open your books** — افتحوا كتبكم / ouvrez vos livres · **work in pairs** — اعملوا في ثنائيات / travaillez en binômes · **hand in** — يسلّم / rendre · **raise your hand** — ارفع يدك / lève la main · **well done** — أحسنت / bien joué · **try again** — حاول مرة أخرى / essaie encore · **homework** — واجب منزلي / devoirs · **swap** — تبادلوا / échangez"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "3 min",
+     "note": "",
+     "body": "**Imperatives** for instructions: *Open… / Don't…* · **Let's** for shared actions: *Let's check the answers.*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "3 min",
+     "note": "",
+     "body": "Match 8 instructions to pictures of a classroom; then put a lesson's instructions in order (start → pair work → check → homework)."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write the 6 instructions you will give in your next 10-minute activity."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Role-play: you are the teacher, your partner is a shy learner. Give the task, check understanding, praise."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Teacher",
+     "line": "Good morning everyone. Please open your books at page twelve."
+    },
+    {
+     "speaker": "Learner",
+     "line": "Sorry, which page?"
+    },
+    {
+     "speaker": "Teacher",
+     "line": "Page twelve. Now work in pairs and answer questions one to four."
+    },
+    {
+     "speaker": "Learner",
+     "line": "Can we use a dictionary?"
+    },
+    {
+     "speaker": "Teacher",
+     "line": "Yes, but try without it first. You have five minutes."
+    },
+    {
+     "speaker": "Teacher",
+     "line": "Well done, Amel! Great answer. Yacine, try again — look at the verb."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Make it polite: \"Be quiet!\"",
+     "answer": "Could you be quiet, please? / Let's be quiet, please."
+    },
+    {
+     "prompt": "Instruction for collecting homework",
+     "answer": "Please hand in your homework."
+    },
+    {
+     "prompt": "Start a shared check",
+     "answer": "Let's check the answers together."
+    },
+    {
+     "prompt": "Negative instruction: (talk) during the test",
+     "answer": "Don't talk during the test."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Imperative to start pair work",
+     "answer": "Work in pairs."
+    },
+    {
+     "prompt": "Praise a learner in two words",
+     "answer": "Well done!"
+    },
+    {
+     "prompt": "Ask learners to exchange papers",
+     "answer": "Swap your papers."
+    },
+    {
+     "prompt": "\"Let's ___ the answers.\"",
+     "answer": "check"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**AR/FR:** keep instructions short and give them *before* handing out materials. Check understanding with a question (\"How many minutes do you have?\") instead of \"Do you understand?\"."
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "slug": "l24-english-for-parents-helping-at-home",
+   "title": "English for Parents: Helping at Home",
+   "cefr": "A1–A2",
+   "level": "A1–A2",
+   "ageStages": [
+    "Adult",
+    "Senior"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Steady",
+    "Quick Start"
+   ],
+   "duration": "15 min",
+   "minutes": 15,
+   "localContext": "Homework time at the kitchen table in Tizi Ouzou",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R05",
+    "R04"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R05, R04"
+    }
+   ],
+   "objectives": [
+    "I can ask my child simple questions about school.",
+    "I can encourage and praise in English.",
+    "I can read a short homework instruction."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "homework",
+     "ar": "واجب منزلي",
+     "fr": "devoirs"
+    },
+    {
+     "en": "spell",
+     "ar": "يتهجّى",
+     "fr": "épeler"
+    },
+    {
+     "en": "read aloud",
+     "ar": "يقرأ بصوت عالٍ",
+     "fr": "lire à voix haute"
+    },
+    {
+     "en": "page",
+     "ar": "صفحة",
+     "fr": "page"
+    },
+    {
+     "en": "finish",
+     "ar": "يُنهي",
+     "fr": "finir"
+    },
+    {
+     "en": "proud",
+     "ar": "فخور",
+     "fr": "fier"
+    },
+    {
+     "en": "easy / difficult",
+     "ar": "سهل / صعب",
+     "fr": "facile / difficile"
+    },
+    {
+     "en": "teacher",
+     "ar": "أستاذ",
+     "fr": "professeur"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Look at a homework sheet. Circle the words you already know."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Mum:** Do you have homework today, Rayan?\n> **Rayan:** Yes, English. Page twenty.\n> **Mum:** Can you read it aloud for me?\n> **Rayan:** \"Write five words about your family.\"\n> **Mum:** Good! Is it easy or difficult?\n> **Rayan:** Easy. I'm finished!\n> **Mum:** Well done. I'm proud of you."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**homework** — واجب منزلي / devoirs · **spell** — يتهجّى / épeler · **read aloud** — يقرأ بصوت عالٍ / lire à voix haute · **page** — صفحة / page · **finish** — يُنهي / finir · **proud** — فخور / fier · **easy / difficult** — سهل / صعب / facile / difficile · **teacher** — أستاذ / professeur"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**Questions with do/did:** *Do you have homework? Did you finish?* · **Can** for help: *Can you spell it?*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Complete 6 questions with *do / did / can*; match each to a child's answer."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write 3 questions you will ask your child tonight and 2 encouraging sentences."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Role-play homework time: one parent, one child. Use praise at the end."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Mum",
+     "line": "Do you have homework today, Rayan?"
+    },
+    {
+     "speaker": "Rayan",
+     "line": "Yes, English. Page twenty."
+    },
+    {
+     "speaker": "Mum",
+     "line": "Can you read it aloud for me?"
+    },
+    {
+     "speaker": "Rayan",
+     "line": "\"Write five words about your family.\""
+    },
+    {
+     "speaker": "Mum",
+     "line": "Good! Is it easy or difficult?"
+    },
+    {
+     "speaker": "Rayan",
+     "line": "Easy. I'm finished!"
+    },
+    {
+     "speaker": "Mum",
+     "line": "Well done. I'm proud of you."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Ask about homework (today)",
+     "answer": "Do you have homework today?"
+    },
+    {
+     "prompt": "Ask your child to spell \"school\"",
+     "answer": "Can you spell \"school\"?"
+    },
+    {
+     "prompt": "Past question: (finish) your homework?",
+     "answer": "Did you finish your homework?"
+    },
+    {
+     "prompt": "Encourage: \"I am ___ of you.\"",
+     "answer": "proud"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "\"___ you have homework?\"",
+     "answer": "Do"
+    },
+    {
+     "prompt": "\"Can you read it ___?\"",
+     "answer": "aloud"
+    },
+    {
+     "prompt": "Opposite of easy",
+     "answer": "difficult"
+    },
+    {
+     "prompt": "Two-word praise",
+     "answer": "Well done!"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "You do not need perfect English to help: asking *What did you learn today?* every day builds the habit. Mix Darija or French when needed — then repeat the English."
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "slug": "l25-mentors-and-ambassadors-feedback-and-clubs",
+   "title": "Mentors and Ambassadors: Feedback and Clubs",
+   "cefr": "B1",
+   "level": "B1",
+   "ageStages": [
+    "Teen",
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Conversation First"
+   ],
+   "duration": "20 min",
+   "minutes": 20,
+   "localContext": "A weekly English club at a youth centre in Béjaïa",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R09",
+    "R24"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R09, R24"
+    }
+   ],
+   "objectives": [
+    "I can give constructive feedback using the sandwich method.",
+    "I can run a club meeting: open, agenda, close.",
+    "I can invite people to join an activity."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "feedback",
+     "ar": "ملاحظات",
+     "fr": "retour"
+    },
+    {
+     "en": "strength",
+     "ar": "نقطة قوة",
+     "fr": "point fort"
+    },
+    {
+     "en": "improve",
+     "ar": "يحسّن",
+     "fr": "améliorer"
+    },
+    {
+     "en": "agenda",
+     "ar": "جدول الأعمال",
+     "fr": "ordre du jour"
+    },
+    {
+     "en": "volunteer",
+     "ar": "متطوّع",
+     "fr": "bénévole"
+    },
+    {
+     "en": "suggest",
+     "ar": "يقترح",
+     "fr": "suggérer"
+    },
+    {
+     "en": "confidence",
+     "ar": "ثقة",
+     "fr": "confiance"
+    },
+    {
+     "en": "next time",
+     "ar": "المرة القادمة",
+     "fr": "la prochaine fois"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Think of the best feedback you ever received. What made it helpful?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "3 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Mentor:** Thanks, Lina. Your talk was really clear and well organised.\n> **Lina:** Thank you! Was anything difficult to follow?\n> **Mentor:** Just one thing: you could slow down a little in the middle.\n> **Lina:** OK, I was nervous.\n> **Mentor:** That's normal. Next time, try pausing after each point. Your confidence is growing!\n> **Mentor:** Right, everyone — today's agenda: a quiz, then debates. Who wants to volunteer first?"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "3 min",
+     "note": "",
+     "body": "**feedback** — ملاحظات / retour · **strength** — نقطة قوة / point fort · **improve** — يحسّن / améliorer · **agenda** — جدول الأعمال / ordre du jour · **volunteer** — متطوّع / bénévole · **suggest** — يقترح / suggérer · **confidence** — ثقة / confiance · **next time** — المرة القادمة / la prochaine fois"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "3 min",
+     "note": "",
+     "body": "**Softeners:** *You could… / It might help to… / Next time, try…* · **Gerunds after suggest:** *I suggest practising…*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "3 min",
+     "note": "",
+     "body": "Rewrite 5 blunt comments as constructive feedback using softeners."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a 3-part feedback note (strength → one improvement → encouragement) for a club member's talk."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Run the first 3 minutes of a club meeting: welcome, agenda, warm-up question."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Mentor",
+     "line": "Thanks, Lina. Your talk was really clear and well organised."
+    },
+    {
+     "speaker": "Lina",
+     "line": "Thank you! Was anything difficult to follow?"
+    },
+    {
+     "speaker": "Mentor",
+     "line": "Just one thing: you could slow down a little in the middle."
+    },
+    {
+     "speaker": "Lina",
+     "line": "OK, I was nervous."
+    },
+    {
+     "speaker": "Mentor",
+     "line": "That's normal. Next time, try pausing after each point. Your confidence is growing!"
+    },
+    {
+     "speaker": "Mentor",
+     "line": "Right, everyone — today's agenda: a quiz, then debates. Who wants to volunteer first?"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Soften: \"You speak too fast.\"",
+     "answer": "You could slow down a little."
+    },
+    {
+     "prompt": "Complete: \"I suggest ___ (practise) every day.\"",
+     "answer": "practising"
+    },
+    {
+     "prompt": "Name the 3 parts of the sandwich method",
+     "answer": "strength, improvement, encouragement"
+    },
+    {
+     "prompt": "Open a meeting politely",
+     "answer": "Welcome everyone, thanks for coming. Today's agenda is…"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "\"Next time, ___ pausing.\"",
+     "answer": "try"
+    },
+    {
+     "prompt": "Word for a list of meeting topics",
+     "answer": "agenda"
+    },
+    {
+     "prompt": "Someone who helps for free",
+     "answer": "volunteer"
+    },
+    {
+     "prompt": "\"It might help ___ slow down.\"",
+     "answer": "to"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Algerian learners often hear only corrections. Always start with a real, specific strength — it makes the improvement point land."
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "slug": "l26-shop-owners-and-resellers-serving-customers",
+   "title": "Shop Owners and Resellers: Serving Customers",
+   "cefr": "A2",
+   "level": "A2",
+   "ageStages": [
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Career",
+    "Conversation First"
+   ],
+   "duration": "15 min",
+   "minutes": 15,
+   "localContext": "A phone-accessories shop in Bab Ezzouar; a tourist gift shop in the Casbah",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R25",
+    "R02"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R25, R02"
+    }
+   ],
+   "objectives": [
+    "I can greet customers and offer help.",
+    "I can give prices, discounts and payment options.",
+    "I can handle a simple return politely."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "How can I help you?",
+     "ar": "كيف أساعدك؟",
+     "fr": "Je peux vous aider ?"
+    },
+    {
+     "en": "in stock",
+     "ar": "متوفّر",
+     "fr": "en stock"
+    },
+    {
+     "en": "discount",
+     "ar": "تخفيض",
+     "fr": "remise"
+    },
+    {
+     "en": "receipt",
+     "ar": "وصل",
+     "fr": "reçu"
+    },
+    {
+     "en": "cash / card",
+     "ar": "نقدًا / بالبطاقة",
+     "fr": "espèces / carte"
+    },
+    {
+     "en": "refund",
+     "ar": "استرجاع المبلغ",
+     "fr": "remboursement"
+    },
+    {
+     "en": "exchange",
+     "ar": "استبدال",
+     "fr": "échange"
+    },
+    {
+     "en": "warranty",
+     "ar": "ضمان",
+     "fr": "garantie"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "List 5 products in your shop. Say their price in English."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Seller:** Good afternoon! How can I help you?\n> **Customer:** I'm looking for a phone case for this model.\n> **Seller:** Yes, it's in stock. This one is 1,500 dinars.\n> **Customer:** Can you give me a discount?\n> **Seller:** For two cases, I can do 2,600. Would you like a receipt?\n> **Customer:** Yes, please. Can I pay by card?\n> **Seller:** Of course. You have a one-month warranty."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**How can I help you?** — كيف أساعدك؟ / Je peux vous aider ? · **in stock** — متوفّر / en stock · **discount** — تخفيض / remise · **receipt** — وصل / reçu · **cash / card** — نقدًا / بالبطاقة / espèces / carte · **refund** — استرجاع المبلغ / remboursement · **exchange** — استبدال / échange · **warranty** — ضمان / garantie"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**Offers with Would you like…?** · **Can/could for requests** · prices: *It's 2,500 dinars.*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Order a jumbled sale dialogue; fill prices and payment words."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a short sign for your shop: opening hours, payment options, return policy."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Role-play: a tourist wants a gift and asks for a discount; then a customer returns a broken charger."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Seller",
+     "line": "Good afternoon! How can I help you?"
+    },
+    {
+     "speaker": "Customer",
+     "line": "I'm looking for a phone case for this model."
+    },
+    {
+     "speaker": "Seller",
+     "line": "Yes, it's in stock. This one is 1,500 dinars."
+    },
+    {
+     "speaker": "Customer",
+     "line": "Can you give me a discount?"
+    },
+    {
+     "speaker": "Seller",
+     "line": "For two cases, I can do 2,600. Would you like a receipt?"
+    },
+    {
+     "speaker": "Customer",
+     "line": "Yes, please. Can I pay by card?"
+    },
+    {
+     "speaker": "Seller",
+     "line": "Of course. You have a one-month warranty."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Offer help to a customer",
+     "answer": "How can I help you? / Can I help you?"
+    },
+    {
+     "prompt": "Say the product is available",
+     "answer": "It's in stock."
+    },
+    {
+     "prompt": "Offer a bag politely",
+     "answer": "Would you like a bag?"
+    },
+    {
+     "prompt": "Customer wants a different size: you offer…",
+     "answer": "an exchange"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Money back after a return",
+     "answer": "refund"
+    },
+    {
+     "prompt": "Paper proof of payment",
+     "answer": "receipt"
+    },
+    {
+     "prompt": "\"Would you ___ a receipt?\"",
+     "answer": "like"
+    },
+    {
+     "prompt": "A lower price",
+     "answer": "discount"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Say prices slowly and write them on a calculator for tourists. *Fifteen* (15) and *fifty* (50) sound similar — stress the end: fif-TEEN."
+    }
+   ]
+  },
+  {
+   "id": "L27",
+   "slug": "l27-institution-hr-and-partners-emails-and-reports",
+   "title": "Institution, HR and Partners: Emails and Reports",
+   "cefr": "B1–B2",
+   "level": "B1–B2",
+   "ageStages": [
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Career",
+    "Intensive"
+   ],
+   "duration": "25 min",
+   "minutes": 25,
+   "localContext": "An HR office at a Sonatrach subcontractor; a university partnership office in Constantine",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R22",
+    "R23"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R10, R11, R12, R13, R22, R23"
+    }
+   ],
+   "objectives": [
+    "I can write a clear professional email with subject, greeting and closing.",
+    "I can summarise results in a short report paragraph.",
+    "I can make polite requests and follow up."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "subject line",
+     "ar": "سطر الموضوع",
+     "fr": "objet"
+    },
+    {
+     "en": "attached",
+     "ar": "مرفق",
+     "fr": "ci-joint"
+    },
+    {
+     "en": "deadline",
+     "ar": "آخر أجل",
+     "fr": "date limite"
+    },
+    {
+     "en": "follow up",
+     "ar": "يتابع",
+     "fr": "relancer"
+    },
+    {
+     "en": "summary",
+     "ar": "ملخّص",
+     "fr": "résumé"
+    },
+    {
+     "en": "increase / decrease",
+     "ar": "ارتفاع / انخفاض",
+     "fr": "hausse / baisse"
+    },
+    {
+     "en": "kind regards",
+     "ar": "مع خالص التحية",
+     "fr": "cordialement"
+    },
+    {
+     "en": "meeting",
+     "ar": "اجتماع",
+     "fr": "réunion"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "3 min",
+     "note": "",
+     "body": "Compare two emails: one too long, one too short. Which would you answer first?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "4 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Manager:** Did you send the report to the partners?\n> **Assistant:** Not yet. I'm finishing the summary paragraph.\n> **Manager:** Keep it short: what changed and why.\n> **Assistant:** Applications rose by fifteen percent after the job fair.\n> **Manager:** Good. Attach the table and follow up on Thursday if they don't reply.\n> **Assistant:** I'll write \"Could you please confirm by Thursday?\" in the email."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "4 min",
+     "note": "",
+     "body": "**subject line** — سطر الموضوع / objet · **attached** — مرفق / ci-joint · **deadline** — آخر أجل / date limite · **follow up** — يتابع / relancer · **summary** — ملخّص / résumé · **increase / decrease** — ارتفاع / انخفاض / hausse / baisse · **kind regards** — مع خالص التحية / cordialement · **meeting** — اجتماع / réunion"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "4 min",
+     "note": "",
+     "body": "**Polite requests:** *Could you please… / I would be grateful if…* · **Reporting trends:** *rose by 10% / fell slightly*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "4 min",
+     "note": "",
+     "body": "Put the parts of an email in order; replace 5 informal phrases with formal ones."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "3 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write an email (80–100 words) asking a partner to confirm a meeting and send a document before Thursday."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "3 min",
+     "note": "",
+     "body": "Explain this month's numbers (applications +15%, response time −2 days) in 4 sentences."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "3 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Manager",
+     "line": "Did you send the report to the partners?"
+    },
+    {
+     "speaker": "Assistant",
+     "line": "Not yet. I'm finishing the summary paragraph."
+    },
+    {
+     "speaker": "Manager",
+     "line": "Keep it short: what changed and why."
+    },
+    {
+     "speaker": "Assistant",
+     "line": "Applications rose by fifteen percent after the job fair."
+    },
+    {
+     "speaker": "Manager",
+     "line": "Good. Attach the table and follow up on Thursday if they don't reply."
+    },
+    {
+     "speaker": "Assistant",
+     "line": "I'll write \"Could you please confirm by Thursday?\" in the email."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Formal: \"Send me the file.\"",
+     "answer": "Could you please send me the file?"
+    },
+    {
+     "prompt": "Close a formal email",
+     "answer": "Kind regards, / Best regards,"
+    },
+    {
+     "prompt": "Trend: sales 100 → 120",
+     "answer": "Sales rose by 20%."
+    },
+    {
+     "prompt": "Subject line for a meeting request",
+     "answer": "Meeting request – [topic] – [date]"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "\"Please find the report ___.\"",
+     "answer": "attached"
+    },
+    {
+     "prompt": "The last date to do something",
+     "answer": "deadline"
+    },
+    {
+     "prompt": "\"I would be ___ if you could reply.\"",
+     "answer": "grateful"
+    },
+    {
+     "prompt": "Opposite of increase",
+     "answer": "decrease"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**FR:** avoid long French-style openings (*Je me permets de…*). English emails state the purpose in the first line."
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "slug": "l28-content-team-writing-clear-lesson-instructions",
+   "title": "Content Team: Writing Clear Lesson Instructions",
+   "cefr": "B2",
+   "level": "B2",
+   "ageStages": [
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Career"
+   ],
+   "duration": "25 min",
+   "minutes": 25,
+   "localContext": "The I Love English content studio reviewing a draft lesson",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R14, R15, R16, R17, R18"
+    }
+   ],
+   "objectives": [
+    "I can write instructions that a learner understands on first reading.",
+    "I can review a colleague's draft with clear, kind comments.",
+    "I can check level-appropriate vocabulary (CEFR)."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "draft",
+     "ar": "مسودّة",
+     "fr": "brouillon"
+    },
+    {
+     "en": "reviewer",
+     "ar": "مراجِع",
+     "fr": "relecteur"
+    },
+    {
+     "en": "ambiguous",
+     "ar": "غامض",
+     "fr": "ambigu"
+    },
+    {
+     "en": "concise",
+     "ar": "موجز",
+     "fr": "concis"
+    },
+    {
+     "en": "level-appropriate",
+     "ar": "مناسب للمستوى",
+     "fr": "adapté au niveau"
+    },
+    {
+     "en": "answer key",
+     "ar": "مفتاح الإجابات",
+     "fr": "corrigé"
+    },
+    {
+     "en": "revise",
+     "ar": "يراجع ويعدّل",
+     "fr": "réviser"
+    },
+    {
+     "en": "approve",
+     "ar": "يوافق",
+     "fr": "approuver"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "3 min",
+     "note": "",
+     "body": "Read: \"Do the thing with the words.\" What is wrong with this instruction?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "4 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Reviewer:** The task is good, but instruction three is ambiguous.\n> **Author:** Which part?\n> **Reviewer:** \"Complete it appropriately\" — learners won't know what to write.\n> **Author:** How about \"Write one word in each gap\"?\n> **Reviewer:** Much better. And the answer key is missing for exercise B.\n> **Author:** I'll revise it today and send it back for approval."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "4 min",
+     "note": "",
+     "body": "**draft** — مسودّة / brouillon · **reviewer** — مراجِع / relecteur · **ambiguous** — غامض / ambigu · **concise** — موجز / concis · **level-appropriate** — مناسب للمستوى / adapté au niveau · **answer key** — مفتاح الإجابات / corrigé · **revise** — يراجع ويعدّل / réviser · **approve** — يوافق / approuver"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "4 min",
+     "note": "",
+     "body": "**Plain-language rules:** one action per sentence · verb first · numbers instead of words · avoid passive in instructions."
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "4 min",
+     "note": "",
+     "body": "Rewrite 6 ambiguous instructions so they are concise and level-appropriate for A2."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "3 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a 5-step instruction set and an answer key for a matching exercise."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "3 min",
+     "note": "",
+     "body": "Give review feedback on a partner's draft: one strength, two changes, one question."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "3 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Reviewer",
+     "line": "The task is good, but instruction three is ambiguous."
+    },
+    {
+     "speaker": "Author",
+     "line": "Which part?"
+    },
+    {
+     "speaker": "Reviewer",
+     "line": "\"Complete it appropriately\" — learners won't know what to write."
+    },
+    {
+     "speaker": "Author",
+     "line": "How about \"Write one word in each gap\"?"
+    },
+    {
+     "speaker": "Reviewer",
+     "line": "Much better. And the answer key is missing for exercise B."
+    },
+    {
+     "speaker": "Author",
+     "line": "I'll revise it today and send it back for approval."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Make concise: \"It is required that you listen.\"",
+     "answer": "Listen."
+    },
+    {
+     "prompt": "Fix: \"Answer the questions using words.\"",
+     "answer": "Answer each question in 3–5 words."
+    },
+    {
+     "prompt": "Is \"comprehensive\" A2-appropriate?",
+     "answer": "No — use \"complete\" / \"full\"."
+    },
+    {
+     "prompt": "What must every exercise include for teachers?",
+     "answer": "An answer key."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Unclear, can mean two things",
+     "answer": "ambiguous"
+    },
+    {
+     "prompt": "Short and clear",
+     "answer": "concise"
+    },
+    {
+     "prompt": "First version of a text",
+     "answer": "draft"
+    },
+    {
+     "prompt": "Instructions should start with a ___",
+     "answer": "verb"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Test every instruction on someone at the target level. If they ask a question, the instruction needs rewriting — not the learner."
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "slug": "l29-support-moderation-and-governance-polite-firmness",
+   "title": "Support, Moderation and Governance: Polite Firmness",
+   "cefr": "B1–B2",
+   "level": "B1–B2",
+   "ageStages": [
+    "Adult"
+   ],
+   "track": "Role-based",
+   "modes": [
+    "Career",
+    "Conversation First"
+   ],
+   "duration": "20 min",
+   "minutes": 20,
+   "localContext": "The platform help desk answering an upset user",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R19",
+    "R20",
+    "R21",
+    "R26",
+    "R27",
+    "R28"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R19, R20, R21, R26, R27, R28"
+    }
+   ],
+   "objectives": [
+    "I can acknowledge a complaint and show empathy.",
+    "I can explain a rule firmly but politely.",
+    "I can offer next steps and close the conversation."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "complaint",
+     "ar": "شكوى",
+     "fr": "réclamation"
+    },
+    {
+     "en": "apologise",
+     "ar": "يعتذر",
+     "fr": "s'excuser"
+    },
+    {
+     "en": "policy",
+     "ar": "سياسة",
+     "fr": "politique"
+    },
+    {
+     "en": "unfortunately",
+     "ar": "للأسف",
+     "fr": "malheureusement"
+    },
+    {
+     "en": "escalate",
+     "ar": "يُحيل إلى مستوى أعلى",
+     "fr": "escalader"
+    },
+    {
+     "en": "resolve",
+     "ar": "يحلّ",
+     "fr": "résoudre"
+    },
+    {
+     "en": "account",
+     "ar": "حساب",
+     "fr": "compte"
+    },
+    {
+     "en": "inappropriate",
+     "ar": "غير لائق",
+     "fr": "inapproprié"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Read two replies to a complaint. Which one would calm you down? Why?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "3 min",
+     "note": "Listen first, then read along.",
+     "body": "> **User:** My comment was deleted! This is unfair.\n> **Support:** I understand that's frustrating, and I'm sorry for the trouble.\n> **User:** I didn't do anything wrong.\n> **Support:** Unfortunately, the comment included personal phone numbers, which our policy doesn't allow.\n> **User:** Oh. I didn't know.\n> **Support:** What I can do is restore it without the numbers. Shall I do that?"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "3 min",
+     "note": "",
+     "body": "**complaint** — شكوى / réclamation · **apologise** — يعتذر / s'excuser · **policy** — سياسة / politique · **unfortunately** — للأسف / malheureusement · **escalate** — يُحيل إلى مستوى أعلى / escalader · **resolve** — يحلّ / résoudre · **account** — حساب / compte · **inappropriate** — غير لائق / inapproprié"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "3 min",
+     "note": "",
+     "body": "**Empathy + rule + option:** *I understand… Unfortunately, our policy… What I can do is…* · **Future for promises:** *I'll check and reply by…*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "3 min",
+     "note": "",
+     "body": "Label 6 sentences as empathy, rule or next step; reorder them into a reply."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Reply in writing to a user whose comment was removed for being inappropriate."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Phone role-play: a parent is angry about a payment. Stay calm, explain, offer a solution."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "User",
+     "line": "My comment was deleted! This is unfair."
+    },
+    {
+     "speaker": "Support",
+     "line": "I understand that's frustrating, and I'm sorry for the trouble."
+    },
+    {
+     "speaker": "User",
+     "line": "I didn't do anything wrong."
+    },
+    {
+     "speaker": "Support",
+     "line": "Unfortunately, the comment included personal phone numbers, which our policy doesn't allow."
+    },
+    {
+     "speaker": "User",
+     "line": "Oh. I didn't know."
+    },
+    {
+     "speaker": "Support",
+     "line": "What I can do is restore it without the numbers. Shall I do that?"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Show empathy (start)",
+     "answer": "I understand that's frustrating."
+    },
+    {
+     "prompt": "Introduce a rule politely",
+     "answer": "Unfortunately, our policy doesn't allow…"
+    },
+    {
+     "prompt": "Offer an alternative",
+     "answer": "What I can do is…"
+    },
+    {
+     "prompt": "Pass a case to a manager",
+     "answer": "I'll escalate this to my manager."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Word that softens bad news",
+     "answer": "Unfortunately"
+    },
+    {
+     "prompt": "A written rule of the platform",
+     "answer": "policy"
+    },
+    {
+     "prompt": "To fix a problem completely",
+     "answer": "resolve"
+    },
+    {
+     "prompt": "\"I'm sorry ___ the trouble.\"",
+     "answer": "for"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Never argue about feelings — acknowledge them. Be firm only about the rule, and always end with something you *can* do."
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "slug": "l30-capstone-explain-algeria-to-the-world",
+   "title": "Capstone: Explain Algeria to the World",
+   "cefr": "B1",
+   "level": "B1",
+   "ageStages": [
+    "Teen",
+    "Adult"
+   ],
+   "track": "Portfolio",
+   "modes": [
+    "Intensive",
+    "Guided with Teacher"
+   ],
+   "duration": "30 min",
+   "minutes": 30,
+   "localContext": "Presenting your city to an international online exchange",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R29",
+    "R09",
+    "R13"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R29, R09, R13"
+    }
+   ],
+   "objectives": [
+    "I can present a place, its history and culture in 2–3 minutes.",
+    "I can answer questions from an international audience.",
+    "I can reuse vocabulary from the whole course in a portfolio piece."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "heritage",
+     "ar": "تراث",
+     "fr": "patrimoine"
+    },
+    {
+     "en": "famous for",
+     "ar": "مشهور بـ",
+     "fr": "célèbre pour"
+    },
+    {
+     "en": "located",
+     "ar": "يقع",
+     "fr": "situé"
+    },
+    {
+     "en": "traditional",
+     "ar": "تقليدي",
+     "fr": "traditionnel"
+    },
+    {
+     "en": "landmark",
+     "ar": "معلم",
+     "fr": "monument"
+    },
+    {
+     "en": "welcoming",
+     "ar": "مضياف",
+     "fr": "accueillant"
+    },
+    {
+     "en": "cuisine",
+     "ar": "مطبخ",
+     "fr": "cuisine"
+    },
+    {
+     "en": "I recommend",
+     "ar": "أنصح بـ",
+     "fr": "je recommande"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "3 min",
+     "note": "",
+     "body": "Brainstorm: 3 things a foreign visitor should know about your wilaya."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "5 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Presenter:** Hello everyone! Today I'll tell you about Ghardaïa, located in the M'zab valley.\n> **Presenter:** It is famous for its traditional architecture and is a UNESCO heritage site.\n> **Guest:** When was it built?\n> **Presenter:** The towns were founded about a thousand years ago.\n> **Guest:** What food do you recommend?\n> **Presenter:** I recommend trying rfiss and dates. People there are very welcoming!"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "5 min",
+     "note": "",
+     "body": "**heritage** — تراث / patrimoine · **famous for** — مشهور بـ / célèbre pour · **located** — يقع / situé · **traditional** — تقليدي / traditionnel · **landmark** — معلم / monument · **welcoming** — مضياف / accueillant · **cuisine** — مطبخ / cuisine · **I recommend** — أنصح بـ / je recommande"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "5 min",
+     "note": "",
+     "body": "**Present simple for facts, past simple for history, present perfect for experience:** *Tlemcen is… It was built… Have you ever tried…?*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "5 min",
+     "note": "",
+     "body": "Fill a presentation frame: location → history → culture → food → recommendation."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "3 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write your 200-word portfolio text \"Welcome to my Algeria\" and record it."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "3 min",
+     "note": "",
+     "body": "Give your 2-minute talk, then answer 3 audience questions."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "3 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Presenter",
+     "line": "Hello everyone! Today I'll tell you about Ghardaïa, located in the M'zab valley."
+    },
+    {
+     "speaker": "Presenter",
+     "line": "It is famous for its traditional architecture and is a UNESCO heritage site."
+    },
+    {
+     "speaker": "Guest",
+     "line": "When was it built?"
+    },
+    {
+     "speaker": "Presenter",
+     "line": "The towns were founded about a thousand years ago."
+    },
+    {
+     "speaker": "Guest",
+     "line": "What food do you recommend?"
+    },
+    {
+     "speaker": "Presenter",
+     "line": "I recommend trying rfiss and dates. People there are very welcoming!"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Fact: Algeria / largest country in Africa",
+     "answer": "Algeria is the largest country in Africa."
+    },
+    {
+     "prompt": "History: the Casbah / build / 16th century",
+     "answer": "The Casbah was built in the 16th century."
+    },
+    {
+     "prompt": "Ask a visitor about experience (couscous)",
+     "answer": "Have you ever tried couscous?"
+    },
+    {
+     "prompt": "Recommend a landmark",
+     "answer": "I recommend visiting…"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Places and traditions passed down",
+     "answer": "heritage"
+    },
+    {
+     "prompt": "\"Oran is famous ___ raï music.\"",
+     "answer": "for"
+    },
+    {
+     "prompt": "A famous building or monument",
+     "answer": "landmark"
+    },
+    {
+     "prompt": "Friendly to visitors",
+     "answer": "welcoming"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Use one strong image per slide and speak to the audience, not the screen. Practise with the slide reader's read-aloud mode first."
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "slug": "l31-colours-and-animals",
+   "title": "Colours and Animals",
+   "cefr": "A1",
+   "level": "A1",
+   "ageStages": [
+    "Child (5–9 *Little learners*)"
+   ],
+   "track": "Kids",
+   "modes": [
+    "Story Mode",
+    "Quick Start"
+   ],
+   "duration": "10 min",
+   "minutes": 10,
+   "localContext": "A visit to the zoo in Ben Aknoun",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R05"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R05"
+    }
+   ],
+   "objectives": [
+    "I can name 6 colours.",
+    "I can name 6 animals.",
+    "I can say \"It's a red bird.\""
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "red",
+     "ar": "أحمر",
+     "fr": "rouge"
+    },
+    {
+     "en": "blue",
+     "ar": "أزرق",
+     "fr": "bleu"
+    },
+    {
+     "en": "yellow",
+     "ar": "أصفر",
+     "fr": "jaune"
+    },
+    {
+     "en": "green",
+     "ar": "أخضر",
+     "fr": "vert"
+    },
+    {
+     "en": "cat",
+     "ar": "قطّ",
+     "fr": "chat"
+    },
+    {
+     "en": "bird",
+     "ar": "عصفور",
+     "fr": "oiseau"
+    },
+    {
+     "en": "lion",
+     "ar": "أسد",
+     "fr": "lion"
+    },
+    {
+     "en": "camel",
+     "ar": "جمل",
+     "fr": "chameau"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "1 min",
+     "note": "",
+     "body": "Sing the colour song. Touch something *red*, then something *blue*."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Dad:** Look, Meriem! What's that?\n> **Meriem:** It's a lion!\n> **Dad:** What colour is it?\n> **Meriem:** It's yellow. A yellow lion!\n> **Dad:** And that bird?\n> **Meriem:** It's a blue bird. I like blue!"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**red** — أحمر / rouge · **blue** — أزرق / bleu · **yellow** — أصفر / jaune · **green** — أخضر / vert · **cat** — قطّ / chat · **bird** — عصفور / oiseau · **lion** — أسد / lion · **camel** — جمل / chameau"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**It's a + colour + animal:** *It's a yellow lion.* (colour comes **before** the animal)"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Colour by word: the picture says \"blue bird\", \"green cat\" — colour and say it."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "1 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Draw your favourite animal. Write its name and colour."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "1 min",
+     "note": "",
+     "body": "Guessing game: \"Is it a lion?\" — \"Yes, it is! / No, it isn't.\""
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "1 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Dad",
+     "line": "Look, Meriem! What's that?"
+    },
+    {
+     "speaker": "Meriem",
+     "line": "It's a lion!"
+    },
+    {
+     "speaker": "Dad",
+     "line": "What colour is it?"
+    },
+    {
+     "speaker": "Meriem",
+     "line": "It's yellow. A yellow lion!"
+    },
+    {
+     "speaker": "Dad",
+     "line": "And that bird?"
+    },
+    {
+     "speaker": "Meriem",
+     "line": "It's a blue bird. I like blue!"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Say it: 🐱 + green",
+     "answer": "It's a green cat."
+    },
+    {
+     "prompt": "Colour of the sky",
+     "answer": "blue"
+    },
+    {
+     "prompt": "Animal of the Sahara",
+     "answer": "camel"
+    },
+    {
+     "prompt": "\"Is it a bird?\" (yes)",
+     "answer": "Yes, it is."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Colour of a banana",
+     "answer": "yellow"
+    },
+    {
+     "prompt": "\"It's a ___ bird.\" (أحمر)",
+     "answer": "red"
+    },
+    {
+     "prompt": "The king of animals",
+     "answer": "lion"
+    },
+    {
+     "prompt": "Colour of grass",
+     "answer": "green"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**AR/FR:** in English the colour comes before the noun (*a red car*), not after (*سيارة حمراء / une voiture rouge*). Point and say it many times."
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "slug": "l32-my-school-bag-and-classroom",
+   "title": "My School Bag and Classroom",
+   "cefr": "A1",
+   "level": "A1",
+   "ageStages": [
+    "Child (9–11 *Explorers*)"
+   ],
+   "track": "Kids",
+   "modes": [
+    "Steady",
+    "Story Mode"
+   ],
+   "duration": "12 min",
+   "minutes": 12,
+   "localContext": "The first day of school in Mostaganem",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R05"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R05"
+    }
+   ],
+   "objectives": [
+    "I can name things in my school bag.",
+    "I can use *this / these* and *a / an*.",
+    "I can ask to borrow something politely."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "pencil",
+     "ar": "قلم رصاص",
+     "fr": "crayon"
+    },
+    {
+     "en": "eraser",
+     "ar": "ممحاة",
+     "fr": "gomme"
+    },
+    {
+     "en": "ruler",
+     "ar": "مسطرة",
+     "fr": "règle"
+    },
+    {
+     "en": "notebook",
+     "ar": "كرّاس",
+     "fr": "cahier"
+    },
+    {
+     "en": "pencil case",
+     "ar": "مقلمة",
+     "fr": "trousse"
+    },
+    {
+     "en": "board",
+     "ar": "سبّورة",
+     "fr": "tableau"
+    },
+    {
+     "en": "desk",
+     "ar": "طاولة",
+     "fr": "bureau"
+    },
+    {
+     "en": "borrow",
+     "ar": "يستعير",
+     "fr": "emprunter"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "1 min",
+     "note": "",
+     "body": "Open your bag. Hold up each thing you know in English."
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Teacher:** Good morning! Do you have your things?\n> **Anis:** Yes. This is my notebook and these are my pencils.\n> **Teacher:** Very good. Where is your eraser?\n> **Anis:** Oh no! I don't have an eraser.\n> **Anis:** Selma, can I borrow your eraser, please?\n> **Selma:** Sure, here you are."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**pencil** — قلم رصاص / crayon · **eraser** — ممحاة / gomme · **ruler** — مسطرة / règle · **notebook** — كرّاس / cahier · **pencil case** — مقلمة / trousse · **board** — سبّورة / tableau · **desk** — طاولة / bureau · **borrow** — يستعير / emprunter"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**a / an:** *a ruler, an eraser* · **this / these:** *This is my pen. These are my books.*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Choose *a* or *an* for 8 objects; write *this* or *these* under pictures."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "1 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write 5 sentences: \"In my bag I have…\""
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "1 min",
+     "note": "",
+     "body": "Ask your partner: \"Can I borrow your ruler, please?\" — \"Sure, here you are.\""
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "1 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Teacher",
+     "line": "Good morning! Do you have your things?"
+    },
+    {
+     "speaker": "Anis",
+     "line": "Yes. This is my notebook and these are my pencils."
+    },
+    {
+     "speaker": "Teacher",
+     "line": "Very good. Where is your eraser?"
+    },
+    {
+     "speaker": "Anis",
+     "line": "Oh no! I don't have an eraser."
+    },
+    {
+     "speaker": "Anis",
+     "line": "Selma, can I borrow your eraser, please?"
+    },
+    {
+     "speaker": "Selma",
+     "line": "Sure, here you are."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "a or an: ___ apple",
+     "answer": "an"
+    },
+    {
+     "prompt": "a or an: ___ notebook",
+     "answer": "a"
+    },
+    {
+     "prompt": "Plural: This is my pen → (pens)",
+     "answer": "These are my pens."
+    },
+    {
+     "prompt": "Ask politely for a ruler",
+     "answer": "Can I borrow your ruler, please?"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "You write on it at the front of the class",
+     "answer": "board"
+    },
+    {
+     "prompt": "\"___ are my books.\"",
+     "answer": "These"
+    },
+    {
+     "prompt": "It removes pencil mistakes",
+     "answer": "eraser"
+    },
+    {
+     "prompt": "Answer when you give something",
+     "answer": "Here you are."
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Use *an* before a vowel **sound** (a, e, i, o, u): *an eraser, an apple*. Practise with real objects from the bag."
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "slug": "l33-at-the-doctor-describing-symptoms",
+   "title": "At the Doctor: Describing Symptoms",
+   "cefr": "A2",
+   "level": "A2",
+   "ageStages": [
+    "Teen",
+    "Adult",
+    "Senior"
+   ],
+   "track": "Health",
+   "modes": [
+    "Conversation First",
+    "Steady"
+   ],
+   "duration": "15 min",
+   "minutes": 15,
+   "localContext": "A polyclinic consultation in Sidi Bel Abbès",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R03"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R03"
+    }
+   ],
+   "objectives": [
+    "I can say what hurts and how long I have been ill.",
+    "I can understand simple doctor's advice.",
+    "I can ask about medicine and doses."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "headache",
+     "ar": "صداع",
+     "fr": "mal de tête"
+    },
+    {
+     "en": "fever",
+     "ar": "حمّى",
+     "fr": "fièvre"
+    },
+    {
+     "en": "cough",
+     "ar": "سعال",
+     "fr": "toux"
+    },
+    {
+     "en": "sore throat",
+     "ar": "التهاب الحلق",
+     "fr": "mal de gorge"
+    },
+    {
+     "en": "prescription",
+     "ar": "وصفة طبية",
+     "fr": "ordonnance"
+    },
+    {
+     "en": "twice a day",
+     "ar": "مرّتين في اليوم",
+     "fr": "deux fois par jour"
+    },
+    {
+     "en": "rest",
+     "ar": "راحة",
+     "fr": "repos"
+    },
+    {
+     "en": "allergic to",
+     "ar": "لديه حساسية من",
+     "fr": "allergique à"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Point to body parts: *head, throat, stomach, back*. What can hurt?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Doctor:** Hello. What's the problem?\n> **Patient:** I have a sore throat and a fever.\n> **Doctor:** How long have you had the fever?\n> **Patient:** Since Sunday. And I cough at night.\n> **Doctor:** You should rest and drink a lot of water. Take this medicine twice a day.\n> **Patient:** OK. I'm allergic to penicillin — is that a problem?\n> **Doctor:** Good question. This one has no penicillin. Here's your prescription."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**headache** — صداع / mal de tête · **fever** — حمّى / fièvre · **cough** — سعال / toux · **sore throat** — التهاب الحلق / mal de gorge · **prescription** — وصفة طبية / ordonnance · **twice a day** — مرّتين في اليوم / deux fois par jour · **rest** — راحة / repos · **allergic to** — لديه حساسية من / allergique à"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**I have a… / My… hurts** · **for / since:** *for three days, since Monday* · **should** for advice"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Match symptoms to pictures; complete sentences with *for* or *since*."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a short message to your teacher explaining why you missed class."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Role-play a consultation: patient explains, doctor asks two questions and gives advice."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Doctor",
+     "line": "Hello. What's the problem?"
+    },
+    {
+     "speaker": "Patient",
+     "line": "I have a sore throat and a fever."
+    },
+    {
+     "speaker": "Doctor",
+     "line": "How long have you had the fever?"
+    },
+    {
+     "speaker": "Patient",
+     "line": "Since Sunday. And I cough at night."
+    },
+    {
+     "speaker": "Doctor",
+     "line": "You should rest and drink a lot of water. Take this medicine twice a day."
+    },
+    {
+     "speaker": "Patient",
+     "line": "OK. I'm allergic to penicillin — is that a problem?"
+    },
+    {
+     "speaker": "Doctor",
+     "line": "Good question. This one has no penicillin. Here's your prescription."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Pain in your head",
+     "answer": "I have a headache."
+    },
+    {
+     "prompt": "\"I've been ill ___ three days.\"",
+     "answer": "for"
+    },
+    {
+     "prompt": "Advice: (drink water)",
+     "answer": "You should drink water."
+    },
+    {
+     "prompt": "Tell the doctor about an allergy (aspirin)",
+     "answer": "I'm allergic to aspirin."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "High body temperature",
+     "answer": "fever"
+    },
+    {
+     "prompt": "Paper from the doctor for the pharmacy",
+     "answer": "prescription"
+    },
+    {
+     "prompt": "\"Take it ___ a day.\" (2×)",
+     "answer": "twice"
+    },
+    {
+     "prompt": "\"I've had it ___ Monday.\"",
+     "answer": "since"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**FR:** *J'ai mal à la tête* → *I have a headache* (not *I have bad at the head*). Always mention allergies first."
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "slug": "l34-using-a-smartphone-and-apps",
+   "title": "Using a Smartphone and Apps",
+   "cefr": "A2",
+   "level": "A2",
+   "ageStages": [
+    "Teen",
+    "Adult",
+    "Senior"
+   ],
+   "track": "Digital",
+   "modes": [
+    "Quick Start",
+    "Steady"
+   ],
+   "duration": "15 min",
+   "minutes": 15,
+   "localContext": "Setting up a new phone and the BaridiMob app",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R03"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R03"
+    }
+   ],
+   "objectives": [
+    "I can understand common app buttons and messages.",
+    "I can describe a phone problem.",
+    "I can give step-by-step instructions with *first, then, finally*."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "download",
+     "ar": "يحمّل",
+     "fr": "télécharger"
+    },
+    {
+     "en": "settings",
+     "ar": "الإعدادات",
+     "fr": "paramètres"
+    },
+    {
+     "en": "password",
+     "ar": "كلمة السر",
+     "fr": "mot de passe"
+    },
+    {
+     "en": "update",
+     "ar": "تحديث",
+     "fr": "mise à jour"
+    },
+    {
+     "en": "battery",
+     "ar": "بطارية",
+     "fr": "batterie"
+    },
+    {
+     "en": "tap",
+     "ar": "ينقر",
+     "fr": "appuyer"
+    },
+    {
+     "en": "screen",
+     "ar": "شاشة",
+     "fr": "écran"
+    },
+    {
+     "en": "log in",
+     "ar": "يسجّل الدخول",
+     "fr": "se connecter"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Open your phone settings. How many words do you already understand?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Grandma:** My phone says \"Update available\". What does it mean?\n> **Sami:** It means there's a new version. First, plug in the charger.\n> **Grandma:** OK, the battery is low anyway.\n> **Sami:** Then open Settings and tap \"Update\".\n> **Grandma:** It asks for a password.\n> **Sami:** Enter your phone password. Finally, wait — don't turn it off!"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**download** — يحمّل / télécharger · **settings** — الإعدادات / paramètres · **password** — كلمة السر / mot de passe · **update** — تحديث / mise à jour · **battery** — بطارية / batterie · **tap** — ينقر / appuyer · **screen** — شاشة / écran · **log in** — يسجّل الدخول / se connecter"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**Sequencers:** *First… Then… After that… Finally…* · **Imperatives:** *Tap, swipe, enter.*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Order 6 steps to install an app; match error messages to their meaning."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write instructions for a grandparent: how to make a video call in 5 steps."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Help a partner on the phone: they describe the problem, you give steps."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Grandma",
+     "line": "My phone says \"Update available\". What does it mean?"
+    },
+    {
+     "speaker": "Sami",
+     "line": "It means there's a new version. First, plug in the charger."
+    },
+    {
+     "speaker": "Grandma",
+     "line": "OK, the battery is low anyway."
+    },
+    {
+     "speaker": "Sami",
+     "line": "Then open Settings and tap \"Update\"."
+    },
+    {
+     "speaker": "Grandma",
+     "line": "It asks for a password."
+    },
+    {
+     "speaker": "Sami",
+     "line": "Enter your phone password. Finally, wait — don't turn it off!"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Meaning of \"Wrong password\"",
+     "answer": "The password is not correct."
+    },
+    {
+     "prompt": "First step to get an app",
+     "answer": "Download it from the store."
+    },
+    {
+     "prompt": "Say your phone has little energy",
+     "answer": "My battery is low."
+    },
+    {
+     "prompt": "Sequencer for the last step",
+     "answer": "Finally"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "To enter your account",
+     "answer": "log in"
+    },
+    {
+     "prompt": "Touch the screen quickly",
+     "answer": "tap"
+    },
+    {
+     "prompt": "New version of an app",
+     "answer": "update"
+    },
+    {
+     "prompt": "Where you change phone options",
+     "answer": "settings"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Switching your phone language to English for one week is a free, daily vocabulary lesson."
+    }
+   ]
+  },
+  {
+   "id": "L35",
+   "slug": "l35-weather-and-seasons-in-algeria",
+   "title": "Weather and Seasons in Algeria",
+   "cefr": "A1",
+   "level": "A1",
+   "ageStages": [
+    "Child (9–11 *Explorers*)",
+    "Teen",
+    "Adult"
+   ],
+   "track": "General",
+   "modes": [
+    "Quick Start",
+    "Audio Only"
+   ],
+   "duration": "12 min",
+   "minutes": 12,
+   "localContext": "Snow in Batna, heat in Adrar, rain in Jijel",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02"
+    }
+   ],
+   "objectives": [
+    "I can say what the weather is like today.",
+    "I can name the four seasons.",
+    "I can say what I wear in each season."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "sunny",
+     "ar": "مشمس",
+     "fr": "ensoleillé"
+    },
+    {
+     "en": "rainy",
+     "ar": "ممطر",
+     "fr": "pluvieux"
+    },
+    {
+     "en": "windy",
+     "ar": "عاصف",
+     "fr": "venteux"
+    },
+    {
+     "en": "hot / cold",
+     "ar": "حار / بارد",
+     "fr": "chaud / froid"
+    },
+    {
+     "en": "snow",
+     "ar": "ثلج",
+     "fr": "neige"
+    },
+    {
+     "en": "summer / winter",
+     "ar": "صيف / شتاء",
+     "fr": "été / hiver"
+    },
+    {
+     "en": "spring / autumn",
+     "ar": "ربيع / خريف",
+     "fr": "printemps / automne"
+    },
+    {
+     "en": "degrees",
+     "ar": "درجات",
+     "fr": "degrés"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "1 min",
+     "note": "",
+     "body": "Look out of the window. One word: what's the weather like?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "2 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Karim (Batna):** Hi Yasmine! It's snowing here in Batna!\n> **Yasmine (Adrar):** Really? Here it's sunny and hot.\n> **Karim:** How hot is it?\n> **Yasmine:** Thirty degrees — in winter!\n> **Karim:** Wow. I'm wearing a coat and a hat.\n> **Yasmine:** And I'm wearing a T-shirt!"
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "2 min",
+     "note": "",
+     "body": "**sunny** — مشمس / ensoleillé · **rainy** — ممطر / pluvieux · **windy** — عاصف / venteux · **hot / cold** — حار / بارد / chaud / froid · **snow** — ثلج / neige · **summer / winter** — صيف / شتاء / été / hiver · **spring / autumn** — ربيع / خريف / printemps / automne · **degrees** — درجات / degrés"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "2 min",
+     "note": "",
+     "body": "**It's + adjective:** *It's sunny.* · **It's -ing now:** *It's raining.* · **In + season:** *in winter*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "2 min",
+     "note": "",
+     "body": "Match weather icons to words; read a weather map of Algeria and complete sentences."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "1 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a weather report for 3 cities: \"In Adrar it's hot — 45 degrees.\""
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "1 min",
+     "note": "",
+     "body": "Phone call to a friend in another wilaya: ask and compare the weather."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "1 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Karim (Batna)",
+     "line": "Hi Yasmine! It's snowing here in Batna!"
+    },
+    {
+     "speaker": "Yasmine (Adrar)",
+     "line": "Really? Here it's sunny and hot."
+    },
+    {
+     "speaker": "Karim",
+     "line": "How hot is it?"
+    },
+    {
+     "speaker": "Yasmine",
+     "line": "Thirty degrees — in winter!"
+    },
+    {
+     "speaker": "Karim",
+     "line": "Wow. I'm wearing a coat and a hat."
+    },
+    {
+     "speaker": "Yasmine",
+     "line": "And I'm wearing a T-shirt!"
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "☀️ in a sentence",
+     "answer": "It's sunny."
+    },
+    {
+     "prompt": "🌧️ right now",
+     "answer": "It's raining."
+    },
+    {
+     "prompt": "Season after winter",
+     "answer": "spring"
+    },
+    {
+     "prompt": "What do you wear when it's cold?",
+     "answer": "a coat / a jacket / a scarf"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "White, cold, falls in Batna in winter",
+     "answer": "snow"
+    },
+    {
+     "prompt": "\"___ summer it's hot.\"",
+     "answer": "In"
+    },
+    {
+     "prompt": "Opposite of hot",
+     "answer": "cold"
+    },
+    {
+     "prompt": "\"It's 30 ___.\"",
+     "answer": "degrees"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**AR/FR:** English needs *it* for weather: *It's raining* (not *Is raining* / *Pleut*)."
+    }
+   ]
+  },
+  {
+   "id": "L36",
+   "slug": "l36-booking-travel-trains-and-hotels",
+   "title": "Booking Travel: Trains and Hotels",
+   "cefr": "A2–B1",
+   "level": "A2–B1",
+   "ageStages": [
+    "Teen",
+    "Adult"
+   ],
+   "track": "Tourism",
+   "modes": [
+    "Conversation First",
+    "Career"
+   ],
+   "duration": "20 min",
+   "minutes": 20,
+   "localContext": "The Algiers–Oran train; a hotel booking in Annaba",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R03"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R03"
+    }
+   ],
+   "objectives": [
+    "I can buy a train ticket and ask about times and platforms.",
+    "I can book a hotel room by phone or email.",
+    "I can ask about price, breakfast and check-out."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "single / return",
+     "ar": "ذهاب / ذهاب وإياب",
+     "fr": "aller simple / aller-retour"
+    },
+    {
+     "en": "platform",
+     "ar": "رصيف",
+     "fr": "quai"
+    },
+    {
+     "en": "departure",
+     "ar": "مغادرة",
+     "fr": "départ"
+    },
+    {
+     "en": "booking",
+     "ar": "حجز",
+     "fr": "réservation"
+    },
+    {
+     "en": "double room",
+     "ar": "غرفة مزدوجة",
+     "fr": "chambre double"
+    },
+    {
+     "en": "available",
+     "ar": "متاح",
+     "fr": "disponible"
+    },
+    {
+     "en": "check-in / check-out",
+     "ar": "تسجيل الوصول / المغادرة",
+     "fr": "arrivée / départ"
+    },
+    {
+     "en": "included",
+     "ar": "مشمول",
+     "fr": "inclus"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "2 min",
+     "note": "",
+     "body": "Have you travelled by train in Algeria? Where to?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "3 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Traveller:** Good morning. I'd like a return ticket to Oran, please.\n> **Clerk:** For today? The next train leaves at 14:20.\n> **Traveller:** Which platform does it leave from?\n> **Clerk:** Platform three. That's 2,400 dinars.\n> **Receptionist:** Hotel Seybouse, good evening.\n> **Traveller:** Hello, do you have a double room available for Friday and Saturday?\n> **Receptionist:** Yes, 9,000 dinars a night, breakfast included. Check-out is at noon."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "3 min",
+     "note": "",
+     "body": "**single / return** — ذهاب / ذهاب وإياب / aller simple / aller-retour · **platform** — رصيف / quai · **departure** — مغادرة / départ · **booking** — حجز / réservation · **double room** — غرفة مزدوجة / chambre double · **available** — متاح / disponible · **check-in / check-out** — تسجيل الوصول / المغادرة / arrivée / départ · **included** — مشمول / inclus"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "3 min",
+     "note": "",
+     "body": "**Polite requests:** *I'd like… / Could I…?* · **Questions about time:** *What time does it leave? Which platform?*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "3 min",
+     "note": "",
+     "body": "Read a train timetable and answer 5 questions; complete a hotel booking form."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "2 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write an email to a hotel booking a double room for two nights with breakfast."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "2 min",
+     "note": "",
+     "body": "Role-play at the station ticket office, then at the hotel reception."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "2 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Traveller",
+     "line": "Good morning. I'd like a return ticket to Oran, please."
+    },
+    {
+     "speaker": "Clerk",
+     "line": "For today? The next train leaves at 14:20."
+    },
+    {
+     "speaker": "Traveller",
+     "line": "Which platform does it leave from?"
+    },
+    {
+     "speaker": "Clerk",
+     "line": "Platform three. That's 2,400 dinars."
+    },
+    {
+     "speaker": "Receptionist",
+     "line": "Hotel Seybouse, good evening."
+    },
+    {
+     "speaker": "Traveller",
+     "line": "Hello, do you have a double room available for Friday and Saturday?"
+    },
+    {
+     "speaker": "Receptionist",
+     "line": "Yes, 9,000 dinars a night, breakfast included. Check-out is at noon."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Ask for a ticket there and back",
+     "answer": "I'd like a return ticket, please."
+    },
+    {
+     "prompt": "Ask about departure time",
+     "answer": "What time does the train leave?"
+    },
+    {
+     "prompt": "Ask if a room is free",
+     "answer": "Do you have a room available?"
+    },
+    {
+     "prompt": "Ask about breakfast",
+     "answer": "Is breakfast included?"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Ticket for one direction only",
+     "answer": "single"
+    },
+    {
+     "prompt": "Where you wait for the train",
+     "answer": "platform"
+    },
+    {
+     "prompt": "\"Breakfast is ___.\" (part of the price)",
+     "answer": "included"
+    },
+    {
+     "prompt": "Leaving the hotel officially",
+     "answer": "check-out"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Say times like *fourteen twenty* (14:20) or *twenty past two*. Write the time down when buying tickets to avoid mistakes."
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "slug": "l37-giving-a-short-presentation",
+   "title": "Giving a Short Presentation",
+   "cefr": "B2",
+   "level": "B2",
+   "ageStages": [
+    "Teen",
+    "Adult"
+   ],
+   "track": "Skills",
+   "modes": [
+    "Career",
+    "Intensive"
+   ],
+   "duration": "25 min",
+   "minutes": 25,
+   "localContext": "A university project defence in Algiers; a start-up pitch at an incubator",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R03"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R03"
+    }
+   ],
+   "objectives": [
+    "I can structure a 3-minute presentation with signposting language.",
+    "I can describe a chart or data clearly.",
+    "I can handle questions confidently."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "outline",
+     "ar": "مخطّط",
+     "fr": "plan"
+    },
+    {
+     "en": "to sum up",
+     "ar": "باختصار",
+     "fr": "pour résumer"
+    },
+    {
+     "en": "moving on",
+     "ar": "ننتقل إلى",
+     "fr": "passons à"
+    },
+    {
+     "en": "chart",
+     "ar": "رسم بياني",
+     "fr": "graphique"
+    },
+    {
+     "en": "significant",
+     "ar": "ملحوظ",
+     "fr": "significatif"
+    },
+    {
+     "en": "highlight",
+     "ar": "يبرز",
+     "fr": "souligner"
+    },
+    {
+     "en": "audience",
+     "ar": "الجمهور",
+     "fr": "public"
+    },
+    {
+     "en": "That's a good question",
+     "ar": "هذا سؤال جيد",
+     "fr": "Bonne question"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "3 min",
+     "note": "",
+     "body": "Watch the first 20 seconds of two talks. Which opening grabs your attention? Why?"
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "4 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Presenter:** Good morning. Today I'll present our app for local farmers. First, the problem.\n> **Presenter:** As you can see in this chart, prices rose significantly last year.\n> **Presenter:** Moving on to our solution: farmers sell directly to shops.\n> **Presenter:** To sum up, fairer prices and less waste. Thank you.\n> **Jury:** How will you reach farmers without smartphones?\n> **Presenter:** That's a good question. We'll work with cooperatives and SMS."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "4 min",
+     "note": "",
+     "body": "**outline** — مخطّط / plan · **to sum up** — باختصار / pour résumer · **moving on** — ننتقل إلى / passons à · **chart** — رسم بياني / graphique · **significant** — ملحوظ / significatif · **highlight** — يبرز / souligner · **audience** — الجمهور / public · **That's a good question** — هذا سؤال جيد / Bonne question"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "4 min",
+     "note": "",
+     "body": "**Signposting:** *First, I'll… Moving on to… As you can see… To sum up…* · **Data language:** *a significant rise, peaked at, remained stable*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "4 min",
+     "note": "",
+     "body": "Put signposting phrases into the right part of a talk; describe a bar chart with 4 sentences."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "3 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Prepare 4 slides and a script for a 3-minute talk on your project or business idea."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "3 min",
+     "note": "",
+     "body": "Give the talk to a partner; they ask two questions — use a holding phrase before answering."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "3 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Presenter",
+     "line": "Good morning. Today I'll present our app for local farmers. First, the problem."
+    },
+    {
+     "speaker": "Presenter",
+     "line": "As you can see in this chart, prices rose significantly last year."
+    },
+    {
+     "speaker": "Presenter",
+     "line": "Moving on to our solution: farmers sell directly to shops."
+    },
+    {
+     "speaker": "Presenter",
+     "line": "To sum up, fairer prices and less waste. Thank you."
+    },
+    {
+     "speaker": "Jury",
+     "line": "How will you reach farmers without smartphones?"
+    },
+    {
+     "speaker": "Presenter",
+     "line": "That's a good question. We'll work with cooperatives and SMS."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Introduce the structure",
+     "answer": "First, I'll talk about…, then…, and finally…"
+    },
+    {
+     "prompt": "Change topic",
+     "answer": "Moving on to…"
+    },
+    {
+     "prompt": "Point to a chart",
+     "answer": "As you can see in this chart, …"
+    },
+    {
+     "prompt": "Gain time before answering",
+     "answer": "That's a good question."
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Phrase to conclude",
+     "answer": "To sum up"
+    },
+    {
+     "prompt": "The people listening",
+     "answer": "audience"
+    },
+    {
+     "prompt": "Large, important (change)",
+     "answer": "significant"
+    },
+    {
+     "prompt": "A visual with bars or lines",
+     "answer": "chart"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "Rehearse with the slide reader's fullscreen + speaker notes. Time yourself: 3 minutes is about 400 words."
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "slug": "l38-debating-opinions-politely",
+   "title": "Debating Opinions Politely",
+   "cefr": "B2",
+   "level": "B2",
+   "ageStages": [
+    "Teen",
+    "Adult"
+   ],
+   "track": "Skills",
+   "modes": [
+    "Conversation First",
+    "Exam Prep"
+   ],
+   "duration": "25 min",
+   "minutes": 25,
+   "localContext": "A high-school debate club in Tlemcen: \"Should phones be allowed at school?\"",
+   "curriculum": "",
+   "activities": "",
+   "roles": [
+    "R02",
+    "R09"
+   ],
+   "roleMap": [
+    {
+     "label": "Learners",
+     "text": "R02, R09"
+    }
+   ],
+   "objectives": [
+    "I can give and justify an opinion.",
+    "I can agree, disagree and concede politely.",
+    "I can use linking words to build an argument (BAC essay skill)."
+   ],
+   "vocabHeader": [
+    "EN",
+    "AR",
+    "FR"
+   ],
+   "vocabulary": [
+    {
+     "en": "in my opinion",
+     "ar": "في رأيي",
+     "fr": "à mon avis"
+    },
+    {
+     "en": "I see your point, but",
+     "ar": "أفهم وجهة نظرك، لكن",
+     "fr": "je comprends, mais"
+    },
+    {
+     "en": "furthermore",
+     "ar": "علاوة على ذلك",
+     "fr": "de plus"
+    },
+    {
+     "en": "however",
+     "ar": "ومع ذلك",
+     "fr": "cependant"
+    },
+    {
+     "en": "evidence",
+     "ar": "دليل",
+     "fr": "preuve"
+    },
+    {
+     "en": "argue",
+     "ar": "يجادل",
+     "fr": "soutenir"
+    },
+    {
+     "en": "on the other hand",
+     "ar": "من ناحية أخرى",
+     "fr": "d'un autre côté"
+    },
+    {
+     "en": "convincing",
+     "ar": "مقنع",
+     "fr": "convaincant"
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "name": "Warm-up",
+     "duration": "3 min",
+     "note": "",
+     "body": "Stand on the left if you agree, right if you disagree: \"Homework should be banned.\""
+    },
+    {
+     "n": 2,
+     "name": "Input",
+     "duration": "4 min",
+     "note": "Listen first, then read along.",
+     "body": "> **Ines:** In my opinion, phones should be allowed for research.\n> **Walid:** I see your point, but they distract students.\n> **Ines:** That's true. However, teachers can set clear rules.\n> **Walid:** Furthermore, not every family can afford a smartphone.\n> **Ines:** Although that's a fair point, schools could provide tablets.\n> **Judge:** Both arguments were convincing — Ines gave more evidence."
+    },
+    {
+     "n": 3,
+     "name": "Vocabulary",
+     "duration": "4 min",
+     "note": "",
+     "body": "**in my opinion** — في رأيي / à mon avis · **I see your point, but** — أفهم وجهة نظرك، لكن / je comprends, mais · **furthermore** — علاوة على ذلك / de plus · **however** — ومع ذلك / cependant · **evidence** — دليل / preuve · **argue** — يجادل / soutenir · **on the other hand** — من ناحية أخرى / d'un autre côté · **convincing** — مقنع / convaincant"
+    },
+    {
+     "n": 4,
+     "name": "Language focus",
+     "duration": "4 min",
+     "note": "",
+     "body": "**Linking:** *Firstly, furthermore, however, on the other hand, therefore* · **Conceding:** *Although…, I still think…*"
+    },
+    {
+     "n": 5,
+     "name": "Controlled practice",
+     "duration": "4 min",
+     "note": "",
+     "body": "Sort 10 phrases into agree / disagree / concede; join pairs of sentences with *however* or *furthermore*."
+    },
+    {
+     "n": 6,
+     "name": "Output",
+     "duration": "3 min",
+     "note": "Send it to your teacher for feedback.",
+     "body": "Write a 150-word for-and-against paragraph on phones at school (BAC format)."
+    },
+    {
+     "n": 7,
+     "name": "Speaking",
+     "duration": "3 min",
+     "note": "",
+     "body": "Mini-debate in teams of two: opening, rebuttal, conclusion — 1 minute each."
+    },
+    {
+     "n": 8,
+     "name": "Exit check",
+     "duration": "3 min",
+     "note": "",
+     "body": "Answer the exit check to complete the lesson and add the new words to your review."
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Ines",
+     "line": "In my opinion, phones should be allowed for research."
+    },
+    {
+     "speaker": "Walid",
+     "line": "I see your point, but they distract students."
+    },
+    {
+     "speaker": "Ines",
+     "line": "That's true. However, teachers can set clear rules."
+    },
+    {
+     "speaker": "Walid",
+     "line": "Furthermore, not every family can afford a smartphone."
+    },
+    {
+     "speaker": "Ines",
+     "line": "Although that's a fair point, schools could provide tablets."
+    },
+    {
+     "speaker": "Judge",
+     "line": "Both arguments were convincing — Ines gave more evidence."
+    }
+   ],
+   "practice": [
+    {
+     "prompt": "Disagree politely",
+     "answer": "I see your point, but…"
+    },
+    {
+     "prompt": "Add an argument",
+     "answer": "Furthermore, …"
+    },
+    {
+     "prompt": "Contrast",
+     "answer": "However, … / On the other hand, …"
+    },
+    {
+     "prompt": "Concede then insist",
+     "answer": "Although…, I still think…"
+    }
+   ],
+   "exitCheck": [
+    {
+     "prompt": "Facts that support an argument",
+     "answer": "evidence"
+    },
+    {
+     "prompt": "Word for 'in addition' (formal)",
+     "answer": "furthermore"
+    },
+    {
+     "prompt": "\"Phones help research. ___, they distract.\"",
+     "answer": "However"
+    },
+    {
+     "prompt": "Strong enough to make you believe",
+     "answer": "convincing"
+    }
+   ],
+   "notes": [
+    {
+     "label": "Support tips",
+     "body": "**FR:** *Actually* ≠ *actuellement* — use *currently*. In debates, attack the idea, never the person: *That argument ignores…*"
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "kids-and-explorers",
+   "name": "Kids and Explorers",
+   "audience": "Children 5–12 with a parent",
+   "lessons": [
+    "L31",
+    "L32",
+    "L35",
+    "L03"
+   ]
+  },
+  {
+   "id": "travel-and-daily-life",
+   "name": "Travel and Daily Life",
+   "audience": "Adults, seniors, travellers",
+   "lessons": [
+    "L35",
+    "L33",
+    "L34",
+    "L36"
+   ]
+  },
+  {
+   "id": "upper-level-b2",
+   "name": "Upper Level B2",
+   "audience": "University, career, BAC+",
+   "lessons": [
+    "L37",
+    "L38",
+    "L27",
+    "L30"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, IBM_Plex_Sans_Arabic, Zilla_Slab } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,7 +11,7 @@ import { SiteFooter } from "@/components/shell/SiteFooter";
 import ScrollControls from "@/components/ScrollControls";
 import { getSession, getUser } from "@/lib/session";
 import { ROLES, staffAreas } from "@/lib/rbac";
-import { Query, count, safe } from "@/lib/db";
+import { safe, unreadCount } from "@/lib/db";
 import { pick } from "@/lib/content/types";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../globals.css";
@@ -37,6 +38,13 @@ const display = Zilla_Slab({
   display: "swap",
 });
 
+// Hand-drawn script for short accent words in headings.
+const hand = localFont({
+  src: "../../../public/Fontlogo/Libertinage.ttf",
+  variable: "--font-libertinage",
+  display: "swap",
+});
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -59,9 +67,8 @@ export const viewport: Viewport = { themeColor: "#000000" };
 async function headerUser(locale: string): Promise<HeaderUser | null> {
   const user = await getUser();
   if (!user) return null;
-  const session = await safe(() => getSession(), null);
+  const [session, unread] = await Promise.all([safe(() => getSession(), null), unreadCount(user.id)]);
   const primary = [...user.roles].sort((a, b) => Number(ROLES[b].staff) - Number(ROLES[a].staff))[0];
-  const unread = await safe(() => count("notifications", [Query.equal("userId", user.id), Query.isNull("readAt")]), 0);
   return {
     name: session?.active.name ?? user.name,
     avatarFileId: session?.active.avatarFileId ?? null,
@@ -79,7 +86,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const user = await headerUser(locale);
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${latin.variable} ${arabic.variable} ${display.variable} h-full`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${latin.variable} ${arabic.variable} ${display.variable} ${hand.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <NextIntlClientProvider>
           <a href="#main" className="sr-only z-[70] bg-white px-3 py-2 text-text focus:not-sr-only focus:fixed focus:top-2 focus:start-2">
