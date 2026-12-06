@@ -1,8 +1,8 @@
-// Branded HTML emails — brand-red header band, ink text, red CTA.
+// Branded HTML emails — navy header band, ink text, navy CTA.
 // Table-based layout for email-client compatibility; all styling is inline.
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const SUN = "#91000a";
+const SUN = "#002c91";
 const INK = "#141414";
 const LINK = "#1a6fb0";
 
@@ -41,7 +41,7 @@ function layout(copy: Copy, ctaUrl?: string) {
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
     <tr><td style="background:${SUN};border-radius:14px 14px 0 0;padding:22px 32px;">
-      <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">Eritt<span style="color:#ffb3b8;">.</span></span>
+      <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">Eritt<span style="color:#9db4f5;">.</span></span>
       <span style="display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ffffff;opacity:0.8;margin-top:2px;">I love English</span>
     </td></tr>
     <tr><td style="background:#ffffff;padding:32px;font-family:Arial,Helvetica,sans-serif;">
