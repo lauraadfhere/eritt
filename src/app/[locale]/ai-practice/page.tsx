@@ -40,7 +40,14 @@ export default async function AiPracticePage({ params, searchParams }: PageProps
             ? t({ ar: "في حسابات الأطفال نستخدم محادثات مبرمجة فقط، دون ذكاء اصطناعي حر.", en: "Child profiles use scripted conversations only, with no open AI chat.", fr: "Les profils enfants utilisent uniquement des conversations scénarisées." })
             : t({ ar: "قد يخطئ الشريك. لا تشارك معلومات شخصية، ويمكنك الإبلاغ عن أي رد من صفحة الدرس.", en: "The partner can make mistakes. Do not share personal information; you can report any reply from the lesson page.", fr: "Le partenaire peut se tromper. Ne partagez pas d'informations personnelles." })}
         </Callout>
-        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+        {/* Chat docked at the start edge; the situation list sits opposite. */}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <Section title={`${lesson.id} · ${lesson.title}`} description={lesson.localContext}>
+            <div className="mb-5 border border-rule bg-panel px-4 py-3" lang="en" dir="ltr">
+              <Markdown source={brief} className="text-[14px]" />
+            </div>
+            <Tutor lessonId={lesson.id} />
+          </Section>
           <nav aria-label={t({ ar: "اختر موقفاً", en: "Choose a situation", fr: "Choisir une situation" })}>
             <ul className="max-h-[70vh] divide-y divide-rule overflow-y-auto border border-rule text-[14px]">
               {lessons.map((l) => (
@@ -53,12 +60,6 @@ export default async function AiPracticePage({ params, searchParams }: PageProps
               ))}
             </ul>
           </nav>
-          <Section title={`${lesson.id} · ${lesson.title}`} description={lesson.localContext}>
-            <div className="mb-5 border border-rule bg-panel px-4 py-3" lang="en" dir="ltr">
-              <Markdown source={brief} className="text-[14px]" />
-            </div>
-            <Tutor lessonId={lesson.id} />
-          </Section>
         </div>
       </Page>
       </LearnShell>

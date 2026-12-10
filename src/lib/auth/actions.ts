@@ -1,6 +1,6 @@
 "use server";
 
-import { AppwriteException, ID } from "node-appwrite";
+import { AppwriteException, ID } from "@/lib/appwrite/sdk";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";

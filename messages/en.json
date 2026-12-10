@@ -163,7 +163,14 @@
     "heroWord2": "for school.",
     "heroWord3": "for work.",
     "heroWord4": "for travel.",
-    "heroWord5": "for real life."
+    "heroWord5": "for real life.",
+    "unitsEyebrow": "Guided course · A1–A2",
+    "unitsTitle": "Ready to learn English for real?",
+    "unitsSub": "Ten guided units take you from first greetings to confident conversations — every unit has words, grammar, speaking and a mini project.",
+    "unit": "Unit {n}",
+    "tryLesson": "Try a lesson",
+    "unitsAll": "See the full course",
+    "unitsScroll": "Scroll"
   },
   "NotFound": {
     "title": "Page not found",

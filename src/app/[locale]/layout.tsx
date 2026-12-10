@@ -45,6 +45,13 @@ const hand = localFont({
   display: "swap",
 });
 
+// Primary UI voice — condensed face used for navlinks and general elements.
+const extern = localFont({
+  src: "../../../public/fontextern.woff2",
+  variable: "--font-extern",
+  display: "swap",
+});
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -86,7 +93,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const user = await headerUser(locale);
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${latin.variable} ${arabic.variable} ${display.variable} ${hand.variable} h-full`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${extern.variable} ${latin.variable} ${arabic.variable} ${display.variable} ${hand.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <NextIntlClientProvider>
           <a href="#main" className="sr-only z-[70] bg-white px-3 py-2 text-text focus:not-sr-only focus:fixed focus:top-2 focus:start-2">

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { Award, Bell, BellRing, BookOpen, CheckCheck, Flame, Inbox, MessageSquareText, MonitorPlay, RotateCcw, Users, X, type LucideIcon } from "lucide-react";
+import { Award, Bell, BookOpen, CheckCheck, Flame, Inbox, MessageSquareText, MonitorPlay, RotateCcw, Users, X, type LucideIcon } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 
 type Item = { id: string; kind: string; title: string; body: string | null; href: string | null; read: boolean; at: string };
@@ -186,9 +186,9 @@ export function NotificationCenter({ initialUnread = 0, tone = "sun" }: { initia
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`${t("title")}${unread ? ` (${unread})` : ""}`}
-        className={`relative grid size-9 shrink-0 place-items-center rounded-full transition ${tone === "sun" ? "border border-ink/25 text-ink hover:bg-white/60" : "text-text hover:bg-panel"}`}
+        className="relative grid size-9 shrink-0 place-items-center rounded-full text-current"
       >
-        {unread > 0 ? <BellRing className="size-[18px]" aria-hidden /> : <Bell className="size-[18px]" aria-hidden />}
+        <Bell className="size-[18px]" aria-hidden />
         {unread > 0 && (
           <span className="absolute -end-1 -top-1 grid min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-[18px] text-white" dir="ltr">
             {unread > 99 ? "99+" : unread}

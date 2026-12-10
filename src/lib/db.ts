@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { ID, Query, AppwriteException, type Models } from "node-appwrite";
+import { ID, Query, AppwriteException, type Models } from "@/lib/appwrite/sdk";
 import { createAdminClient } from "@/lib/appwrite/server";
 import { appwriteConfig } from "@/lib/appwrite/config";
 

@@ -27,7 +27,7 @@ export function WeeklyActivity({ days, title, emptyLabel, minLabel }: {
             <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
               <span className="text-[10px] font-bold text-muted" dir="ltr">{d.value > 0 ? d.value : ""}</span>
               <div
-                className={`w-full rounded-t-sm ${d.today ? "bg-go" : "bg-sun"}`}
+                className={`w-full rounded-t-sm ${d.today ? "bg-link" : "bg-sun"}`}
                 style={{ height: `${Math.max(d.value > 0 ? 6 : 2, (d.value / max) * 96)}px` }}
                 title={`${d.label}: ${d.value} ${minLabel}`}
               />
@@ -105,7 +105,7 @@ export function Accomplishments({ awards, title, pick }: { awards: Award[]; titl
           <li
             key={i}
             className={`flex flex-col items-center rounded-md border px-3 py-4 text-center ${
-              a.earned ? "border-go-deep bg-go-soft" : "border-dashed border-line bg-panel opacity-60"
+              a.earned ? "border-sun-deep bg-sun-soft" : "border-dashed border-line bg-panel opacity-60"
             }`}
           >
             <span aria-hidden className={`grid size-9 place-items-center rounded-full ${a.earned ? "bg-sun text-ink" : "bg-white text-muted"}`}>

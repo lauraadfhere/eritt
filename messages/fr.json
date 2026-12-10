@@ -78,6 +78,13 @@
     "heroWord2": "pour l'école.",
     "heroWord3": "pour le travail.",
     "heroWord4": "pour voyager.",
-    "heroWord5": "pour la vraie vie."
+    "heroWord5": "pour la vraie vie.",
+    "unitsEyebrow": "Cours guidé · A1–A2",
+    "unitsTitle": "Prêt à apprendre l'anglais pour de vrai ?",
+    "unitsSub": "Dix unités guidées vous mènent des premières salutations aux conversations en confiance — chaque unité a du vocabulaire, de la grammaire, de l'oral et un mini-projet.",
+    "unit": "Unité {n}",
+    "tryLesson": "Essayer une leçon",
+    "unitsAll": "Voir tout le cours",
+    "unitsScroll": "Défiler"
   }
 }

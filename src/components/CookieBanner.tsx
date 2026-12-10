@@ -66,7 +66,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => choose("all")}
-              className="min-h-11 flex-1 bg-go px-5 text-[14px] font-bold text-ink transition hover:bg-go-deep"
+              className="min-h-11 flex-1 bg-sun px-5 text-[14px] font-bold text-ink transition hover:bg-sun-deep"
             >
               {t(copy.accept)}
             </button>

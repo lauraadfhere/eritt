@@ -66,7 +66,7 @@ export function LessonPlayer({ lesson, signedIn, startStep, nextHref, slowAudio 
                   s.n === step ? "bg-chrome text-white" : s.n < step ? "bg-brand-soft text-text hover:bg-[#d7ebdf]" : "bg-white text-text hover:bg-panel"
                 }`}
               >
-                <span className={`grid size-6 shrink-0 place-items-center text-[12px] font-semibold ${s.n === step ? "bg-white text-text" : s.n < step ? "bg-go text-ink" : "bg-panel-head"}`}>
+                <span className={`grid size-6 shrink-0 place-items-center text-[12px] font-semibold ${s.n === step ? "bg-white text-text" : s.n < step ? "bg-brand text-white" : "bg-panel-head"}`}>
                   {s.n < step ? <Check className="size-3.5" aria-hidden /> : s.n}
                 </span>
                 <span className="min-w-0">

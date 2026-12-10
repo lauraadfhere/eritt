@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { ButtonLink, Callout, Card, CardGrid, Page, PageHeader, Section } from "@/components/ui";
+import { Handshake } from "lucide-react";
+import { ButtonLink, Callout, Card, CardGrid, Page, Section } from "@/components/ui";
+import { MarketingHero } from "@/components/shell/MarketingHero";
 import { TicketForm } from "@/components/forms/TicketForm";
 import { contact, partnerships } from "@/lib/content/public";
 import { localize, pick } from "@/lib/content/types";
@@ -19,23 +20,56 @@ export default async function PartnershipsPage({
   const { locale } = await params;
   const { sent } = await searchParams;
   const t = localize(locale);
-  const nav = await getTranslations({ locale, namespace: "Nav" });
 
   return (
     <>
-      <PageHeader
-        backLabel={nav("home")}
-        eyebrow={t({ ar: "شراكات", en: "Partnerships" })}
+      <MarketingHero
         title={t(partnerships.title)}
         subtitle={t(partnerships.subtitle)}
+        chips={
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-4 py-2 ring-1 ring-ink/10">
+            <Handshake className="size-4" aria-hidden />
+            {t({ ar: "للمدارس والمؤسسات", en: "For schools and organisations", fr: "Écoles et organisations" })}
+          </span>
+        }
       >
-        <ButtonLink href="#partner-form">{t({ ar: "تواصل معنا", en: "Talk to us" })}</ButtonLink>
+        <a
+          href="#partner-form"
+          className="inline-flex items-center gap-2 rounded-md bg-ink px-6 py-3 font-sans text-[15px] font-bold uppercase tracking-wide text-sun shadow-[0_6px_16px_-6px_rgba(20,20,20,0.35)] transition hover:bg-[#2a2a2a]"
+        >
+          {t({ ar: "تواصل معنا", en: "Talk to us" })}
+        </a>
         <ButtonLink href="/contact" variant="secondary">
           {t({ ar: "صفحة الاتصال", en: "Contact page" })}
         </ButtonLink>
-      </PageHeader>
+      </MarketingHero>
 
       <Page>
+        {/* Photo band — real classrooms, real rollout */}
+        <section className="relative mb-10 overflow-hidden rounded-2xl border border-ink/10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/partner-classroom.jpg"
+            alt={t({ ar: "متعلّم يبتسم في قاعة تدريب", en: "A smiling learner in a training room", fr: "Un apprenant souriant en salle de formation" })}
+            loading="lazy"
+            className="h-64 w-full object-cover sm:h-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-5 sm:p-7">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sun">
+                {t({ ar: "للمدارس والمؤسسات", en: "For schools & institutions", fr: "Écoles & institutions" })}
+              </p>
+              <p className="mt-1.5 font-display text-lg font-bold leading-snug text-white sm:text-2xl">
+                {t({ ar: "قاعات حقيقية، وتقدّم قابل للقياس.", en: "Real classrooms, measurable progress.", fr: "De vraies salles, des progrès mesurables." })}
+              </p>
+            </div>
+            <span className="inline-flex items-center rounded-full bg-sun px-4 py-2 text-[12px] font-bold text-ink">
+              {t({ ar: "تجربة صف واحد أولاً", en: "Pilot with one class first", fr: "Pilote avec une classe" })}
+            </span>
+          </div>
+        </section>
+
         <Section title={t({ ar: "أنواع الشراكات", en: "Types of partnership" })}>
           <CardGrid cols={2}>
             {partnerships.kinds.map((kind) => (

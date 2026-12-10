@@ -1,6 +1,6 @@
 "use server";
 
-import { ID, AppwriteException } from "node-appwrite";
+import { ID, AppwriteException } from "@/lib/appwrite/sdk";
 import { redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { createAdminClient } from "@/lib/appwrite/server";

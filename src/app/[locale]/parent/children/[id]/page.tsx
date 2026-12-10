@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge, Breadcrumbs, Callout, DataTable, Field, Page, Panel, Select, StatGrid, Submit } from "@/components/ui";
-import { HeroBanner } from "@/components/shell/HeroBanner";
+import { ParentShell } from "@/components/parent/ParentShell";
 import { requirePermission } from "@/lib/session";
 import { localize } from "@/lib/content/types";
 import { updateChild } from "@/lib/actions/roles";
@@ -40,16 +40,21 @@ export default async function ChildPage({ params, searchParams }: PageProps<"/[l
   };
 
   return (
-    <>
-      <HeroBanner title={child.name} description={t({ ar: "تقرير أسبوعي بسيط وإعدادات الحساب.", en: "A simple weekly report and the account settings.", fr: "Rapport hebdomadaire et réglages." })}>
-        <form action={switchProfile}>
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="profileId" value={child.$id} />
-          <Submit size="sm">{t({ ar: `افتح مساحة ${child.name}`, en: `Open ${child.name}'s space`, fr: `Ouvrir l'espace de ${child.name}` })}</Submit>
-        </form>
-      </HeroBanner>
-      <Breadcrumbs items={[{ label: t({ ar: "لوحة الولي", en: "Parent dashboard", fr: "Espace parent" }), href: "/parent" }, { label: child.name }]} />
+    <ParentShell active="/parent">
       <Page>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-link">{t({ ar: "تقرير الطفل", en: "Child report", fr: "Rapport de l'enfant" })}</p>
+            <h1 className="mt-1 font-display text-[clamp(1.7rem,4vw,2.4rem)] font-black tracking-tight text-ink">{child.name}</h1>
+            <p className="mt-1 text-[14px] text-muted">{t({ ar: "تقرير أسبوعي بسيط وإعدادات الحساب.", en: "A simple weekly report and the account settings.", fr: "Rapport hebdomadaire et réglages." })}</p>
+          </div>
+          <form action={switchProfile}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="profileId" value={child.$id} />
+            <Submit size="sm">{t({ ar: `افتح مساحة ${child.name}`, en: `Open ${child.name}'s space`, fr: `Ouvrir l'espace de ${child.name}` })}</Submit>
+          </form>
+        </div>
+        <Breadcrumbs items={[{ label: t({ ar: "لوحة الولي", en: "Parent dashboard", fr: "Espace parent" }), href: "/parent" }, { label: child.name }]} />
         {sp.saved && <Callout tone="success">{t({ ar: "حُفظت الإعدادات.", en: "Settings saved.", fr: "Réglages enregistrés." })}</Callout>}
         {(sp.consent || child.accountState === "pending_consent") && (
           <Callout tone="warn">{t({ ar: "امنح الموافقة أدناه ليتمكّن طفلك من البدء.", en: "Give consent below so your child can start.", fr: "Donnez votre accord ci-dessous pour que votre enfant commence." })}</Callout>
@@ -99,6 +104,6 @@ export default async function ChildPage({ params, searchParams }: PageProps<"/[l
           </Panel>
         </div>
       </Page>
-    </>
+    </ParentShell>
   );
 }

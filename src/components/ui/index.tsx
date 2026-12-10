@@ -287,7 +287,7 @@ export function EmptyState({ children, action }: { children: ReactNode; action?:
 }
 
 const fieldClass =
-  "mt-1 block w-full border border-[#b5b5b5] bg-white px-3 py-2 text-[15px] text-text outline-none placeholder:text-[#7a7a7a] focus:border-text";
+  "mt-1.5 block w-full rounded-lg border border-[#b5b5b5] bg-white px-3.5 py-2.5 text-[15px] text-text outline-none transition placeholder:text-[#7a7a7a] hover:border-[#8a8a8a] focus:border-ink focus:ring-2 focus:ring-sun/70";
 
 export function Field({
   label,

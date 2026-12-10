@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { pick } from "@/lib/content/types";
 
 const steps = ["mission", "method", "trust"] as const;
 
@@ -47,6 +48,26 @@ export default async function AboutPage({
       <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-muted">
         {t("subtitle")}
       </p>
+
+      {/* Community photo band — the people the mission serves */}
+      <figure className="relative mt-10 overflow-hidden rounded-2xl border border-ink/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/community-students.jpg"
+          alt={pick(locale, { ar: "متعلمون من المنصة", en: "Learners from the platform", fr: "Apprenants de la plateforme" })}
+          loading="lazy"
+          className="h-64 w-full object-cover sm:h-96"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" aria-hidden />
+        <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sun">
+            {pick(locale, { ar: "من أجلهم نبني", en: "Who we build for", fr: "Pour qui nous construisons" })}
+          </p>
+          <p className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
+            {pick(locale, { ar: "متعلمون حقيقيون، من كل الأعمار.", en: "Real learners, of every age.", fr: "De vrais apprenants, de tous âges." })}
+          </p>
+        </figcaption>
+      </figure>
 
       <ol className="mt-12 grid gap-4 md:grid-cols-3">
         {steps.map((step) => (

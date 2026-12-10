@@ -49,3 +49,45 @@ export function createRecognizer(): Recognition | null {
   r.continuous = true;
   return r;
 }
+
+export function speechRecognitionSupported() {
+  return typeof window !== "undefined" && createRecognizer() !== null;
+}
+
+export type MicDevice = { deviceId: string; label: string };
+
+// Enumerate audio inputs. Labels are only exposed after a mic permission grant,
+// so callers should ensureMic() first if they want real names.
+export async function listMics(): Promise<MicDevice[]> {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices?.enumerateDevices) return [];
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  return devices
+    .filter((d) => d.kind === "audioinput")
+    .map((d, i) => ({ deviceId: d.deviceId, label: d.label || `Microphone ${i + 1}` }));
+}
+
+// Ask for mic access once (permission prompt). The stream is stopped right away —
+// the recognizer opens its own channel afterwards.
+export async function ensureMic(deviceId?: string): Promise<boolean> {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) return false;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: deviceId ? { deviceId: { exact: deviceId } } : true,
+    });
+    stream.getTracks().forEach((tr) => tr.stop());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const normWord = (s: string) => s.toLowerCase().replace(/[^a-z0-9'’\s]/g, " ").replace(/\s+/g, " ").trim();
+
+// Pronunciation score: share of target words the recognizer heard (0–100).
+export function scorePronunciation(target: string, heard: string): number {
+  const want = normWord(target).split(" ").filter(Boolean);
+  const got = new Set(normWord(heard).split(" ").filter(Boolean));
+  if (!want.length || !got.size) return 0;
+  const hit = want.filter((w) => got.has(w)).length;
+  return Math.round((hit / want.length) * 100);
+}

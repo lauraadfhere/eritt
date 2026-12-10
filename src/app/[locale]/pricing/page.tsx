@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Check, ClipboardList, Rocket, Sparkles, Sprout, Zap } from "lucide-react";
 import { ButtonLink, Callout, Page } from "@/components/ui";
 import { CurrencySwitcher } from "@/components/money/CurrencySwitcher";
+import { InkSplash } from "@/components/shell/MarketingHero";
 import { pricing } from "@/lib/content/public";
 import { formatMoney } from "@/lib/money";
 import { getCurrency } from "@/lib/money-server";
@@ -24,8 +25,10 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
   return (
     <>
       {/* Clean red hero flowing from the site header */}
-      <section className="bg-sun text-ink">
-        <div className="mx-auto max-w-3xl px-6 pb-20 pt-9 text-center">
+      <section className="relative overflow-hidden bg-sun text-ink">
+        <InkSplash className="pointer-events-none absolute -start-10 top-8 w-48 -rotate-6 text-ink/10" />
+        <InkSplash className="pointer-events-none absolute -end-8 bottom-6 w-56 rotate-[170deg] text-ink/10" />
+        <div className="relative mx-auto max-w-3xl px-6 pb-20 pt-9 text-center">
           <h1 className="font-hand text-[2.75rem] text-balance sm:text-[3.4rem]">{tr(pricing.title)}</h1>
           <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-ink/75">{tr(pricing.subtitle)}</p>
           <div className="mt-6 flex justify-center">

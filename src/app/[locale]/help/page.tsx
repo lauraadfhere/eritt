@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ChevronDown, MessageCircle, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { ButtonLink, Page, PageHeader } from "@/components/ui";
+import { ButtonLink, Page } from "@/components/ui";
+import { MarketingHero } from "@/components/shell/MarketingHero";
 import { faq, quickGuide } from "@/lib/content/pages";
 import { localize, pick } from "@/lib/content/types";
 
@@ -29,11 +30,11 @@ export default async function HelpPage({ params, searchParams }: PageProps<"/[lo
 
   return (
     <>
-      <PageHeader
+      <MarketingHero
         title={t({ ar: "كيف يمكننا مساعدتك؟", en: "How can we help?", fr: "Comment pouvons-nous aider ?" })}
         subtitle={t({ ar: "إجابات عن الاشتراك والشهادات والأجهزة والمستويات.", en: "Answers about subscriptions, certificates, devices and levels.", fr: "Réponses sur l'abonnement, les certificats, les appareils et les niveaux." })}
       >
-        <form className="mt-2 flex w-full max-w-xl" role="search">
+        <form className="flex w-full max-w-xl overflow-hidden rounded-md shadow-[0_14px_30px_-14px_rgba(20,20,20,0.4)]" role="search">
           {topic && <input type="hidden" name="topic" value={topic} />}
           <label className="sr-only" htmlFor="help-q">{t({ ar: "ابحث", en: "Search", fr: "Rechercher" })}</label>
           <input
@@ -41,13 +42,13 @@ export default async function HelpPage({ params, searchParams }: PageProps<"/[lo
             name="q"
             defaultValue={q}
             placeholder={t({ ar: "ابحث في الأسئلة…", en: "Search the questions…", fr: "Rechercher…" })}
-            className="h-12 min-w-0 flex-1 border border-ink/20 bg-white px-4 text-[15px] text-ink outline-none focus:border-ink"
+            className="h-12 min-w-0 flex-1 bg-white px-4 text-[15px] text-ink outline-none"
           />
-          <button type="submit" className="grid h-12 w-14 place-items-center bg-ink text-sun" aria-label={t({ ar: "ابحث", en: "Search", fr: "Rechercher" })}>
+          <button type="submit" className="grid h-12 w-14 shrink-0 place-items-center bg-ink text-sun transition hover:bg-[#2a2a2a]" aria-label={t({ ar: "ابحث", en: "Search", fr: "Rechercher" })}>
             <Search className="size-5" aria-hidden />
           </button>
         </form>
-      </PageHeader>
+      </MarketingHero>
 
       <Page>
         <div className="flex flex-wrap gap-2">

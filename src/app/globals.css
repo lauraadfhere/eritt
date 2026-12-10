@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Visual world: black chrome bar, signature brand-blue (#002c91) surfaces, blue
+/* Visual world: black chrome bar, signature sun-yellow (#FFDD00) surfaces, blue
    action color, flat gray panels — in the spirit of Postmark's marketing site.
    Replaces the earlier green/cream identity. */
 @theme {
-  --font-sans: var(--font-latin, "Inter"), var(--font-arabic, "IBM Plex Sans Arabic"), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-extern, "Proxima Nova Condensed"), var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), "Helvetica Neue", Arial, sans-serif;
   /* Display voice: slab serif like the reference; Arabic glyphs fall back to
      IBM Plex automatically since Zilla Slab carries none. */
   --font-display: var(--font-slab, "Zilla Slab"), var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), Georgia, serif;
@@ -18,15 +18,12 @@
   --color-chrome-button: #5c5c5c;
   --color-subnav: #333333;
   --color-subnav-active: #4f4f4f;
-  --color-hero: #002c91;
+  --color-hero: #FFDD00;
 
-  --color-sun: #002c91;
-  --color-sun-deep: #001d63;
-  --color-sun-soft: #e7edfb;
-  --color-sun-light: #9db4f5;
-  --color-go: #27cf1b;
-  --color-go-deep: #1a8a12;
-  --color-go-soft: #e5f9e2;
+  --color-sun: #FFDD00;
+  --color-sun-deep: #d9b800;
+  --color-sun-soft: #fff6bf;
+  --color-sun-light: #fff3b0;
   --color-ink: #141414;
 
   --color-panel: #f2f2f2;
@@ -40,7 +37,7 @@
   --color-brand: #1a6fb0;
   --color-brand-dark: #0f4f82;
   --color-brand-soft: #e8f1f9;
-  --color-accent: #002c91;
+  --color-accent: #FFDD00;
   --color-warn: #b8650c;
   --color-warn-soft: #fbf1e4;
   --color-danger: #b4232f;
@@ -87,23 +84,29 @@ body {
   background: #ffffff;
   color: var(--color-text);
   /* Per-var fallbacks: an unset font var can never invalidate the stack. */
-  font-family: var(--font-latin, "Inter"), var(--font-arabic, "IBM Plex Sans Arabic"), "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-extern, "Proxima Nova Condensed"), var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 html:lang(ar) body {
-  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-latin, "Inter"), Tahoma, sans-serif;
+  font-family: var(--font-arabic, "IBM Plex Sans Arabic"), var(--font-extern, "Proxima Nova Condensed"), var(--font-latin, "Inter"), Tahoma, sans-serif;
 }
 
-/* Latin content inside Arabic pages (lesson text, vocabulary) keeps Inter. */
+/* Latin content inside Arabic pages (lesson text, vocabulary) keeps the latin stack. */
 [lang="en"],
 [dir="ltr"].latin {
-  font-family: var(--font-latin, "Inter"), Arial, sans-serif;
+  font-family: var(--font-extern, "Proxima Nova Condensed"), var(--font-latin, "Inter"), Arial, sans-serif;
+}
+
+/* Global view: render the whole app at ~95% (like a permanent
+   slight zoom-out) so pages feel roomier. */
+body {
+  zoom: 0.95;
 }
 
 ::selection {
-  background: var(--color-go);
-  color: #141414;
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
 /* Motion helpers for staggered reveals and the rotating hero word. */
@@ -141,12 +144,50 @@ html:lang(ar) body {
 
 .word-rotator > span {
   display: inline-block;
+  position: relative;
   animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Ink splash behind the rotating hero word */
+.word-rotator .word-splash {
+  position: absolute;
+  inset: -0.16em -0.34em;
+  color: var(--color-ink);
+  transform-origin: 50% 60%;
+  animation: splash-in 0.45s cubic-bezier(0.3, 1.35, 0.45, 1) both;
+}
+
+.word-rotator .word-splash svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.word-rotator .word-text {
+  position: relative;
+  padding: 0 0.15em;
+  color: var(--color-sun);
+}
+
+@keyframes splash-in {
+  0% {
+    transform: scale(0.45) rotate(-7deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.09) rotate(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rise-in,
-  .word-rotator > span {
+  .word-rotator > span,
+  .word-rotator .word-splash {
     animation: none;
   }
 }
@@ -303,95 +344,75 @@ body:has([data-learner-sidebar]) {
   }
 }
 
-/* Brand blue (#002c91) surfaces: everything drawn in "ink" inside them
-   flips to white, so text, borders and dark chips stay readable. Exact class
-   selectors only — substring matching would catch hover:bg-white etc. */
-:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95) {
-  --color-ink: #ffffff;
-  color: #ffffff;
+/* Mobile side-drawer — slides from the start edge (RTL-aware) */
+@keyframes menu-in {
+  from {
+    transform: translateX(-102%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
-/* Light islands inside blue restore dark ink. */
-:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95)
-  :is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95,
-      .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-sun-light, .bg-go, .bg-go-soft,
-      .bg-sun/5, .bg-sun/10, .bg-sun/15, .bg-sun/20, .bg-sun/25, .bg-sun/30, .bg-sun/40, .bg-sun/50,
-      input, select, textarea) {
-  --color-ink: #141414;
+@keyframes menu-in-rtl {
+  from {
+    transform: translateX(102%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
-/* Black chips inside blue keep their dark fill (ink restores for them too). */
-:is(.bg-sun, .bg-hero, .bg-sun-deep, .bg-sun/60, .bg-sun/70, .bg-sun/75, .bg-sun/80, .bg-sun/85, .bg-sun/90, .bg-sun/95)
-  :is(.bg-ink, .bg-chrome, .bg-black, .bg-chrome-line, .bg-chrome-field, .bg-chrome-button, .bg-subnav, .bg-subnav-active) {
-  --color-ink: #141414;
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
-:is(.bg-sun, .bg-hero, .bg-sun-deep) .text-muted:not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-ink, .bg-chrome, .bg-black) *) {
-  color: rgb(255 255 255 / 0.78);
+.menu-panel-in {
+  animation: menu-in 0.24s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
-/* Accent-colored text/icons that would sit blue-on-blue turn white;
-   ones on a dark chip keep the light tint via the dark-surface rule below. */
-:is(.bg-sun, .bg-hero, .bg-sun-deep) :is(.text-sun, [class*="text-sun/"]):not(.bg-ink):not(.bg-chrome):not(.bg-black)
-  :not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-sun-light, .bg-go, .bg-go-soft, .bg-ink, .bg-chrome, .bg-black) *) {
-  color: #ffffff;
+[dir="rtl"] .menu-panel-in {
+  animation-name: menu-in-rtl;
 }
-:is(.bg-sun, .bg-hero, .bg-sun-deep) [class*="hover:text-sun"]:hover {
-  color: #ffffff;
+.scrim-in {
+  animation: scrim-in 0.2s ease-out both;
 }
-/* Accent borders/rings/fills on blue read as white. */
-:is(.bg-sun, .bg-hero, .bg-sun-deep) :is(.border-sun, [class*="border-sun/"], .border-sun-deep, [class*="border-sun-deep/"])
-  :not(:is(.bg-white, .bg-white/5, .bg-white/10, .bg-white/15, .bg-white/20, .bg-white/25, .bg-white/30, .bg-white/40, .bg-white/50, .bg-white/55, .bg-white/60, .bg-white/70, .bg-white/75, .bg-white/80, .bg-white/85, .bg-white/90, .bg-white/95, .bg-panel, .bg-panel-head, .bg-sun-soft, .bg-ink, .bg-chrome, .bg-black) *) {
-  border-color: rgb(255 255 255 / 0.5);
+/* Desktop dropdown pop — fades up from the trigger edge */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
-:is(.bg-sun, .bg-hero, .bg-sun-deep):is(.border-sun, [class*="border-sun/"], .border-sun-deep) {
-  border-color: rgb(255 255 255 / 0.5);
-}
-:is(.bg-sun, .bg-hero, .bg-sun-deep) .fill-sun {
-  fill: #ffffff;
-}
-:is(.bg-sun, .bg-hero, .bg-sun-deep) [class*="ring-sun"] {
-  --tw-ring-color: rgb(255 255 255 / 0.55);
-}
-/* Logo artwork is white — inside blue, undo the invert used on light chrome. */
-:is(.bg-sun, .bg-hero, .bg-sun-deep) img.invert {
-  filter: none;
-}
-/* Hand-drawn ink art sitting on blue bands. */
-:is(.bg-sun, .bg-hero) svg [stroke="#141414"] {
-  stroke: #ffffff;
+.drop-in {
+  animation: drop-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  transform-origin: top;
 }
 
-/* Accent blue on dark surfaces is too dim — use the light tint. */
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-chrome-line, .bg-chrome-field, .bg-chrome-button, .bg-subnav, .bg-subnav-active)
-  :is(.text-sun, [class*="text-sun/"]),
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active):is(.text-sun, [class*="text-sun/"]) {
-  color: var(--color-sun-light);
+/* Hidden scrollbar for the unit scroller — arrows + mouse hint instead */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="hover:text-sun"]:hover {
-  color: var(--color-sun-light);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) :is(.border-sun, [class*="border-sun/"], .border-sun-deep) {
-  border-color: var(--color-sun-light);
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint {
+    animation: none;
+  }
 }
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="hover:border-sun"]:hover {
-  border-color: var(--color-sun-light);
-}
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) .fill-sun {
-  fill: var(--color-sun-light);
-}
-:is(.bg-ink, .bg-chrome, .bg-black, .bg-subnav, .bg-subnav-active) [class*="ring-sun"] {
-  --tw-ring-color: var(--color-sun-light);
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel-in,
+  .scrim-in,
+  .drop-in {
+    animation: none;
+  }
 }
 
-/* Elements that turn blue on interaction flip their ink while blue. */
-[class*="hover:bg-sun"]:not([class*="hover:bg-sun-soft"]):not([class*="hover:bg-sun-light"]):hover,
-[class*="hover:bg-sun-deep"]:hover {
-  --color-ink: #ffffff;
-  color: #ffffff;
-}
-.group:hover [class*="group-hover:bg-sun"]:not([class*="group-hover:bg-sun-soft"]):not([class*="group-hover:bg-sun-light"]) {
-  --color-ink: #ffffff;
-  color: #ffffff;
-}
-[class*="has-checked:bg-sun"]:not([class*="has-checked:bg-sun-soft"]):has(:checked) {
-  --color-ink: #ffffff;
-  color: #ffffff;
-}
 

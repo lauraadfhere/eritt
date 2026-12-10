@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale } from "next-intl";
-import { Send } from "lucide-react";
+import { Mic, Send, Square } from "lucide-react";
 import { pick } from "@/lib/content/types";
 import { tutorOpening, tutorReply, type Turn } from "@/lib/actions/tutor";
-import { buttonClass } from "@/components/ui";
 import { ListenButton } from "./Exercises";
+import { createRecognizer, speechRecognitionSupported } from "./speech";
 
 const copy = {
   you: { ar: "أنت", en: "You", fr: "Vous" },
   partner: { ar: "الشريك", en: "Partner", fr: "Partenaire" },
   placeholder: { ar: "اكتب ردك بالإنجليزية…", en: "Type your reply in English…", fr: "Votre réponse en anglais…" },
   send: { ar: "أرسل", en: "Send", fr: "Envoyer" },
+  dictate: { ar: "املأ ردك صوتياً", en: "Dictate your reply", fr: "Dicter la réponse" },
   restart: { ar: "ابدأ من جديد", en: "Start again", fr: "Recommencer" },
   correction: { ar: "تصحيح واحد", en: "One correction", fr: "Une correction" },
   thinking: { ar: "يكتب…", en: "Typing…", fr: "Écrit…" },
@@ -30,6 +31,29 @@ export function Tutor({ lessonId }: { lessonId: string }) {
   const [mode, setMode] = useState<"ai" | "scripted">("scripted");
   const [pending, start] = useTransition();
   const endRef = useRef<HTMLDivElement>(null);
+  const recRef = useRef<ReturnType<typeof createRecognizer>>(null);
+  const [listening, setListening] = useState(false);
+  const [canDictate, setCanDictate] = useState(false);
+  useEffect(() => setCanDictate(speechRecognitionSupported()), []);
+
+  function toggleDictate() {
+    if (listening) {
+      recRef.current?.stop();
+      return;
+    }
+    const rec = createRecognizer();
+    if (!rec) return;
+    const base = draft.trim();
+    rec.onresult = (e) => {
+      const heard = Array.from(e.results).map((r) => r[0].transcript).join(" ");
+      setDraft(base ? `${base} ${heard}` : heard);
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recRef.current = rec;
+    rec.start();
+    setListening(true);
+  }
 
   const reset = () =>
     start(async () => {
@@ -89,24 +113,47 @@ export function Tutor({ lessonId }: { lessonId: string }) {
         )}
         <div ref={endRef} />
       </ol>
-      <form onSubmit={send} className="flex border-t border-rule">
+      {/* Composer — yellow bar; the field carries a merged mic icon, send is
+          an icon button. Matches the site's merged search-bar style. */}
+      <form onSubmit={send} className="flex items-center gap-2 border-t-2 border-ink/15 bg-sun p-2.5">
         <label htmlFor="tutor-input" className="sr-only">
           {t(copy.placeholder)}
         </label>
-        <input
-          id="tutor-input"
-          dir="ltr"
-          lang="en"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          disabled={done}
-          maxLength={400}
-          placeholder={t(copy.placeholder)}
-          className="min-h-12 min-w-0 flex-1 px-4 text-[15px] outline-none disabled:bg-panel"
-        />
-        <button type="submit" disabled={done || pending || !draft.trim()} className={`${buttonClass("primary")} rounded-none`}>
+        <div className="flex min-h-11 min-w-0 flex-1 items-center rounded-md border border-ink/25 bg-white transition focus-within:border-ink">
+          <input
+            id="tutor-input"
+            dir="ltr"
+            lang="en"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            disabled={done}
+            maxLength={400}
+            placeholder={t(copy.placeholder)}
+            className="min-h-11 min-w-0 flex-1 bg-transparent px-3.5 text-[15px] outline-none placeholder:text-muted/70 disabled:bg-panel"
+          />
+          {canDictate && (
+            <button
+              type="button"
+              onClick={toggleDictate}
+              disabled={done}
+              aria-pressed={listening}
+              title={t(copy.dictate)}
+              aria-label={t(copy.dictate)}
+              className={`me-1.5 grid size-8 shrink-0 place-items-center rounded-sm transition ${
+                listening ? "bg-danger text-white" : "text-muted hover:bg-panel hover:text-ink"
+              }`}
+            >
+              {listening ? <Square className="size-3.5" aria-hidden /> : <Mic className="size-4" aria-hidden />}
+            </button>
+          )}
+        </div>
+        <button
+          type="submit"
+          disabled={done || pending || !draft.trim()}
+          aria-label={t(copy.send)}
+          className="grid size-11 shrink-0 place-items-center rounded-md bg-ink text-sun transition hover:bg-[#2a2a2a] disabled:opacity-50"
+        >
           <Send className="size-4 rtl:-scale-x-100" aria-hidden />
-          {t(copy.send)}
         </button>
       </form>
     </div>

@@ -1,18 +1,30 @@
 import Logo from "@/components/Logo";
 
-// Route-transition loader — branded, lightweight, shown while the server
-// renders the next page.
+// Route-transition loader — segmented ring spinner under the brand mark,
+// shown while the server renders the next page.
 export default function Loading() {
   return (
     <div role="status" aria-label="Loading" className="grid min-h-[60dvh] place-items-center bg-white">
-      <div className="flex flex-col items-center gap-5">
-        <span className="animate-pulse">
-          <Logo />
-        </span>
-        <span className="relative h-1.5 w-44 overflow-hidden rounded-full bg-ink/10" aria-hidden>
-          <span className="absolute inset-y-0 w-1/3 animate-[loading-slide_1.1s_ease-in-out_infinite] rounded-full bg-sun" />
-        </span>
-        <style>{`@keyframes loading-slide { 0% { inset-inline-start: -33%; } 50% { inset-inline-start: 33%; } 100% { inset-inline-start: 100%; } }`}</style>
+      <div className="flex flex-col items-center gap-6">
+        <Logo />
+        <svg viewBox="0 0 48 48" className="size-11 text-ink" aria-hidden>
+          <g className="animate-spin" style={{ transformOrigin: "50% 50%" }}>
+            {Array.from({ length: 12 }, (_, i) => (
+              <line
+                key={i}
+                x1="24"
+                y1="7"
+                x2="24"
+                y2="14"
+                transform={`rotate(${i * 30} 24 24)`}
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                opacity={0.12 + (i / 12) * 0.88}
+              />
+            ))}
+          </g>
+        </svg>
       </div>
     </div>
   );

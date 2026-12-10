@@ -19,7 +19,7 @@ const ICON: Record<PlanKind, LucideIcon> = {
 function TaskRow({ task, onToggle, compact }: { task: PlanTask; onToggle: (t: PlanTask) => void; compact?: boolean }) {
   const Icon = ICON[task.kind];
   return (
-    <li className={`flex items-start gap-2.5 border-s-4 bg-white p-2.5 ${task.priority ? "border-danger" : task.done ? "border-go" : "border-sun"} ${task.done ? "opacity-70" : ""}`}>
+    <li className={`flex items-start gap-2.5 border-s-4 bg-white p-2.5 ${task.priority ? "border-danger" : task.done ? "border-brand" : "border-sun"} ${task.done ? "opacity-70" : ""}`}>
       <button
         type="button"
         role="checkbox"

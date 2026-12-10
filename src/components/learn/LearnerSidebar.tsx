@@ -5,6 +5,7 @@ import {
   Award,
   Bell,
   BookA,
+  AudioLines,
   CalendarCheck,
   ClipboardCheck,
   CreditCard,
@@ -20,6 +21,7 @@ import {
   Milestone,
   PanelLeftClose,
   PanelLeftOpen,
+  PenLine,
   PenTool,
   RotateCcw,
   ShieldCheck,
@@ -44,6 +46,8 @@ const ICONS: Record<string, ReactNode> = {
   "/review": <RotateCcw size={20} />,
   "/practice": <ClipboardCheck size={20} />,
   "/ai-practice": <MessagesSquare size={20} />,
+  "/simmu": <AudioLines size={20} />,
+  "/palaril": <PenLine size={20} />,
   "/vocabulary": <BookA size={20} />,
   "/progress": <TrendingUp size={20} />,
   "/certificates": <Award size={20} />,
@@ -109,7 +113,7 @@ export function LearnerSidebar({
   const rail = !open && isLg;
 
   const itemCls = (active: boolean, rail: boolean) =>
-    `relative flex items-center ${rail ? "justify-center py-3.5" : "gap-3.5 px-4 py-3"} rounded-lg text-[15px] font-semibold transition ${
+    `relative flex items-center ${rail ? "justify-center py-3" : "gap-3 px-3.5 py-2"} rounded-lg text-[14px] font-semibold transition ${
       active ? "bg-ink text-sun" : "text-ink/75 hover:bg-white/50 hover:text-ink"
     }`;
 
@@ -203,7 +207,7 @@ export function LearnerSidebar({
         } ${open ? "lg:w-80" : "lg:w-20"}`}
       >
         {/* Header row — logo, language, collapse */}
-        <div className={`flex items-center gap-2 border-b border-ink/15 py-3.5 ${rail ? "justify-center px-2" : "justify-between px-4"}`}>
+        <div className={`flex items-center gap-2 border-b border-ink/15 py-2.5 ${rail ? "justify-center px-2" : "justify-between px-4"}`}>
           {open && (
             <Link href="/" aria-label="I Love English" className="min-w-0">
               <Logo tagline={false} />
@@ -225,23 +229,23 @@ export function LearnerSidebar({
         </div>
 
         {/* Nav */}
-        <nav aria-label={labels.nav} className={`mt-3 flex-1 space-y-1 overflow-y-auto ${rail ? "px-2" : "px-3"}`}>
+        <nav aria-label={labels.nav} className={`no-scrollbar mt-2 flex-1 space-y-0.5 overflow-y-auto ${rail ? "px-2" : "px-3"}`}>
           {renderItems(items.filter((i) => i.href !== "/profile"), rail)}
 
           {areas.length > 0 && (
             <>
               {!rail && (
-                <p className="px-4 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.spaces}</p>
+                <p className="px-3.5 pb-0.5 pt-2.5 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.spaces}</p>
               )}
-              {rail && <hr className="mx-1 my-3 border-ink/15" aria-hidden />}
+              {rail && <hr className="mx-1 my-2 border-ink/15" aria-hidden />}
               {renderItems(areas, rail)}
             </>
           )}
 
           {!rail && (
-            <p className="px-4 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.nav}</p>
+            <p className="px-3.5 pb-0.5 pt-2.5 text-[11px] font-bold uppercase tracking-widest text-ink/50">{labels.nav}</p>
           )}
-          {rail && <hr className="mx-1 my-3 border-ink/15" aria-hidden />}
+          {rail && <hr className="mx-1 my-2 border-ink/15" aria-hidden />}
           <Link
             href="/forgot-password"
             title={rail ? labels.resetPassword : undefined}
@@ -254,31 +258,33 @@ export function LearnerSidebar({
           </Link>
         </nav>
 
-        {/* Profile + bottom actions */}
+        {/* Profile + bottom actions — one compact row so the nav fits */}
         {!rail ? (
-          <div className="space-y-2 border-t border-ink/15 p-3">
-            <Link href="/profile" className="flex items-center gap-3 rounded-lg bg-ink/10 p-3 transition hover:bg-ink/15">
-              <Avatar name={name} fileId={avatarFileId} size="md" className="ring-ink/15" />
+          <div className="flex items-center gap-2 border-t border-ink/15 p-2.5">
+            <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg bg-ink/10 p-2 transition hover:bg-ink/15">
+              <Avatar name={name} fileId={avatarFileId} size="sm" className="ring-ink/15" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-[15px] font-bold">{name}</span>
-                <span className="block text-[12px] font-semibold text-ink/65">{levelLabel}</span>
+                <span className="block truncate font-display text-[14px] font-bold leading-tight">{name}</span>
+                <span className="block text-[11px] font-semibold leading-tight text-ink/65">{levelLabel}</span>
               </span>
             </Link>
             <Link
               href="/"
-              className="flex items-center justify-center gap-2 rounded-lg border border-ink/25 px-3 py-2 text-[13px] font-bold transition hover:bg-white/50"
+              title={labels.backToSite}
+              aria-label={labels.backToSite}
+              className="grid size-9 shrink-0 place-items-center rounded-lg border border-ink/25 text-ink transition hover:bg-white/50"
             >
               <Home className="size-4" aria-hidden />
-              {labels.backToSite}
             </Link>
             <form action={logoutAction}>
               <input type="hidden" name="locale" value={locale} />
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink px-3 py-2.5 text-[13px] font-bold text-sun transition hover:bg-[#2a2a2a]"
+                title={labels.signOut}
+                aria-label={labels.signOut}
+                className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-sun transition hover:bg-[#2a2a2a]"
               >
                 <LogOut className="size-4" aria-hidden />
-                {labels.signOut}
               </button>
             </form>
           </div>

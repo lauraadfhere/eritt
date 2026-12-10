@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 import { Search } from "lucide-react";
 
-// The signature red band used under the chrome on interior pages.
+// The signature yellow band used under the chrome on interior pages.
 // Diagonal strokes echo the old UMPT geometric art, drawn in a deeper sun tone.
-function HeroArt() {
+export function HeroArt() {
   return (
     <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden>
       <g fill="none" strokeLinecap="round">
-        <path d="M-40 230 L230 -40" stroke="#1240b4" strokeWidth="70" />
-        <path d="M120 230 L330 20 L540 230" stroke="#001e6e" strokeWidth="46" />
-        <path d="M430 -60 L640 150 L850 -60" stroke="#0c36a8" strokeWidth="58" />
-        <path d="M760 240 L980 20 L1200 240" stroke="#1240b4" strokeWidth="64" />
-        <path d="M1010 -40 L1260 210" stroke="#001a5c" strokeWidth="40" />
+        <path d="M-40 230 L230 -40" stroke="#e6c100" strokeWidth="70" />
+        <path d="M120 230 L330 20 L540 230" stroke="#d4b200" strokeWidth="46" />
+        <path d="M430 -60 L640 150 L850 -60" stroke="#c9a800" strokeWidth="58" />
+        <path d="M760 240 L980 20 L1200 240" stroke="#e6c100" strokeWidth="64" />
+        <path d="M1010 -40 L1260 210" stroke="#bda000" strokeWidth="40" />
         <path d="M600 260 L820 40" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="6" />
         <path d="M250 -20 L470 200" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="5" />
       </g>

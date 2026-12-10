@@ -17,6 +17,8 @@ export const LEARNER_NAV: { href: string; label: Localized }[] = [
   { href: "/review", label: { ar: "المراجعة", en: "Review", fr: "Révision" } },
   { href: "/practice", label: { ar: "التمارين", en: "Practice", fr: "Exercices" } },
   { href: "/ai-practice", label: { ar: "المحادثة", en: "Conversation", fr: "Conversation" } },
+  { href: "/simmu", label: { ar: "SimmuAI الصوتي", en: "SimmuAI Speech", fr: "SimmuAI Parole" } },
+  { href: "/palaril", label: { ar: "PALARIL الكاتب", en: "PALARIL Writer", fr: "PALARIL Écrivain" } },
   { href: "/vocabulary", label: { ar: "المفردات", en: "Vocabulary", fr: "Vocabulaire" } },
   { href: "/materials", label: { ar: "المواد", en: "Materials", fr: "Supports" } },
   { href: "/notes", label: { ar: "ملاحظاتي", en: "Notes", fr: "Notes" } },

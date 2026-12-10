@@ -22,7 +22,7 @@ function DemoAccounts() {
   const locale = useLocale();
   const t = useTranslations("Auth");
   return (
-    <div className="rounded-lg border border-dashed border-line bg-panel p-4">
+    <div className="rounded-sm border border-dashed border-line bg-panel p-4">
       <p className="text-xs font-bold uppercase tracking-widest text-muted">
         {t("demoTitle")}
       </p>
@@ -37,7 +37,7 @@ function DemoAccounts() {
               (form.elements.namedItem("email") as HTMLInputElement).value = account.email;
               (form.elements.namedItem("password") as HTMLInputElement).value = DEMO_PASSWORD;
             }}
-            className="rounded-md border border-line bg-white px-3 py-2 text-start text-xs font-semibold text-ink transition hover:border-link hover:bg-info-soft"
+            className="rounded-sm border border-line bg-white px-3 py-2 text-start text-xs font-semibold text-ink transition hover:border-link hover:bg-info-soft"
           >
             {pick(locale, account.label)}
             <span className="mt-0.5 block truncate font-normal text-muted" dir="ltr">
@@ -70,7 +70,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
     null,
   );
   const inputClass =
-    "mt-1.5 w-full rounded-md border border-line bg-white px-3 py-2.5 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "mt-1.5 w-full rounded-sm border border-line bg-white px-3 py-2.5 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   return (
     <form action={formAction} className="mt-1 space-y-5">
@@ -102,7 +102,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
                   defaultChecked={index === 0}
                   className="peer sr-only"
                 />
-                <span className="block rounded-lg border border-line bg-white px-4 py-3 transition peer-checked:border-link peer-checked:bg-info-soft peer-checked:ring-2 peer-checked:ring-link/25">
+                <span className="block rounded-sm border border-line bg-white px-4 py-3 transition peer-checked:border-link peer-checked:bg-info-soft peer-checked:ring-2 peer-checked:ring-link/25">
                   <span className="block text-sm font-bold text-ink">{t(role.title)}</span>
                   <span className="mt-0.5 block text-xs leading-snug text-muted">{t(role.body)}</span>
                 </span>
@@ -142,7 +142,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       </label>
 
       {state?.error && (
-        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-sm bg-red-50 px-3 py-2 text-sm text-red-700">
           {t(ERROR_KEYS[state.error])}
         </p>
       )}
@@ -150,7 +150,7 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-primary px-5 py-3 text-base font-bold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-sm bg-primary px-5 py-3 text-base font-bold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? t("submitting") : mode === "login" ? t("submitLogin") : t("submitRegister")}
       </button>

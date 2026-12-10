@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Globe } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
@@ -68,7 +68,7 @@ function Switcher({ tone }: { tone: "dark" | "light" | "sun" }) {
       >
         <Globe className="size-4" aria-hidden />
         <span lang={locale}>{labels[locale] ?? locale}</span>
-        <ChevronDown className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        <svg viewBox="0 0 10 7" className={`size-2 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden fill="currentColor"><path d="M1 1.5 5 6 9 1.5Z" /></svg>
       </button>
       {open && (
         <ul

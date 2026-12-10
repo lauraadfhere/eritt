@@ -7,6 +7,8 @@ import { RotatingWord } from "@/components/RotatingWord";
 import { formatMoney } from "@/lib/money";
 import { getCurrency } from "@/lib/money-server";
 import { pricing } from "@/lib/content/public";
+import { courseUnits } from "@/lib/course";
+import { UnitScroller } from "@/components/learn/UnitScroller";
 
 const features = ["arabic", "levels", "safe", "verified"] as const;
 
@@ -44,7 +46,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
           <circle cx="70" cy="55" r="22" fill="#FFF6BF" />
           <path d="M40 140 Q45 88 70 84 Q95 88 100 140" fill="#1A6FB0" />
           <circle cx="130" cy="60" r="20" fill="#FFF6BF" />
-          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#002C91" />
+          <path d="M104 140 Q110 92 130 88 Q152 92 158 140" fill="#FFDD00" />
           <path d="M140 124 L176 100" stroke="#B8650C" strokeWidth="5" />
         </g>
       )}
@@ -52,7 +54,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
         <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
           <rect x="30" y="20" width="62" height="112" rx="10" fill="#FFFFFF" />
           <rect x="100" y="40" width="80" height="64" rx="8" fill="#141414" />
-          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#002C91" />
+          <path d="M112 60 H164 M112 74 H150 M112 88 H158" stroke="#FFDD00" />
           <path d="M44 50 H76 M44 66 H70" />
           <path d="M150 120 Q170 100 186 120" stroke="#1A6FB0" strokeWidth="4" />
         </g>
@@ -60,7 +62,7 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
       {kind === "family" && (
         <g strokeLinecap="round" strokeLinejoin="round" stroke="#141414" strokeWidth="3" fill="none">
           <circle cx="60" cy="52" r="20" fill="#FFF6BF" />
-          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#002C91" />
+          <path d="M30 140 Q34 92 60 88 Q86 92 90 140" fill="#FFDD00" />
           <circle cx="132" cy="46" r="16" fill="#FFF6BF" />
           <circle cx="160" cy="62" r="12" fill="#FFF6BF" />
           <path d="M108 140 Q112 98 132 94 Q154 98 158 140" fill="#1A6FB0" />
@@ -69,6 +71,45 @@ function TrustArt({ kind }: { kind: "teachers" | "practice" | "family" }) {
       )}
     </svg>
   );
+}
+
+// Small stroke icons for the trust-card tiles.
+function TrustIcon({ kind }: { kind: "teachers" | "practice" | "family" }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    className: "h-5 w-5",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  switch (kind) {
+    case "teachers":
+      return (
+        <svg {...common}>
+          <path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z" />
+          <path d="M9 11.5l2 2 4-4.5" />
+        </svg>
+      );
+    case "practice":
+      return (
+        <svg {...common}>
+          <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+          <path d="M20 3v5h-5" />
+        </svg>
+      );
+    case "family":
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3.5 19.5c.4-3.3 2.7-5.5 5.5-5.5s5.1 2.2 5.5 5.5" />
+          <circle cx="17" cy="9.5" r="2.4" />
+          <path d="M17.5 14.5c2 0 3.6 1.7 3.9 4" />
+        </svg>
+      );
+  }
 }
 
 const programmeChips = [
@@ -164,7 +205,7 @@ function ChipIcon({ kind }: { kind: (typeof programmeChips)[number] }) {
 // Our own phone-style illustration, drawn in SVG (no stock images).
 function PhoneArt({ tone }: { tone: "ink" | "sun" }) {
   const screen = tone === "ink" ? "#141414" : "#91000A";
-  const accent = tone === "ink" ? "#9db4f5" : "#1A6FB0";
+  const accent = tone === "ink" ? "#FFDD00" : "#1A6FB0";
   return (
     <svg aria-hidden viewBox="0 0 260 260" className="h-full w-full">
       <rect x="20" y="30" width="118" height="220" rx="22" fill="#141414" />
@@ -234,6 +275,16 @@ const heroFacts = [
   },
 ] as const;
 
+// Pastel card tones for the guided-course unit scroller (ink text on all).
+const unitTones = [
+  "bg-[#eae4fa]",
+  "bg-[#fff3d6]",
+  "bg-[#ffe6d0]",
+  "bg-[#dde9f7]",
+  "bg-[#e3efdd]",
+  "bg-[#f9e3ea]",
+] as const;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
@@ -245,13 +296,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* Signature red hero — bold ink headline on sun, like the reference */}
+      {/* Signature yellow hero — bold ink headline on sun, like the reference */}
       <section className="bg-sun text-ink">
         <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pb-6 pt-5 text-center sm:pt-7">
           <PlaneArt />
           <h1 className="mt-4 max-w-3xl font-display text-balance text-[2rem] font-medium leading-[1.12] tracking-tight sm:text-[2.6rem] lg:text-[3rem]">
             {t("heroLead")}{" "}
-            <RotatingWord words={[1, 2, 3, 4, 5].map((i) => t(`heroWord${i}`))} className="font-hand text-[1.12em] text-go" />
+            <RotatingWord words={[1, 2, 3, 4, 5].map((i) => t(`heroWord${i}`))} className="font-hand text-[1.12em]" />
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-[0.95rem] leading-relaxed text-ink/75 sm:text-lg">
             {t("subtitle")}
@@ -259,13 +310,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link
               href="/setup/profile"
-              className="inline-flex items-center gap-2 rounded-md bg-go px-6 py-3 font-display text-base font-bold text-ink shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] transition hover:bg-go-deep"
+              className="group inline-flex items-center gap-2 rounded-md bg-ink px-6 py-3 font-sans text-[15px] font-bold uppercase tracking-wide text-sun shadow-[0_6px_16px_-6px_rgba(20,20,20,0.35)] transition hover:bg-[#2a2a2a]"
             >
-              {t("primaryCta")}
+              <span className="relative pb-0.5">
+                {t("primaryCta")}
+                <svg aria-hidden viewBox="0 0 76 8" preserveAspectRatio="none" className="absolute -bottom-1 start-0 h-[6px] w-full text-sun/90 transition group-hover:text-white">
+                  <path d="M1 5 Q 10.5 1, 19.5 5 T 38 5 T 56.5 5 T 75 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                </svg>
+              </span>
             </Link>
             <Link
               href="/how-it-works"
-              className="inline-flex items-center gap-2 border-b-2 border-go pb-1 font-display text-base font-bold text-ink transition-colors hover:border-white"
+              className="inline-flex items-center gap-2 border-b-2 border-ink/40 pb-1 font-sans text-[15px] font-bold text-ink transition-colors hover:border-ink"
             >
               {t("secondaryCta")}
             </Link>
@@ -273,17 +329,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        {/* "What is" content block — mirrors the reference's explainer section */}
-        <section className="mx-auto max-w-3xl py-14 sm:py-16">
-          <h2 className="font-display text-balance font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            {t("trustTitle")}
+      {/* "A platform built around your progress" — moved above the units scroller */}
+      <section className="bg-ink">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div className="mx-auto max-w-3xl py-14 sm:py-16">
+          <h2 className="font-display text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            <span className="bg-sun box-decoration-clone px-2 py-0.5">{t("trustTitle")}</span>
           </h2>
-          <div className="mt-5 space-y-4 text-base leading-8 text-text">
+          <div className="mt-5 space-y-4 text-base leading-8 text-white/85">
             <p>{t("trustIntro")}</p>
-            <p className="text-muted">{t("trustBody")}</p>
+            <p className="text-white/55">{t("trustBody")}</p>
           </div>
-          <ul className="mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3 border-t border-white/15 pt-8 sm:grid-cols-3">
             {heroFacts.map((item) => (
               <li key={item.key}>
                 <Link
@@ -311,33 +368,86 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <span className="mt-6 inline-flex rounded-full bg-sun px-4 py-1.5 text-sm font-bold text-ink">
             {t("trustBadge")}
           </span>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <section className="grid gap-4 pb-4 sm:grid-cols-3">
-          {(
-            [
-              { key: "teachers", tone: "bg-sun-soft" },
-              { key: "practice", tone: "bg-info-soft" },
-              { key: "family", tone: "bg-panel" },
-            ] as const
-          ).map(({ key, tone }) => (
+      {/* Guided-course unit cards — horizontal peek scroller under the hero */}
+      <section className="bg-panel pb-12 pt-10 sm:pb-14 sm:pt-12" aria-labelledby="home-units">
+        <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
+          <p className="inline-flex items-center rounded-full bg-ink px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-sun">
+            {t("unitsEyebrow")}
+          </p>
+          <h2 id="home-units" className="mt-4 font-display text-balance text-2xl font-bold tracking-tight text-ink sm:text-4xl">
+            {t("unitsTitle")}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-pretty text-[15px] leading-relaxed text-muted">{t("unitsSub")}</p>
+        </div>
+        <UnitScroller scrollLabel={t("unitsScroll")}>
+          {courseUnits.map((u, i) => (
+            <Link
+              key={u.slug}
+              href={`/course/${u.slug}`}
+              className={`group/card flex w-[238px] shrink-0 snap-start flex-col rounded-2xl p-3.5 ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-[0_16px_32px_-14px_rgba(20,20,20,0.35)] sm:w-[252px] ${unitTones[i % unitTones.length]}`}
+            >
+              <span className="self-start rounded-md bg-white px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink shadow-sm">
+                {t("unit", { n: u.n })}
+              </span>
+              <span className="mt-2.5 min-h-12 font-display text-[19px] font-bold leading-snug text-ink">{u.title}</span>
+              <span className="relative mt-3 block overflow-hidden rounded-xl">
+                <img
+                  src={`/covers/unit-${String(u.n).padStart(2, "0")}.webp`}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-300 group-hover/card:scale-[1.04]"
+                />
+                <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/90 px-3.5 py-1.5 text-[11.5px] font-bold text-sun shadow transition group-hover/card:bg-ink">
+                  {t("tryLesson")}
+                </span>
+              </span>
+            </Link>
+          ))}
+          <Link
+            href="/course"
+            className="flex w-[180px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-2xl bg-ink text-center ring-1 ring-ink transition hover:-translate-y-1 hover:shadow-[0_16px_32px_-14px_rgba(20,20,20,0.5)]"
+          >
+            <span aria-hidden className="grid size-11 place-items-center rounded-full bg-sun text-ink">
+              <svg viewBox="0 0 24 24" className="size-5 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+            <span className="px-4 font-display text-[15px] font-bold leading-tight text-sun">{t("unitsAll")}</span>
+          </Link>
+        </UnitScroller>
+      </section>
+
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <section className="grid gap-5 pb-4 sm:grid-cols-3">
+          {(["teachers", "practice", "family"] as const).map((key) => (
             <article
               key={key}
-              className={`flex flex-col overflow-hidden rounded-2xl border border-line p-6 transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_-16px_rgba(20,20,20,0.25)] sm:p-7 ${tone}`}
+              className="group flex flex-col overflow-hidden rounded-2xl bg-ink text-white shadow-[0_18px_38px_-18px_rgba(20,20,20,0.55)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_26px_48px_-16px_rgba(20,20,20,0.6)]"
             >
-              <h3 className="text-xl font-bold leading-snug text-ink">
-                {t(`trustCards.${key}.title`)}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                {t(`trustCards.${key}.body`)}
-              </p>
-              <Link
-                href="/about"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-link hover:underline"
-              >
-                {t(`trustCards.${key}.link`)} <span aria-hidden>→</span>
-              </Link>
-              <TrustArt kind={key} />
+              <div className="flex-1 p-6 pb-7 sm:p-7">
+                <span className="grid size-11 place-items-center rounded-xl bg-sun text-ink shadow-[0_10px_20px_-8px_rgba(255,221,0,0.7)]">
+                  <TrustIcon kind={key} />
+                </span>
+                <h3 className="mt-5 text-xl font-bold leading-snug text-white">
+                  {t(`trustCards.${key}.title`)}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/70">
+                  {t(`trustCards.${key}.body`)}
+                </p>
+                <Link
+                  href="/about"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-sun underline-offset-4 hover:underline"
+                >
+                  {t(`trustCards.${key}.link`)} <span aria-hidden className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
+                </Link>
+              </div>
+              <div className="bg-sun px-6 sm:px-7">
+                <TrustArt kind={key} />
+              </div>
             </article>
           ))}
         </section>

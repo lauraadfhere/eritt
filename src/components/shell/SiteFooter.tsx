@@ -67,7 +67,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-auto">
-      {/* Signature red strip — the brand closes the page the way it opened it */}
+      {/* Signature sun strip — the brand closes the page the way it opened it */}
       <div className="h-1.5 bg-sun" aria-hidden />
       <div className="bg-panel">
         <div className="mx-auto grid max-w-[1200px] gap-x-8 gap-y-10 px-6 py-12 text-[13px] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">

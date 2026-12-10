@@ -1,8 +1,8 @@
-// Branded HTML emails — navy header band, ink text, navy CTA.
+// Branded HTML emails — black header band + white logo, ink text, yellow CTA.
 // Table-based layout for email-client compatibility; all styling is inline.
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const SUN = "#002c91";
+const SUN = "#FFDD00";
 const INK = "#141414";
 const LINK = "#1a6fb0";
 
@@ -25,7 +25,7 @@ function layout(copy: Copy, ctaUrl?: string) {
     .join("");
   const cta = copy.ctaLabel && ctaUrl
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px;"><tr><td style="border-radius:6px;background:${SUN};">
-         <a href="${ctaUrl}" style="display:inline-block;padding:13px 30px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">${escapeHtml(copy.ctaLabel)}</a>
+         <a href="${ctaUrl}" style="display:inline-block;padding:13px 30px;font-size:15px;font-weight:700;color:#141414;text-decoration:none;">${escapeHtml(copy.ctaLabel)}</a>
        </td></tr></table>`
     : "";
   const ctaNote = copy.ctaNote && ctaUrl
@@ -34,18 +34,20 @@ function layout(copy: Copy, ctaUrl?: string) {
 
   const html = `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(copy.headline)}</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;}</style>
+<title>${escapeHtml(copy.headline)}</title></head>
 <body style="margin:0;padding:0;background:#f5f4f2;">
 <span style="display:none;max-height:0;overflow:hidden;">${escapeHtml(copy.preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f2;">
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
-    <tr><td style="background:${SUN};border-radius:14px 14px 0 0;padding:22px 32px;">
-      <span style="font-family:Georgia,serif;font-size:26px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">Eritt<span style="color:#9db4f5;">.</span></span>
-      <span style="display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ffffff;opacity:0.8;margin-top:2px;">I love English</span>
+    <tr><td style="background:${INK};border-radius:14px 14px 0 0;padding:22px 32px;">
+      <img src="${SITE}/Brandfinal.png" width="118" alt="I Love English — Eritt" style="display:block;height:auto;border:0;" />
+      <span style="display:block;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#FFDD00;margin-top:8px;">I love English</span>
     </td></tr>
     <tr><td style="background:#ffffff;padding:32px;font-family:Arial,Helvetica,sans-serif;">
-      <h1 style="margin:0 0 18px;font-family:Georgia,serif;font-size:26px;font-weight:600;color:${INK};">${escapeHtml(copy.headline)}</h1>
+      <h1 style="margin:0 0 18px;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:${INK};">${escapeHtml(copy.headline)}</h1>
       ${paragraphs}
       ${cta}
       ${ctaNote}
